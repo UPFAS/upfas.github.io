@@ -107,7 +107,7 @@ select option{color:var(--ink);background:#fff}
 .phrow{display:flex;gap:16px;align-items:center;margin:4px 0 6px}
 .ps2{font-size:.8rem;color:var(--mut);line-height:1.55;margin-top:2px}
 .selfup{display:block;margin-top:6px;font-size:.74rem;color:var(--okT)}
-.edb{margin-top:10px;height:38px;font-size:.82rem;color:var(--indigo);border-color:var(--brass);background:var(--brassS)}
+.edb{display:flex;width:fit-content;margin-top:10px;height:38px;font-size:.82rem;color:var(--indigo);border-color:var(--brass);background:var(--brassS)}
 .mine{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;height:46px;border-radius:12px;border:1px dashed var(--brass);background:var(--brassS);color:var(--indigo);font-weight:600;cursor:pointer}
 .none{font-size:.82rem;color:var(--mut);font-style:italic}
 .empty{padding:34px 18px;color:var(--mut);text-align:center;background:var(--paper);border:1px dashed var(--line2);border-radius:16px}
@@ -185,8 +185,8 @@ grpMsg:u=>`UPFAS Connect — वित्त एवं लेखा सेवा
 अपना पद/अतिरिक्त प्रभार "मेरा विवरण अद्यतन करें" से स्वयं अद्यतन करें।
 
 कृपया यह लिंक समूह से बाहर साझा न करें। किसी विवरण में त्रुटि होने पर सूचित करने का कष्ट करें।`,err:"त्रुटि हुई: ",
-myEdit:"मेरा विवरण अद्यतन करें",photo:"फ़ोटो",choosePh:"फ़ोटो चुनें",removePh:"फ़ोटो हटाएँ",phNote:"चेहरे का स्पष्ट, पासपोर्ट जैसा फ़ोटो लगाएँ। फ़ोटो स्वतः छोटा कर लिया जाएगा।",phErr:"यह फ़ोटो पढ़ा नहीं जा सका। कृपया कोई अन्य फ़ोटो चुनें।",editH:"अपना विवरण अद्यतन करें",editP:"नाम, मोबाइल नम्बर एवं बैच यहाँ से परिवर्तित नहीं किए जा सकते। यहाँ किया गया परिवर्तन तत्काल सभी अधिकारियों को दिखेगा।",
-fHp:"वर्तमान पद एवं कार्यालय (हिन्दी में)",fEp:"Present post & office (English में — वैकल्पिक)",fDs:"जनपद",fDs2:"दूसरा जनपद (यदि हो)",fXs:"अतिरिक्त प्रभार (प्रत्येक प्रभार अलग पंक्ति में; न हो तो खाली छोड़ें)",
+myEdit:"मेरा विवरण अद्यतन करें",photo:"फ़ोटो",choosePh:"फ़ोटो चुनें",removePh:"फ़ोटो हटाएँ",phNote:"चेहरे का स्पष्ट, पासपोर्ट जैसा फ़ोटो लगाएँ। फ़ोटो स्वतः छोटा कर लिया जाएगा।",phErr:"यह फ़ोटो पढ़ा नहीं जा सका। कृपया कोई अन्य फ़ोटो चुनें।",editH:"अपना विवरण अद्यतन करें",editP:"मोबाइल नम्बर एवं बैच यहाँ से परिवर्तित नहीं किए जा सकते। यहाँ किया गया परिवर्तन तत्काल सभी अधिकारियों को दिखेगा।",
+fTt:"सम्बोधन",noTt:"— कोई नहीं —",fHn:"नाम (हिन्दी में)",fEn:"Name (English में)",needHn:"कृपया अपना नाम अंकित करें।",fHp:"वर्तमान पद एवं कार्यालय (हिन्दी में)",fEp:"Present post & office (English में — वैकल्पिक)",fDs:"जनपद",fDs2:"दूसरा जनपद (यदि हो)",fXs:"अतिरिक्त प्रभार (प्रत्येक प्रभार अलग पंक्ति में; न हो तो खाली छोड़ें)",
 save:"सुरक्षित करें",cancel:"वापस",reset:"मूल विवरण पुनः स्थापित करें",saved:"आपका विवरण अद्यतन हो गया है।",noneD:"— चयन करें —",needHp:"कृपया वर्तमान पद अंकित करें।",
 selfUp:"स्वयं अद्यतित",adminEdit:"विवरण संशोधित करें",saveAnyway:"फिर भी सुरक्षित करें",
 dupWarn:n=>`यह पद अभी ${n} के नाम पर भी दर्ज है। यदि उनका स्थानान्तरण हो चुका है तो आप सुरक्षित कर सकते हैं — प्रशासक उनकी प्रविष्टि संशोधित कर देंगे।`,
@@ -212,8 +212,8 @@ Open the link in Chrome → ⋮ → "Add to Home screen" to use it like an app.
 Update your own post/additional charge with "Update my details".
 
 Kindly do not share this link outside the group. Please report any error in the details.`,err:"An error occurred: ",
-myEdit:"Update my details",photo:"Photo",choosePh:"Choose photo",removePh:"Remove photo",phNote:"Use a clear, passport-style photo of your face. It is resized automatically.",phErr:"This photo could not be read. Please choose another one.",editH:"Update your details",editP:"Name, mobile number and batch cannot be changed here. Any change you make here is shown to all officers immediately.",
-fHp:"Present post & office (in Hindi)",fEp:"Present post & office (in English — optional)",fDs:"District",fDs2:"Second district (if any)",fXs:"Additional charge (one per line; leave blank if none)",
+myEdit:"Update my details",photo:"Photo",choosePh:"Choose photo",removePh:"Remove photo",phNote:"Use a clear, passport-style photo of your face. It is resized automatically.",phErr:"This photo could not be read. Please choose another one.",editH:"Update your details",editP:"Mobile number and batch cannot be changed here. Any change you make here is shown to all officers immediately.",
+fTt:"Title",noTt:"— None —",fHn:"Name (in Hindi)",fEn:"Name (in English)",needHn:"Please enter your name.",fHp:"Present post & office (in Hindi)",fEp:"Present post & office (in English — optional)",fDs:"District",fDs2:"Second district (if any)",fXs:"Additional charge (one per line; leave blank if none)",
 save:"Save",cancel:"Back",reset:"Restore original details",saved:"Your details have been updated.",noneD:"— Select —",needHp:"Please enter your present post.",
 selfUp:"Self-updated",adminEdit:"Edit details",saveAnyway:"Save anyway",
 dupWarn:n=>`This post is also recorded against ${n}. If they have been transferred, you may still save — the administrator will correct their entry.`,
@@ -366,11 +366,14 @@ async function getPhoto(sl,pv){const k=sl+"/"+pv;if(PHM[k])return PHM[k];
 function loadPhotos(el){if(!el)return;el.querySelectorAll("img[data-ph]:not([src])").forEach(async im=>{try{const u=await getPhoto(im.dataset.ph,im.dataset.pv);if(u)im.src=u;else im.remove()}catch(_){im.remove()}})}
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const S=240,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d"),m=Math.min(im.width,im.height);
  x.drawImage(im,(im.width-m)/2,(im.height-m)/2.4,m,m,0,0,S,S);URL.revokeObjectURL(u);let q=.82,d=c.toDataURL("image/jpeg",q);while(d.length>60000&&q>.3){q-=.12;d=c.toDataURL("image/jpeg",q)}ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+const TT=[["श्री","Mr."],["श्रीमती","Mrs."],["सुश्री","Ms."],["डा0","Dr."]];
+const splitT=(hn,en)=>{const m=hn.match(/^(श्रीमती|सुश्री|श्री|डा0|डॉ0|डॉ\.?|डा\.?)\s+/);let t=m?m[1]:"";if(/^डॉ|^डा/.test(t))t="डा0";
+ return{t,hn:hn.replace(/^(श्रीमती|सुश्री|श्री|डा0|डॉ0|डॉ\.?|डा\.?)\s+/,""),en:en.replace(/^(Shri|Sri|Smt|Mrs|Ms|Mr|Dr|Sushri|Km|Kumari)\.?\s+/i,"")}};
 const myMob=()=>((state.user&&state.user.email)||"").split("@")[0];
 function buildIndex(){R=state.rows.map(r0=>{let[sl,hn,en,hp,ep,ph,batch,ds,tg,xs]=r0;const E=state.edits[String(sl)];let ex=xs||[],self=null;
- let pv=E&&E.pv||0;if(E&&E.hp){hp=E.hp;ep=E.ep||E.hp;ds=Array.isArray(E.ds)?E.ds:ds;ex=(E.xs||[]).map(x=>[x,x]);tg=PT.filter(([h])=>sk(hp).includes(sk(h))).map(x=>x[1]).join(" ");self=E.at||true}
+ let pv=E&&E.pv||0;if(E&&E.hn)hn=E.hn;if(E&&E.en)en=E.en;if(E&&E.hp){hp=E.hp;ep=E.ep||E.hp;ds=Array.isArray(E.ds)?E.ds:ds;ex=(E.xs||[]).map(x=>[x,x]);tg=PT.filter(([h])=>sk(hp).includes(sk(h))).map(x=>x[1]).join(" ");self=E.at||true}
  const lat=(tg+" "+ds.join(" ")+" "+batch+" "+en+" "+ep+" "+ex.map(x=>x[1]).join(" ")).toLowerCase().split(/[^a-z0-9&]+/).filter(Boolean).map(nrm);
- return{sl,hn,en,hp,ep,ph,batch,ds,pv,lat,lsk:lat.map(cs),hin:sk(hn+" "+hp+" "+ex.map(x=>x[0]).join(" ")),ex,self,mine:!!ph&&("91"+ph)===myMob()}});dists=[...new Set(R.flatMap(r=>r.ds))].sort()}
+ return{sl,hn,en,hp,ep,ph,batch,ds,pv,lat,lsk:lat.map(cs),hin:(hn+" "+hp+" "+ex.map(x=>x[0]).join(" ")+" "+ds.map(x=>DHI[x]||"").join(" ")).split(/[\s,;:.()\-\/]+/).map(sk).filter(Boolean),ex,self,mine:!!ph&&("91"+ph)===myMob()}});dists=[...new Set(R.flatMap(r=>r.ds))].sort()}
 const DHI={"Agra": "आगरा", "Aligarh": "अलीगढ़", "Ambedkar Nagar": "अम्बेडकरनगर", "Amethi": "अमेठी", "Amroha": "अमरोहा", "Auraiya": "औरैया", "Ayodhya": "अयोध्या", "Azamgarh": "आजमगढ़", "Baghpat": "बागपत", "Bahraich": "बहराइच", "Ballia": "बलिया", "Balrampur": "बलरामपुर", "Banda": "बाँदा", "Barabanki": "बाराबंकी", "Bareilly": "बरेली", "Basti": "बस्ती", "Bhadohi": "भदोही", "Bijnor": "बिजनौर", "Budaun": "बदायूँ", "Bulandshahr": "बुलन्दशहर", "Chandauli": "चन्दौली", "Chitrakoot": "चित्रकूट", "Deoria": "देवरिया", "Etah": "एटा", "Etawah": "इटावा", "Farrukhabad": "फर्रुखाबाद", "Fatehpur": "फतेहपुर", "Firozabad": "फिरोजाबाद", "Gautam Buddh Nagar": "गौतमबुद्धनगर", "Ghaziabad": "गाजियाबाद", "Ghazipur": "गाजीपुर", "Gonda": "गोण्डा", "Gorakhpur": "गोरखपुर", "Hamirpur": "हमीरपुर", "Hapur": "हापुड़", "Hardoi": "हरदोई", "Hathras": "हाथरस", "Jalaun": "जालौन", "Jaunpur": "जौनपुर", "Jhansi": "झाँसी", "Kannauj": "कन्नौज", "Kanpur": "कानपुर", "Kanpur Dehat": "कानपुर देहात", "Kanpur Nagar": "कानपुर नगर", "Kasganj": "कासगंज", "Kaushambi": "कौशाम्बी", "Kushinagar": "कुशीनगर", "Lakhimpur Kheri": "लखीमपुर खीरी", "Lalitpur": "ललितपुर", "Lucknow": "लखनऊ", "Maharajganj": "महराजगंज", "Mahoba": "महोबा", "Mainpuri": "मैनपुरी", "Mathura": "मथुरा", "Mau": "मऊ", "Meerut": "मेरठ", "Mirzapur": "मिर्जापुर", "Moradabad": "मुरादाबाद", "Muzaffarnagar": "मुजफ्फरनगर", "New Delhi": "नई दिल्ली", "Pilibhit": "पीलीभीत", "Pratapgarh": "प्रतापगढ़", "Prayagraj": "प्रयागराज", "Raebareli": "रायबरेली", "Rampur": "रामपुर", "Saharanpur": "सहारनपुर", "Sambhal": "सम्भल", "Sant Kabir Nagar": "संतकबीरनगर", "Shahjahanpur": "शाहजहाँपुर", "Shamli": "शामली", "Shravasti": "श्रावस्ती", "Siddharthnagar": "सिद्धार्थनगर", "Sitapur": "सीतापुर", "Sonbhadra": "सोनभद्र", "Sultanpur": "सुल्तानपुर", "Unnao": "उन्नाव", "Varanasi": "वाराणसी"};const dn=x=>L=="en"?x:(DHI[x]||x);
 const ini=n=>{const w=n.replace(/^(Smt|Shri|Sri|Ms|Mr|Mrs|Dr|Km|Kumari|Sushri)\.?\s+/i,"").split(/\s+/).filter(Boolean);return ((w[0]||"")[0]||"")+(w.length>1?w[w.length-1][0]:"")};
 const iniH=n=>{const w=n.replace(/^(श्रीमती|श्री|सुश्री|डा0|डॉ0|मो0|कु0)\s+/,"").split(/\s+/).filter(Boolean);const f=x=>(x.match(/^[\u0900-\u097F][\u093C\u094D]?[\u0900-\u097F]?/u)||[""])[0];const g=x=>{const m=x.match(/^[क-हअ-औ]/);return m?m[0]:x[0]||""};return g(w[0]||"")};
@@ -384,7 +387,7 @@ const r=document.documentElement.style;r.setProperty("--guil",svgU(wav));r.setPr
 const nrm=w=>w.replace(/w/g,"v").replace(/ee/g,"i").replace(/oo/g,"u").replace(/c(?!h)/g,"k").replace(/q/g,"k").replace(/ph/g,"f").replace(/([a-z])\1+/g,"$1").replace(/(?<=.)h/g,"");
 const cs=w=>w[0]+w.slice(1).replace(/[aeiouy]/g,"");
 const syn={ao:["ao","fao"],fao:["ao","fao"],bsa:["basic"]};
-function tokOk(r,t){if(/[ऀ-ॿ]/.test(t)){const k=sk(t);return !k||r.hin.includes(k)}
+function tokOk(r,t){if(/[ऀ-ॿ]/.test(t)){const k=sk(t);return !k||r.hin.some(w=>w.startsWith(k))}
  if(/^\d+$/.test(t))return r.ph.includes(t);
  const tn=nrm(t);if((syn[tn]||[tn]).some(a=>r.lat.some(w=>w.startsWith(a))))return true;const ts=cs(tn);return ts.length>=3&&r.lsk.some(w=>w.startsWith(ts))}
 function batchTxt(b){const m=String(b||"").match(/\d{4}(?:-\d{2})?/);return m?`${T().batch} <b>${m[0]}</b>`:""}
@@ -402,7 +405,7 @@ function renderDir(){const t=T();
  const qi=$("q"),fd=$("fd"),fp=$("fp");qi.value=state.q;fd.value=state.d;fp.value=state.p;
  const run=()=>{state.q=qi.value;state.d=fd.value;state.p=fp.value;
   const q=(qi.value+" "+fp.value).toLowerCase().split(/\s+/).filter(Boolean),d=fd.value;
-  let res=R.filter(r=>(!d||r.ds.includes(d))&&q.every(x=>tokOk(r,x)));if(!q.length&&!d){const m=res.filter(r=>r.mine);res=m.concat(res.filter(r=>!r.mine))}const n=res.length;
+  let res=R.filter(r=>(!d||r.ds.includes(d))&&q.every(x=>tokOk(r,x)));if(!q.length&&!d){const m=res.filter(r=>r.mine);res=m.concat(res.filter(r=>!r.mine))}else if(q.length){const sc=r=>{const raw=(r.hn+" "+r.hp+" "+r.en+" "+r.ep).toLowerCase();return q.reduce((n,x)=>n+(raw.includes(x)?1:0),0)};res=res.map(r=>[sc(r),r]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}const n=res.length;
   $("meta").textContent=(q.length||d)?t.res(n):t.all(n);
   state.res=res;state.shown=40;setTimeout(()=>loadPhotos($("list")),0);$("list").innerHTML=n?res.slice(0,40).map(card).join("")+(n>40?`<button class="btn alt" id="moreb" type="button">${t.showMore(n-40)}</button>`:""):`<div class="empty">${t.none}</div>`};
  let tm;qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,180)};fd.onchange=fp.onchange=()=>{qi.value="";run()};
@@ -422,7 +425,9 @@ function renderEdit(){const t=T(),r=R.find(x=>x.sl==state.editing);if(!r||!(r.mi
  const sel=(id,v)=>`<select class="in" id="${id}"><option value="">${esc(t.noneD)}</option>${all.map(x=>`<option value="${esc(x)}"${x==v?" selected":""}>${esc(dn(x))}</option>`).join("")}</select>`;
  const E=state.edits[String(r.sl)];
  app.innerHTML=`<div class="wrap adm"><div class="card" style="margin:24px 0;max-width:none"><h2 style="text-align:left">${t.editH}</h2><p style="text-align:left">${t.editP}</p>
- <div class="nm" style="margin-top:4px">${esc(L=="en"?r.en:r.hn)}</div><div class="ps2">${esc((r.ph||"").replace(/(\d{5})(\d{5})/,"+91 $1 $2"))} · ${batchTxt(r.batch)}</div>
+ <div class="ps2">${esc((r.ph||"").replace(/(\d{5})(\d{5})/,"+91 $1 $2"))} · ${batchTxt(r.batch)}</div>
+ ${(()=>{const n=splitT(r.hn,r.en);return `<label for="ett">${t.fTt}</label><select class="in" id="ett"><option value="">${esc(t.noTt)}</option>${TT.map(([h,e])=>`<option value="${h}"${n.t==h?" selected":""}>${L=="en"?e:h}</option>`).join("")}</select>
+ <div class="f"><div><label for="ehn">${t.fHn}</label><input class="in" id="ehn" maxlength="70" value="${esc(n.hn)}"></div><div><label for="een">${t.fEn}</label><input class="in" id="een" maxlength="70" value="${esc(n.en)}"></div></div>`})()}
  <label>${t.photo}</label><div class="phrow"><div class="av big" id="epv">${esc(L=="en"?ini(r.en).toUpperCase():iniH(r.hn))}${r.pv?`<img class="avimg" data-ph="${esc(r.sl)}" data-pv="${esc(r.pv)}" alt="">`:""}</div><div><label class="btn alt" for="epf" style="margin:0;height:44px;width:auto;padding:0 16px">📷 ${t.choosePh}</label><input type="file" id="epf" accept="image/*" hidden>${r.pv?`<button class="a no" id="eprm" type="button" style="margin-top:8px;height:38px">${t.removePh}</button>`:""}</div></div><div class="ps2">${t.phNote}</div>
  <label for="ehp">${t.fHp}</label><textarea class="in" id="ehp" maxlength="300">${esc(r.hp)}</textarea>
  <label for="eep">${t.fEp}</label><textarea class="in" id="eep" maxlength="300">${esc(r.ep==r.hp?"":r.ep)}</textarea>
@@ -437,7 +442,9 @@ function renderEdit(){const t=T(),r=R.find(x=>x.sl==state.editing);if(!r||!(r.mi
  const ep0=$("eep").value;$("ehp").oninput=()=>{if($("eep").value==ep0)$("eep").value=""};
  $("eback").onclick=()=>{state.editing=false;render()};
  const done=async()=>{const s2=await getDocs(collection(db,"edits"));state.edits={};s2.docs.forEach(x=>{state.edits[x.id]=x.data()});buildIndex()};
- $("esave").onclick=async()=>{const hp=$("ehp").value.trim().replace(/\s+/g," ");if(!hp){$("em").innerHTML=`<div class="msg err">${esc(t.needHp)}</div>`;return}
+ $("esave").onclick=async()=>{const tt=TT.find(x=>x[0]==$("ett").value),hn0=$("ehn").value.trim().replace(/\s+/g," "),en0=$("een").value.trim().replace(/\s+/g," ");
+  const hn=(tt?tt[0]+" ":"")+hn0,en=en0?(tt?tt[1]+" ":"")+en0:"";if(hn0.length<2){$("em").innerHTML=`<div class="msg err">${esc(t.needHn)}</div>`;return}
+  const hp=$("ehp").value.trim().replace(/\s+/g," ");if(!hp){$("em").innerHTML=`<div class="msg err">${esc(t.needHp)}</div>`;return}
   const ds=[$("ed1").value,$("ed2").value].filter(Boolean).filter((x,i,a)=>a.indexOf(x)==i);
   const xs=$("exs").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,6).map(x=>x.slice(0,200));
   const dup=R.filter(o=>o.sl!=r.sl&&sk(o.hp)==sk(hp));
@@ -447,7 +454,7 @@ function renderEdit(){const t=T(),r=R.find(x=>x.sl==state.editing);if(!r||!(r.mi
   let pv=E&&E.pv||0;
   try{if(typeof newImg=="string"){await setDoc(doc(db,"photos",String(r.sl)),{img:newImg,mobile:myMob(),at:serverTimestamp()});pv=Date.now()}
    else if(newImg===null){await deleteDoc(doc(db,"photos",String(r.sl))).catch(()=>{});pv=0}
-   const rec={hp:hp.slice(0,300),ep:ep.slice(0,300),ds,xs,mobile:myMob(),at:serverTimestamp()};if(pv)rec.pv=pv;
+   const rec={hn:hn.slice(0,80),en:en.slice(0,80),hp:hp.slice(0,300),ep:ep.slice(0,300),ds,xs,mobile:myMob(),at:serverTimestamp()};if(pv)rec.pv=pv;
    await setDoc(doc(db,"edits",String(r.sl)),rec);
    await done();state.editing=false;if(state.tab!="admin"){state.q=L=="en"?r.en:r.hn;state.d="";state.p=""}render()}
   catch(e){b.disabled=false;$("em").innerHTML=`<div class="msg err">${esc(t.err+(e.code||e.message))}</div>`}};
@@ -487,7 +494,7 @@ async function renderAdmin(){const t=T();
  <p class="note" style="margin:-8px 0 0">${t.delNote}</p>
  <div class="sec">${t.editsH}<span class="pill">${Object.keys(state.edits).length}</span></div>
  <div class="list">${Object.entries(state.edits).sort((a,b)=>(b[1].at?.seconds||0)-(a[1].at?.seconds||0)).map(([sl,E])=>{const o=state.rows.find(x=>String(x[0])==sl)||[];const en=L=="en";
-  return `<article class="c"><div><div class="nm">${esc(en?o[2]:o[1])}</div><div class="ps2">${t.oldL}: ${esc(en?o[4]:o[3])}${(o[9]||[]).length?" · "+t.addl+": "+esc(o[9].map(x=>en?x[1]:x[0]).join("; ")):""}</div><div class="ps"><b>${t.newL}:</b> ${esc(E.hp)}${(E.xs||[]).length?" · "+t.addl+": "+esc(E.xs.join("; ")):""}${(E.ds||[]).length?" · "+esc(E.ds.map(dn).join(", ")):""}</div><div class="ps2">${fmtDate(E.at)}</div></div><div class="rt"><div class="act"><button class="a no" type="button" data-undo="${esc(sl)}">${t.undo}</button></div></div></article>`}).join("")||`<div class="empty">${t.noEdits}</div>`}</div>
+  return `<article class="c"><div><div class="nm">${esc(en?(E.en||o[2]):(E.hn||o[1]))}</div>${(E.hn&&E.hn!=o[1])||(E.en&&E.en!=o[2])?`<div class="ps2">${t.oldL}: ${esc(o[1])} / ${esc(o[2])}</div>`:""}<div class="ps2">${t.oldL}: ${esc(en?o[4]:o[3])}${(o[9]||[]).length?" · "+t.addl+": "+esc(o[9].map(x=>en?x[1]:x[0]).join("; ")):""}</div><div class="ps"><b>${t.newL}:</b> ${esc(E.hp)}${(E.xs||[]).length?" · "+t.addl+": "+esc(E.xs.join("; ")):""}${(E.ds||[]).length?" · "+esc(E.ds.map(dn).join(", ")):""}</div><div class="ps2">${fmtDate(E.at)}</div></div><div class="rt"><div class="act"><button class="a no" type="button" data-undo="${esc(sl)}">${t.undo}</button></div></div></article>`}).join("")||`<div class="empty">${t.noEdits}</div>`}</div>
  <p class="note" style="margin:-8px 0 0">${t.editsNote}</p>
  <div class="sec">${t.importH}</div><div class="card" style="margin:0 0 24px;max-width:none"><p>${t.importP}</p><input type="file" id="imp" accept=".json,application/json" hidden><button class="btn alt" id="impb" type="button">${t.importBtn}</button><div id="impm"></div></div></div>`;
  app.querySelectorAll("button[data-s]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"users",b.dataset.id),{status:b.dataset.s});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
