@@ -213,7 +213,7 @@ const normCode=c=>c.toUpperCase().replace(/\s+/g,"");
 const fmtDate=ts=>{if(!ts||!ts.seconds)return "—";const d=new Date(ts.seconds*1000);return d.toLocaleDateString(L=="en"?"en-IN":"hi-IN",{day:"2-digit",month:"short",year:"numeric"})};
 let L="hi";try{L=localStorage.getItem("fo-lang")||"hi"}catch(e){}
 const T=()=>TX[L];
-let state={screen:"loading",user:null,isAdmin:false,rows:null,edits:{},editing:false,tab:"dir",q:"AO basic hathras",d:"",p:"",msg:null,busy:false,code:""};
+let state={screen:"loading",user:null,isAdmin:false,rows:null,edits:{},editing:false,tab:"dir",q:"",d:"",p:"",msg:null,busy:false,code:""};
 
 function applyLang(){document.documentElement.lang=L;document.title=T().title;
  document.querySelectorAll("[data-t]").forEach(e=>{const v=T()[e.dataset.t];if(typeof v=="string")e.textContent=v});
@@ -376,7 +376,7 @@ function renderDir(){const t=T();
  const qi=$("q"),fd=$("fd"),fp=$("fp");qi.value=state.q;fd.value=state.d;fp.value=state.p;
  const run=()=>{state.q=qi.value;state.d=fd.value;state.p=fp.value;
   const q=(qi.value+" "+fp.value).toLowerCase().split(/\s+/).filter(Boolean),d=fd.value;
-  const res=R.filter(r=>(!d||r.ds.includes(d))&&q.every(x=>tokOk(r,x))),n=res.length;
+  let res=R.filter(r=>(!d||r.ds.includes(d))&&q.every(x=>tokOk(r,x)));if(!q.length&&!d){const m=res.filter(r=>r.mine);res=m.concat(res.filter(r=>!r.mine))}const n=res.length;
   $("meta").textContent=(q.length||d)?t.res(n):t.all(n);
   state.res=res;state.shown=40;$("list").innerHTML=n?res.slice(0,40).map(card).join("")+(n>40?`<button class="btn alt" id="moreb" type="button">${t.showMore(n-40)}</button>`:""):`<div class="empty">${t.none}</div>`};
  let tm;qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,180)};fd.onchange=run;fp.onchange=run;
