@@ -120,6 +120,7 @@ select option{color:var(--ink);background:#fff}
 .adm .card p,.adm .card h2{text-align:left}
 .adm .note{text-align:left}
 /* ---------- footer ---------- */
+.retb{display:inline-block;font-size:.72rem;font-weight:600;color:#7a5a1a;background:#f6edd9;border:1px solid #e3cf9f;border-radius:999px;padding:1px 9px;margin:3px 0 2px}
 footer{color:var(--mut);font-size:.75rem;line-height:1.7;text-align:center;border-top:1px solid var(--line);margin-top:8px;padding:18px 0 40px}
 footer [data-t=credit]{display:inline-block;font:400 .95rem/1.4 var(--serif);color:var(--indigo);margin-bottom:4px}
 .spin{width:30px;height:30px;border:2px solid rgba(168,130,60,.25);border-top-color:var(--brass);border-radius:50%;animation:s 1s linear infinite;margin:70px auto}
@@ -174,7 +175,7 @@ pendH:"अनुरोध विचाराधीन है",pendP:"आपक�
 ph:"पद, जनपद अथवा नाम से खोजें",alld:"समस्त जनपद",allp:"समस्त पद",quick:"त्वरित खोज:",res:n=>`${n} अधिकारी`,all:n=>`कुल ${n} अधिकारी`,showMore:n=>`और देखें (${n})`,none:"कोई परिणाम प्राप्त नहीं हुआ। पद अथवा जनपद का नाम भिन्न प्रकार से लिखकर देखें।",more:"प्रथम 150 परिणाम प्रदर्शित हैं — कृपया खोज को और सीमित करें।",nonum:"दूरभाष संख्या उपलब्ध नहीं",addl:"अतिरिक्त प्रभार",batch:"बैच",call:"कॉल",share:"साझा करें",shared:"साझा करने हेतु विवरण कॉपी हो गया",copy:"कॉपी",copied:"कॉपी हो गया",dir:"सीधी भर्ती",cad:"संवर्ग",
 noData:"निर्देशिका का डेटा अभी अपलोड नहीं किया गया है।",pendList:"लम्बित अनुरोध",allUsers:"पंजीकृत अधिकारी",approve:"स्वीकृत करें",reject:"अस्वीकृत करें",block:"प्रवेश रोकें",unblock:"पुनः अनुमति दें",del:"खाता अभिलेख हटाएँ",delNote:"पासवर्ड पुनः स्थापित करने अथवा त्रुटिपूर्ण पंजीकरण की स्थिति में: पहले Firebase console › Authentication में सम्बन्धित नम्बर का user हटाएँ, तत्पश्चात् यहाँ उसका अभिलेख हटाएँ। इसके उपरान्त अधिकारी पुनः पंजीकरण कर सकेंगे।",noPend:"कोई लम्बित अनुरोध नहीं है।",
 regOn:"पंजीकरण",lastOn:"अन्तिम लॉग इन",notInList:"सूची में उपलब्ध नहीं",
-pdfH:"निर्देशिका की PDF",pdfP:"पूरी निर्देशिका (अधिकारियों द्वारा किए गए अद्यतन सहित) मुद्रण-योग्य रूप में। खुलने वाले पृष्ठ पर \"Save as PDF\" चुनें।",pdfOrd:"क्रम",ordList:"सूची क्रमानुसार",ordDist:"जनपदवार",ordPost:"पदवार",pdfBtn:"PDF तैयार करें",pdfTitle:"अधिकारी सम्पर्क निर्देशिका",cSl:"क्रम",cName:"नाम",cPost:"पद एवं कार्यालय",cDist:"जनपद",cMob:"मोबाइल",cBatch:"बैच",pdfTotal:n=>`कुल ${n} अधिकारी`,pdfAsOn:"स्थिति दिनांक",pdfFoot:"केवल विभागीय उपयोग हेतु — कृपया इस सूची को समूह से बाहर साझा न करें।",noDist:"जनपद अंकित नहीं",importH:"निर्देशिका डेटा अपलोड / अद्यतन",importP:"officers-data.json फ़ाइल चुनें। इससे निर्देशिका तथा अधिकारी सूची के मोबाइल नम्बर अद्यतन हो जाएँगे।",importBtn:"फ़ाइल चुनकर अपलोड करें",imported:n=>`${n} अधिकारियों का डेटा अपलोड हो गया है।`,st:{pending:"लम्बित",approved:"स्वीकृत",rejected:"अस्वीकृत",blocked:"प्रवेश रोका गया"},
+retOpt:"सेवानिवृत्त वरिष्ठ अधिकारी",retB:"सेवानिवृत्त",formerP:"पूर्व पद",retH:"सेवानिवृत्त वरिष्ठ अधिकारी",retP:"सेवानिवृत्त वरिष्ठ अधिकारियों का विवरण यहाँ जोड़ें। वे निर्देशिका में पद-सूची के अन्तिम विकल्प \"सेवानिवृत्त वरिष्ठ अधिकारी\" में दिखेंगे तथा अपने मोबाइल नम्बर से स्वयं पंजीकरण कर सकेंगे। सूची के किसी अधिकारी के सेवानिवृत्त होने पर उनके कार्ड पर \"विवरण संशोधित करें\" से चिह्नित करें।",rYear:"सेवानिवृत्ति वर्ष",rPost:"अन्तिम पद (हिन्दी में)",rPostEn:"Last post (English में — वैकल्पिक)",rBatch:"बैच वर्ष (वैकल्पिक)",rAdd:"सूची में जोड़ें",rAdded:"जोड़ दिया गया।",rNeed:"कृपया हिन्दी नाम, 10 अंकों का मोबाइल नम्बर तथा अन्तिम पद अंकित करें।",rDup:"यह मोबाइल नम्बर निर्देशिका में पहले से दर्ज है।",rNone:"अभी कोई सेवानिवृत्त अधिकारी नहीं जोड़ा गया है।",rDel:"हटाएँ",markRet:"सेवानिवृत्त हो चुके हैं",devH:"लॉग इन उपकरण",devP:"किस अधिकारी ने किन उपकरणों से लॉग इन किया है। एक से अधिक उपकरण वाले अधिकारी सबसे ऊपर हैं। Android फ़ोन का मॉडल कोड (जैसे SM-A546E) दिखता है; iPhone में मॉडल का नाम ब्राउज़र उपलब्ध नहीं कराता, केवल \"iPhone\" दिखेगा।",devN:n=>`${n} उपकरण`,devFirst:"प्रथम",devLast:"अन्तिम",devApp:"इंस्टॉल ऐप",devBr:"ब्राउज़र",noDev:"अभी कोई विवरण उपलब्ध नहीं है।",devAll:n=>`सभी देखें (${n})`,devNote:"सुरक्षा हेतु लॉग इन किए गए उपकरण का विवरण (मॉडल) दर्ज किया जाता है।",pdfH:"निर्देशिका की PDF",pdfP:"पूरी निर्देशिका (अधिकारियों द्वारा किए गए अद्यतन सहित) मुद्रण-योग्य रूप में। खुलने वाले पृष्ठ पर \"Save as PDF\" चुनें।",pdfOrd:"क्रम",ordList:"सूची क्रमानुसार",ordDist:"जनपदवार",ordPost:"पदवार",pdfBtn:"PDF तैयार करें",pdfTitle:"अधिकारी सम्पर्क निर्देशिका",cSl:"क्रम",cName:"नाम",cPost:"पद एवं कार्यालय",cDist:"जनपद",cMob:"मोबाइल",cBatch:"बैच",pdfTotal:n=>`कुल ${n} अधिकारी`,pdfAsOn:"स्थिति दिनांक",pdfFoot:"केवल विभागीय उपयोग हेतु — कृपया इस सूची को समूह से बाहर साझा न करें।",noDist:"जनपद अंकित नहीं",importH:"निर्देशिका डेटा अपलोड / अद्यतन",importP:"officers-data.json फ़ाइल चुनें। इससे निर्देशिका तथा अधिकारी सूची के मोबाइल नम्बर अद्यतन हो जाएँगे।",importBtn:"फ़ाइल चुनकर अपलोड करें",imported:n=>`${n} अधिकारियों का डेटा अपलोड हो गया है।`,st:{pending:"लम्बित",approved:"स्वीकृत",rejected:"अस्वीकृत",blocked:"प्रवेश रोका गया"},
 codeAdmH:"प्रवेश कोड",curCode:"वर्तमान कोड",noCodeSet:"अभी कोई कोड निर्धारित नहीं है — नीचे अंकित कर निर्धारित करें।",newCode:"कोड निर्धारित करें",codeIn:"नया कोड (अक्षर/अंक; छोटे-बड़े अक्षर का भेद नहीं)",codeBad:"कोड में केवल अक्षर, अंक अथवा - का प्रयोग करें (3 से 30 अक्षर)।",newCodeNote:"नया कोड निर्धारित करने पर पुराना कोड नवीन पंजीकरण हेतु मान्य नहीं रहेगा। पूर्व में पंजीकृत अधिकारी अपने पासवर्ड से लॉग इन करते रहेंगे। कोड छोटे अथवा बड़े, किसी भी अक्षर में अंकित किया जा सकता है।",copyMsg:"समूह सन्देश कॉपी करें",
 grpMsg:u=>`UPFAS Connect — वित्त एवं लेखा सेवा, उत्तर प्रदेश के अधिकारियों की सम्पर्क निर्देशिका
 पद, जनपद अथवा नाम से अधिकारियों के सम्पर्क नम्बर खोजें (हिन्दी/English)।
@@ -201,7 +202,7 @@ pendH:"Request under consideration",pendP:"Your request has been forwarded to th
 ph:"Search by post, district or name",alld:"All districts",allp:"All posts",quick:"Quick search:",res:n=>`${n} officer${n==1?"":"s"}`,all:n=>`${n} officers in all`,showMore:n=>`Show more (${n})`,none:"No results found. Try writing the post or district differently.",more:"Showing the first 150 results — please narrow your search.",nonum:"Phone number not available",addl:"Additional charge",batch:"Batch",call:"Call",share:"Share",shared:"Details copied for sharing",copy:"Copy",copied:"Copied",dir:"Direct recruit",cad:"Cadre",
 noData:"The directory data has not been uploaded yet.",pendList:"Pending requests",allUsers:"Registered officers",approve:"Approve",reject:"Reject",block:"Block access",unblock:"Restore access",del:"Delete account record",delNote:"To reset a password or correct a wrong registration: first delete the user for that number in Firebase console › Authentication, then delete the record here. The officer may then register again.",noPend:"There are no pending requests.",
 regOn:"Registered",lastOn:"Last sign-in",notInList:"Not in list",
-pdfH:"Directory PDF",pdfP:"The full directory (including updates made by officers) in a printable format. On the page that opens, choose \"Save as PDF\".",pdfOrd:"Order",ordList:"List order",ordDist:"District-wise",ordPost:"Post-wise",pdfBtn:"Prepare PDF",pdfTitle:"Officers' Contact Directory",cSl:"No.",cName:"Name",cPost:"Post & office",cDist:"District",cMob:"Mobile",cBatch:"Batch",pdfTotal:n=>`${n} officers in all`,pdfAsOn:"As on",pdfFoot:"For departmental use only — kindly do not share this list outside the group.",noDist:"District not recorded",importH:"Upload / update directory data",importP:"Select the officers-data.json file. This updates the directory and the mobile numbers in the officers' list.",importBtn:"Select file and upload",imported:n=>`Data for ${n} officers has been uploaded.`,st:{pending:"Pending",approved:"Approved",rejected:"Rejected",blocked:"Access blocked"},
+retOpt:"Retired senior officers",retB:"Retired",formerP:"Former post",retH:"Retired senior officers",retP:"Add the details of retired senior officers here. They appear under the last option of the post list, \"Retired senior officers\", and can register themselves with their mobile number. If an officer already in the list retires, mark it with \"Edit details\" on their card.",rYear:"Year of retirement",rPost:"Last post (in Hindi)",rPostEn:"Last post (in English — optional)",rBatch:"Batch year (optional)",rAdd:"Add to list",rAdded:"Added.",rNeed:"Please enter the Hindi name, a 10-digit mobile number and the last post.",rDup:"This mobile number is already in the directory.",rNone:"No retired officer has been added yet.",rDel:"Remove",markRet:"Has retired",devH:"Sign-in devices",devP:"Which devices each officer has signed in from. Officers with more than one device are listed first. Android phones show a model code (e.g. SM-A546E); for iPhones the browser does not reveal the model, so only \"iPhone\" appears.",devN:n=>`${n} device${n==1?"":"s"}`,devFirst:"First",devLast:"Last",devApp:"Installed app",devBr:"Browser",noDev:"No details available yet.",devAll:n=>`Show all (${n})`,devNote:"For security, the device (model) used to sign in is recorded.",pdfH:"Directory PDF",pdfP:"The full directory (including updates made by officers) in a printable format. On the page that opens, choose \"Save as PDF\".",pdfOrd:"Order",ordList:"List order",ordDist:"District-wise",ordPost:"Post-wise",pdfBtn:"Prepare PDF",pdfTitle:"Officers' Contact Directory",cSl:"No.",cName:"Name",cPost:"Post & office",cDist:"District",cMob:"Mobile",cBatch:"Batch",pdfTotal:n=>`${n} officers in all`,pdfAsOn:"As on",pdfFoot:"For departmental use only — kindly do not share this list outside the group.",noDist:"District not recorded",importH:"Upload / update directory data",importP:"Select the officers-data.json file. This updates the directory and the mobile numbers in the officers' list.",importBtn:"Select file and upload",imported:n=>`Data for ${n} officers has been uploaded.`,st:{pending:"Pending",approved:"Approved",rejected:"Rejected",blocked:"Access blocked"},
 codeAdmH:"Access code",curCode:"Current code",noCodeSet:"No code has been set yet — enter one below.",newCode:"Set code",codeIn:"New code (letters/numbers; not case-sensitive)",codeBad:"Use only letters, numbers or - (3 to 30 characters).",newCodeNote:"Once a new code is set, the previous code will no longer be valid for new registrations. Officers already registered will continue to sign in with their passwords. The code may be entered in capital or small letters.",copyMsg:"Copy group message",
 grpMsg:u=>`UPFAS Connect — contact directory of the officers of the Finance & Accounts Service, Uttar Pradesh
 Search officers' contact numbers by post, district or name (Hindi/English).
@@ -231,7 +232,7 @@ const normCode=c=>c.toUpperCase().replace(/\s+/g,"");
 const fmtDate=ts=>{if(!ts||!ts.seconds)return "—";const d=new Date(ts.seconds*1000);return d.toLocaleDateString(L=="en"?"en-IN":"hi-IN",{day:"2-digit",month:"short",year:"numeric"})};
 let L="hi";try{L=localStorage.getItem("fo-lang")||"hi"}catch(e){}
 const T=()=>TX[L];
-let state={screen:"loading",user:null,isAdmin:false,rows:null,edits:{},editing:false,tab:"dir",q:"",d:"",p:"",msg:null,busy:false,code:""};
+let state={screen:"loading",user:null,isAdmin:false,rows:null,edits:{},sen:{rows:[],mark:{}},editing:false,tab:"dir",q:"",d:"",p:"",msg:null,busy:false,code:""};
 
 function applyLang(){document.documentElement.lang=L;document.title=T().title;
  document.querySelectorAll("[data-t]").forEach(e=>{const v=T()[e.dataset.t];if(typeof v=="string")e.textContent=v});
@@ -242,26 +243,29 @@ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
 
 /* ---------------- auth flow ---------------- */
 onAuthStateChanged(auth,async u=>{
- state.user=u;state.rows=null;state.isAdmin=false;
+ state.user=u;state.rows=null;state.isAdmin=false;state.isSuper=false;
  if(state.busy)return;              // registration in progress: that code moves the screens itself
  if(!u){if(state.screen!="register")state.screen="login";render();return}
  state.screen="loading";render();
  await afterSignIn();
 });
 async function afterSignIn(){
- const ap=getDoc(doc(db,"admins",state.user.uid)).then(x=>x.exists()).catch(()=>false);
+ const ap=getDoc(doc(db,"admins",state.user.uid)).then(x=>x.exists()?(x.data()&&x.data().super===true?"super":"admin"):false).catch(()=>false);
  await resolveAccess(ap);
 }
 async function resolveAccess(ap){
  const u=state.user;
  try{
   const ep=getDocs(collection(db,"edits")).catch(()=>null);
+  const sp=getDoc(doc(db,"directory","seniors")).catch(()=>null);
   const d=await getDoc(doc(db,"directory","main"));
+  const sd=await sp;state.sen=readSen(sd);
   state.edits={};const es=await ep;if(es)es.docs.forEach(x=>{state.edits[x.id]=x.data()});
   if(d.exists()){state.rows=JSON.parse(d.data().data);buildIndex()}else{state.rows=[];R=[]}
-  state.isAdmin=ap?await ap:state.isAdmin;
+  if(ap){const v=await ap;state.isAdmin=!!v;state.isSuper=v=="super"}
   state.screen="dir";
   updateDoc(doc(db,"users",u.uid),{lastLogin:serverTimestamp()}).catch(()=>{});
+  logDevice(u).catch(()=>{});
  }catch(e){
   try{
    const ud=await getDoc(doc(db,"users",u.uid));
@@ -296,7 +300,7 @@ function renderLogin(){const t=T();
  <form id="lf" novalidate><label for="lm">${t.mob}</label>${mobField("lm",state.lastMob||"")}
  <label for="lp">${t.pw}</label><input class="in" id="lp" type="password" autocomplete="current-password">
  <button class="btn" id="lb" type="submit">${t.login}</button></form>${msgHtml()}
- <button class="btn alt" id="toReg" type="button">${t.firstTime}</button><div class="note">${t.forgot}</div></div></div>`;
+ <button class="btn alt" id="toReg" type="button">${t.firstTime}</button><div class="note">${t.forgot}</div><div class="note">${t.devNote}</div></div></div>`;
  $("toReg").onclick=()=>{state.msg=null;state.screen="register";render()};
  $("lf").onsubmit=async e=>{e.preventDefault();const m=digits($("lm").value),pw=$("lp").value;state.lastMob=m;
   if(!/^[6-9]\d{9}$/.test(m)){state.msg={k:"err",t:t.badMob};return renderLogin()}
@@ -370,10 +374,28 @@ const TT=[["श्री","Mr."],["श्रीमती","Mrs."],["सुश्
 const splitT=(hn,en)=>{const m=hn.match(/^(श्रीमती|सुश्री|श्री|डा0|डॉ0|डॉ\.?|डा\.?)\s+/);let t=m?m[1]:"";if(/^डॉ|^डा/.test(t))t="डा0";
  return{t,hn:hn.replace(/^(श्रीमती|सुश्री|श्री|डा0|डॉ0|डॉ\.?|डा\.?)\s+/,""),en:en.replace(/^(Shri|Sri|Smt|Mrs|Ms|Mr|Dr|Sushri|Km|Kumari)\.?\s+/i,"")}};
 const myMob=()=>((state.user&&state.user.email)||"").split("@")[0];
-function buildIndex(){R=state.rows.map(r0=>{let[sl,hn,en,hp,ep,ph,batch,ds,tg,xs]=r0;const E=state.edits[String(sl)];let ex=xs||[],self=null;
+const readSen=sd=>{try{if(sd&&sd.exists()){const x=sd.data();return{rows:JSON.parse(x.data||"[]"),mark:JSON.parse(x.mark||"{}")}}}catch(_){}return{rows:[],mark:{}}};
+const saveSen=()=>setDoc(doc(db,"directory","seniors"),{data:JSON.stringify(state.sen.rows),mark:JSON.stringify(state.sen.mark),updatedAt:serverTimestamp()});
+async function devInfo(){const ua=navigator.userAgent;let model="",os="",br="";
+ try{const U=navigator.userAgentData;if(U&&U.getHighEntropyValues){const h=await U.getHighEntropyValues(["model","platformVersion","fullVersionList"]);model=h.model||"";const pf=U.platform||"";os=pf=="Android"?"Android "+String(h.platformVersion||"").split(".")[0]:pf;const b=(h.fullVersionList||U.brands||[]).find(x=>!/Not|Chromium/i.test(x.brand));if(b)br=b.brand.replace("Google ","")}}catch(_){}
+ let m;if(/iPhone/.test(ua)){model=model||"iPhone";os=os||("iOS "+((ua.match(/OS (\d+)/)||[])[1]||""))}
+ else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){model=model||"iPad";os=os||"iPadOS"}
+ else if(m=ua.match(/Android ([\d.]+);\s*([^;)]+)/)){if(!model&&m[2].trim()!="K")model=m[2].replace(/\s*Build.*$/,"").trim();os=os||"Android "+m[1].split(".")[0]}
+ else if(/Windows/.test(ua)){os="Windows";model=model||"Computer"}else if(/Macintosh/.test(ua)){os="macOS";model=model||"Mac"}else if(/Linux/.test(ua)){os=os||"Linux";model=model||"Computer"}
+ if(!br)br=/EdgA?\//.test(ua)?"Edge":/SamsungBrowser/.test(ua)?"Samsung Internet":/OPR|Opera/.test(ua)?"Opera":/FxiOS|Firefox/.test(ua)?"Firefox":/CriOS|Chrome/.test(ua)?"Chrome":/Safari/.test(ua)?"Safari":"";
+ const app=!!((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone);
+ return{model:(model||"—").slice(0,60),os:(os||"—").slice(0,40),br:(br||"—").slice(0,40),app}}
+async function logDevice(u){let did="",seen=false,last=0;
+ try{did=localStorage.getItem("fas-did")||"";if(!did){did=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/-/g,"").slice(0,24);localStorage.setItem("fas-did",did)}
+  seen=localStorage.getItem("fas-ds-"+u.uid)=="1";last=+(localStorage.getItem("fas-dl-"+u.uid)||0)}catch(_){did=did||"x"+Date.now()}
+ if(seen&&Date.now()-last<6*3600e3)return;
+ const i=await devInfo();const rec={uid:u.uid,mobile:mobOfUser(u),did,model:i.model,os:i.os,br:i.br,app:i.app,last:serverTimestamp()};if(!seen)rec.first=serverTimestamp();
+ await setDoc(doc(db,"devices",u.uid+"_"+did),rec,{merge:true});
+ try{localStorage.setItem("fas-ds-"+u.uid,"1");localStorage.setItem("fas-dl-"+u.uid,String(Date.now()))}catch(_){}}
+function buildIndex(){R=state.rows.concat(state.sen.rows).map(r0=>{let[sl,hn,en,hp,ep,ph,batch,ds,tg,xs,ry]=r0;const E=state.edits[String(sl)];const sen=r0.length>10,mk=state.sen.mark[String(sl)];const ret=sen?String(ry||"✓"):(mk!==undefined?String(mk||"✓"):"");let ex=xs||[],self=null;
  let pv=E&&E.pv||0;if(E&&E.hn)hn=E.hn;if(E&&E.en)en=E.en;if(E&&E.hp){hp=E.hp;ep=E.ep||E.hp;ds=Array.isArray(E.ds)?E.ds:ds;ex=(E.xs||[]).map(x=>[x,x]);tg=PT.filter(([h])=>sk(hp).includes(sk(h))).map(x=>x[1]).join(" ");self=E.at||true}
  const lat=(tg+" "+ds.join(" ")+" "+batch+" "+en+" "+ep+" "+ex.map(x=>x[1]).join(" ")).toLowerCase().split(/[^a-z0-9&]+/).filter(Boolean).map(nrm);
- return{sl,hn,en,hp,ep,ph,batch,ds,pv,lat,lsk:lat.map(cs),hin:(hn+" "+hp+" "+ex.map(x=>x[0]).join(" ")+" "+ds.map(x=>DHI[x]||"").join(" ")).split(/[\s,;:.()\-\/]+/).map(sk).filter(Boolean),ex,self,mine:!!ph&&("91"+ph)===myMob()}});dists=[...new Set(R.flatMap(r=>r.ds))].sort()}
+ if(ret)lat.push("retired","sevanivrt");return{sl,hn,en,hp,ep,ph,batch,ds,pv,ret,sen,lat,lsk:lat.map(cs),hin:((ret?"सेवानिवृत्त ":"")+hn+" "+hp+" "+ex.map(x=>x[0]).join(" ")+" "+ds.map(x=>DHI[x]||"").join(" ")).split(/[\s,;:.()\-\/]+/).map(sk).filter(Boolean),ex,self,mine:!!ph&&("91"+ph)===myMob()}});dists=[...new Set(R.flatMap(r=>r.ds))].sort()}
 const DHI={"Agra": "आगरा", "Aligarh": "अलीगढ़", "Ambedkar Nagar": "अम्बेडकरनगर", "Amethi": "अमेठी", "Amroha": "अमरोहा", "Auraiya": "औरैया", "Ayodhya": "अयोध्या", "Azamgarh": "आजमगढ़", "Baghpat": "बागपत", "Bahraich": "बहराइच", "Ballia": "बलिया", "Balrampur": "बलरामपुर", "Banda": "बाँदा", "Barabanki": "बाराबंकी", "Bareilly": "बरेली", "Basti": "बस्ती", "Bhadohi": "भदोही", "Bijnor": "बिजनौर", "Budaun": "बदायूँ", "Bulandshahr": "बुलन्दशहर", "Chandauli": "चन्दौली", "Chitrakoot": "चित्रकूट", "Deoria": "देवरिया", "Etah": "एटा", "Etawah": "इटावा", "Farrukhabad": "फर्रुखाबाद", "Fatehpur": "फतेहपुर", "Firozabad": "फिरोजाबाद", "Gautam Buddh Nagar": "गौतमबुद्धनगर", "Ghaziabad": "गाजियाबाद", "Ghazipur": "गाजीपुर", "Gonda": "गोण्डा", "Gorakhpur": "गोरखपुर", "Hamirpur": "हमीरपुर", "Hapur": "हापुड़", "Hardoi": "हरदोई", "Hathras": "हाथरस", "Jalaun": "जालौन", "Jaunpur": "जौनपुर", "Jhansi": "झाँसी", "Kannauj": "कन्नौज", "Kanpur": "कानपुर", "Kanpur Dehat": "कानपुर देहात", "Kanpur Nagar": "कानपुर नगर", "Kasganj": "कासगंज", "Kaushambi": "कौशाम्बी", "Kushinagar": "कुशीनगर", "Lakhimpur Kheri": "लखीमपुर खीरी", "Lalitpur": "ललितपुर", "Lucknow": "लखनऊ", "Maharajganj": "महराजगंज", "Mahoba": "महोबा", "Mainpuri": "मैनपुरी", "Mathura": "मथुरा", "Mau": "मऊ", "Meerut": "मेरठ", "Mirzapur": "मिर्जापुर", "Moradabad": "मुरादाबाद", "Muzaffarnagar": "मुजफ्फरनगर", "New Delhi": "नई दिल्ली", "Pilibhit": "पीलीभीत", "Pratapgarh": "प्रतापगढ़", "Prayagraj": "प्रयागराज", "Raebareli": "रायबरेली", "Rampur": "रामपुर", "Saharanpur": "सहारनपुर", "Sambhal": "सम्भल", "Sant Kabir Nagar": "संतकबीरनगर", "Shahjahanpur": "शाहजहाँपुर", "Shamli": "शामली", "Shravasti": "श्रावस्ती", "Siddharthnagar": "सिद्धार्थनगर", "Sitapur": "सीतापुर", "Sonbhadra": "सोनभद्र", "Sultanpur": "सुल्तानपुर", "Unnao": "उन्नाव", "Varanasi": "वाराणसी"};const dn=x=>L=="en"?x:(DHI[x]||x);
 const ini=n=>{const w=n.replace(/^(Smt|Shri|Sri|Ms|Mr|Mrs|Dr|Km|Kumari|Sushri)\.?\s+/i,"").split(/\s+/).filter(Boolean);return ((w[0]||"")[0]||"")+(w.length>1?w[w.length-1][0]:"")};
 const iniH=n=>{const w=n.replace(/^(श्रीमती|श्री|सुश्री|डा0|डॉ0|मो0|कु0)\s+/,"").split(/\s+/).filter(Boolean);const f=x=>(x.match(/^[\u0900-\u097F][\u093C\u094D]?[\u0900-\u097F]?/u)||[""])[0];const g=x=>{const m=x.match(/^[क-हअ-औ]/);return m?m[0]:x[0]||""};return g(w[0]||"")};
@@ -395,18 +417,18 @@ function card(r){const t=T(),en=L=="en";
  const nm=en?r.en:r.hn,nm2=en?r.hn:r.en,ps=en?r.ep:r.hp,ps2=en?r.hp:r.ep;
  const right=r.ph?`<div class="num">${esc(r.ph.replace(/(\d{5})(\d{5})/,"$1 $2"))}</div><div class="bt">${batchTxt(r.batch)}</div><div class="act"><a class="a call" href="tel:+91${esc(r.ph)}" target="_self">${IC.call}&nbsp;${t.call}</a><a class="a wa" href="${waLink(r.ph)}" target="_self" title="WhatsApp" aria-label="WhatsApp">${IC.wa}</a><button class="a sh" type="button" data-sl="${esc(r.sl)}" title="${t.share}" aria-label="${t.share}">${IC.share}</button><button class="a cp" type="button" data-n="${esc(r.ph)}" title="${t.copy}" aria-label="${t.copy}">${IC.cp}</button></div>`
  :`<div class="none">${t.nonum}</div><div class="bt">${batchTxt(r.batch)}</div>`;
- return `<article class="c"><div class="av" aria-hidden="true">${esc(en?ini(r.en).toUpperCase():iniH(r.hn))}${r.pv?`<img class="avimg" data-ph="${esc(r.sl)}" data-pv="${esc(r.pv)}" alt="">`:""}</div><div><div class="nm">${esc(nm)}</div><div class="ps">${esc(ps)}</div>${r.ex&&r.ex.length?r.ex.map(x=>`<div class="xc"><b>${t.addl}:</b> ${esc(en?x[1]:x[0])}</div>`).join(""):""}${r.ds.length?`<span class="dist">${IC.pin}${esc(r.ds.map(dn).join(" · "))}</span>`:""}${r.self?`<span class="selfup">✓ ${t.selfUp}${r.self.seconds?" · "+fmtDate(r.self):""}</span>`:""}${r.mine||state.isAdmin?`<button class="a edb" type="button" data-ed="${esc(r.sl)}">✎ ${r.mine?t.myEdit:t.adminEdit}</button>`:""}</div><div class="rt">${right}</div></article>`}
+ return `<article class="c"><div class="av" aria-hidden="true">${esc(en?ini(r.en).toUpperCase():iniH(r.hn))}${r.pv?`<img class="avimg" data-ph="${esc(r.sl)}" data-pv="${esc(r.pv)}" alt="">`:""}</div><div><div class="nm">${esc(nm)}</div>${r.ret?`<span class="retb">${t.retB}${r.ret!="✓"?" · "+esc(r.ret):""}</span>`:""}<div class="ps">${r.ret?`<b>${t.formerP}:</b> `:""}${esc(ps)}</div>${r.ex&&r.ex.length?r.ex.map(x=>`<div class="xc"><b>${t.addl}:</b> ${esc(en?x[1]:x[0])}</div>`).join(""):""}${r.ds.length?`<span class="dist">${IC.pin}${esc(r.ds.map(dn).join(" · "))}</span>`:""}${r.self?`<span class="selfup">✓ ${t.selfUp}${r.self.seconds?" · "+fmtDate(r.self):""}</span>`:""}${r.mine||state.isAdmin?`<button class="a edb" type="button" data-ed="${esc(r.sl)}">✎ ${r.mine?t.myEdit:t.adminEdit}</button>`:""}</div><div class="rt">${right}</div></article>`}
 function renderDir(){const t=T();
  if(!R.length){app.innerHTML=`<div class="wrap"><div class="card"><p>${t.noData}</p></div></div>`;return}
  app.innerHTML=`<div class="panel"><div class="wrap pi"><div class="sb">${IC.search}<input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search" placeholder="${esc(t.ph)}"></div>
  <div class="f"><select id="fd" aria-label="District"><option value="">${esc(t.alld)}</option>${dists.map(x=>`<option value="${esc(x)}">${esc(dn(x))}</option>`).join("")}</select>
- <select id="fp" aria-label="Post"><option value="">${esc(t.allp)}</option>${POSTS.map(([k,e,h])=>`<option value="${esc(k)}">${esc(L=="en"?e:h)}</option>`).join("")}</select></div></div></div>
+ <select id="fp" aria-label="Post"><option value="">${esc(t.allp)}</option>${POSTS.map(([k,e,h])=>`<option value="${esc(k)}">${esc(L=="en"?e:h)}</option>`).join("")}<option value="__ret">${esc(t.retOpt)}</option></select></div></div></div>
  <div class="wrap">${R.some(r=>r.mine)?`<button class="mine" id="mine" type="button">✎ ${t.myEdit}</button>`:""}<div class="meta" id="meta"></div><div class="list" id="list"></div></div>`;
  const qi=$("q"),fd=$("fd"),fp=$("fp");qi.value=state.q;fd.value=state.d;fp.value=state.p;
  const run=()=>{state.q=qi.value;state.d=fd.value;state.p=fp.value;
-  const q=(qi.value+" "+fp.value).toLowerCase().split(/\s+/).filter(Boolean),d=fd.value;
-  let res=R.filter(r=>(!d||r.ds.includes(d))&&q.every(x=>tokOk(r,x)));if(!q.length&&!d){const m=res.filter(r=>r.mine);res=m.concat(res.filter(r=>!r.mine))}else if(q.length){const sc=r=>{const raw=(r.hn+" "+r.hp+" "+r.en+" "+r.ep).toLowerCase();return q.reduce((n,x)=>n+(raw.includes(x)?1:0),0)};res=res.map(r=>[sc(r),r]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}const n=res.length;
-  $("meta").textContent=(q.length||d)?t.res(n):t.all(n);
+  const isR=fp.value=="__ret",q=(qi.value+" "+(isR?"":fp.value)).toLowerCase().split(/\s+/).filter(Boolean),d=fd.value;
+  let res=R.filter(r=>(!d||r.ds.includes(d))&&(isR?!!r.ret:!fp.value||!r.ret)&&q.every(x=>tokOk(r,x)));if(!q.length&&!d&&!isR){const m=res.filter(r=>r.mine);res=m.concat(res.filter(r=>!r.mine))}else if(q.length){const sc=r=>{const raw=(r.hn+" "+r.hp+" "+r.en+" "+r.ep).toLowerCase();return q.reduce((n,x)=>n+(raw.includes(x)?1:0),0)};res=res.map(r=>[sc(r),r]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}const n=res.length;
+  $("meta").textContent=(q.length||d||isR)?t.res(n):t.all(n);
   state.res=res;state.shown=40;setTimeout(()=>loadPhotos($("list")),0);$("list").innerHTML=n?res.slice(0,40).map(card).join("")+(n>40?`<button class="btn alt" id="moreb" type="button">${t.showMore(n-40)}</button>`:""):`<div class="empty">${t.none}</div>`};
  let tm;qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,180)};fd.onchange=fp.onchange=()=>{qi.value="";run()};
  if($("mine"))$("mine").onclick=()=>{state.editing=R.find(r=>r.mine).sl;render()};
@@ -432,6 +454,7 @@ function renderEdit(){const t=T(),r=R.find(x=>x.sl==state.editing);if(!r||!(r.mi
  <label for="ehp">${t.fHp}</label><textarea class="in" id="ehp" maxlength="300">${esc(r.hp)}</textarea>
  <label for="eep">${t.fEp}</label><textarea class="in" id="eep" maxlength="300">${esc(r.ep==r.hp?"":r.ep)}</textarea>
  <div class="f"><div><label for="ed1">${t.fDs}</label>${sel("ed1",r.ds[0])}</div><div><label for="ed2">${t.fDs2}</label>${sel("ed2",r.ds[1])}</div></div>
+ ${state.isAdmin&&!r.sen?`<label style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="eret"${r.ret?" checked":""} style="width:20px;height:20px">${t.markRet}</label><label for="ery">${t.rYear}</label><input class="in" id="ery" inputmode="numeric" maxlength="4" value="${esc(r.ret&&r.ret!="✓"?r.ret:"")}">`:""}
  <label for="exs">${t.fXs}</label><textarea class="in" id="exs" style="height:96px">${esc(r.ex.map(x=>L=="en"?x[1]:x[0]).join("\n"))}</textarea>
  <div id="em"></div>
  <button class="btn" id="esave" type="button">${t.save}</button><button class="btn alt" id="eback" type="button">${t.cancel}</button>
@@ -455,7 +478,10 @@ function renderEdit(){const t=T(),r=R.find(x=>x.sl==state.editing);if(!r||!(r.mi
   try{if(typeof newImg=="string"){await setDoc(doc(db,"photos",String(r.sl)),{img:newImg,mobile:myMob(),at:serverTimestamp()});pv=Date.now()}
    else if(newImg===null){await deleteDoc(doc(db,"photos",String(r.sl))).catch(()=>{});pv=0}
    const rec={hn:hn.slice(0,80),en:en.slice(0,80),hp:hp.slice(0,300),ep:ep.slice(0,300),ds,xs,mobile:myMob(),at:serverTimestamp()};if(pv)rec.pv=pv;
-   await setDoc(doc(db,"edits",String(r.sl)),rec);
+   const same=!E&&newImg===undefined&&hn==r.hn&&(en||r.en)==r.en&&hp==r.hp&&(ep||hp)==r.ep&&ds.join()==r.ds.join()&&xs.join("\n")==r.ex.map(x=>x[0]).join("\n");
+   if(!same)await setDoc(doc(db,"edits",String(r.sl)),rec);
+   if($("eret")){const k=String(r.sl),on=$("eret").checked,y=$("ery").value.replace(/\D/g,"").slice(0,4),cur=state.sen.mark[k];
+    if(on?(cur===undefined||cur!==y):cur!==undefined){if(on)state.sen.mark[k]=y;else delete state.sen.mark[k];await saveSen()}}
    await done();state.editing=false;if(state.tab!="admin"){state.q=L=="en"?r.en:r.hn;state.d="";state.p=""}render()}
   catch(e){b.disabled=false;$("em").innerHTML=`<div class="msg err">${esc(t.err+(e.code||e.message))}</div>`}};
  if($("ereset"))$("ereset").onclick=async()=>{try{if(E&&E.pv)await deleteDoc(doc(db,"photos",String(r.sl))).catch(()=>{});await deleteDoc(doc(db,"edits",String(r.sl)));await done();state.editing=false;render()}catch(e){$("em").innerHTML=`<div class="msg err">${esc(t.err+(e.code||e.message))}</div>`}};
@@ -464,9 +490,10 @@ function renderEdit(){const t=T(),r=R.find(x=>x.sl==state.editing);if(!r||!(r.mi
 /* ---------------- admin ---------------- */
 async function renderAdmin(){const t=T();
  app.innerHTML=`<div class="wrap"><div class="spin"></div></div>`;
- let users=[],code="";
+ let users=[],code="",devs=[];
  try{const s=await getDocs(collection(db,"users"));users=s.docs.map(d=>({id:d.id,...d.data()}));
-  try{const se=await getDocs(collection(db,"edits"));state.edits={};se.docs.forEach(x=>{state.edits[x.id]=x.data()});buildIndex()}catch(_){}
+  try{const se=await getDocs(collection(db,"edits"));state.edits={};se.docs.forEach(x=>{state.edits[x.id]=x.data()});state.sen=readSen(await getDoc(doc(db,"directory","seniors")));buildIndex()}catch(_){}
+  if(state.isSuper)try{const sv=await getDocs(collection(db,"devices"));devs=sv.docs.map(d=>d.data())}catch(_){devs=null}
 }
  catch(e){app.innerHTML=`<div class="wrap"><div class="msg err">${esc(t.err+(e.code||e.message))}</div></div>`;return}
  const byPh={};R.forEach(r=>{if(r.ph)byPh["91"+r.ph]=r});
@@ -480,7 +507,7 @@ async function renderAdmin(){const t=T();
  const btn=(id,s,label,cls)=>`<button class="a ${cls}" type="button" data-id="${esc(id)}" data-s="${s}">${label}</button>`;
  const delBtn=id=>`<button class="a" type="button" data-del="${esc(id)}" title="${esc(t.del)}" aria-label="${esc(t.del)}">✕</button>`;
  const link=location.origin+location.pathname.replace(/index\.html$/,"");
- const grp={};R.forEach(r=>{const k=sk(r.hp);if(k)(grp[k]=grp[k]||[]).push(r)});
+ const grp={};R.filter(r=>!r.ret).forEach(r=>{const k=sk(r.hp);if(k)(grp[k]=grp[k]||[]).push(r)});
  const dups=Object.values(grp).filter(g=>g.length>1&&g.some(r=>r.self));
  app.innerHTML=`<div class="wrap adm">
  <div class="sec">${t.dupH}<span class="pill ${dups.length?"pending":""}">${dups.length}</span></div>
@@ -496,35 +523,68 @@ async function renderAdmin(){const t=T();
  <div class="list">${Object.entries(state.edits).sort((a,b)=>(b[1].at?.seconds||0)-(a[1].at?.seconds||0)).map(([sl,E])=>{const o=state.rows.find(x=>String(x[0])==sl)||[];const en=L=="en";
   return `<article class="c"><div><div class="nm">${esc(en?(E.en||o[2]):(E.hn||o[1]))}</div>${(E.hn&&E.hn!=o[1])||(E.en&&E.en!=o[2])?`<div class="ps2">${t.oldL}: ${esc(o[1])} / ${esc(o[2])}</div>`:""}<div class="ps2">${t.oldL}: ${esc(en?o[4]:o[3])}${(o[9]||[]).length?" · "+t.addl+": "+esc(o[9].map(x=>en?x[1]:x[0]).join("; ")):""}</div><div class="ps"><b>${t.newL}:</b> ${esc(E.hp)}${(E.xs||[]).length?" · "+t.addl+": "+esc(E.xs.join("; ")):""}${(E.ds||[]).length?" · "+esc(E.ds.map(dn).join(", ")):""}</div><div class="ps2">${fmtDate(E.at)}</div></div><div class="rt"><div class="act"><button class="a no" type="button" data-undo="${esc(sl)}">${t.undo}</button></div></div></article>`}).join("")||`<div class="empty">${t.noEdits}</div>`}</div>
  <p class="note" style="margin:-8px 0 0">${t.editsNote}</p>
- <div class="sec">${t.pdfH}</div><div class="card" style="margin:0;max-width:none"><p>${t.pdfP}</p><label for="pord">${t.pdfOrd}</label><select class="in" id="pord"><option value="list">${t.ordList}</option><option value="dist">${t.ordDist}</option><option value="post">${t.ordPost}</option></select><button class="btn" id="pdfb" type="button">${t.pdfBtn}</button></div>
- <div class="sec">${t.importH}</div><div class="card" style="margin:0 0 24px;max-width:none"><p>${t.importP}</p><input type="file" id="imp" accept=".json,application/json" hidden><button class="btn alt" id="impb" type="button">${t.importBtn}</button><div id="impm"></div></div></div>`;
+ <div class="sec">${t.retH}<span class="pill">${state.sen.rows.length}</span></div>
+ <div class="list">${R.filter(r=>r.sen).map(r=>`<article class="c"><div><div class="nm">${esc(L=="en"?r.en||r.hn:r.hn)}</div><div class="ps">${t.formerP}: ${esc(L=="en"?r.ep:r.hp)}</div><div class="ps2">${esc((r.ph||"").replace(/(\d{5})(\d{5})/,"+91 $1 $2"))}${r.ret!="✓"?" · "+t.retB+" "+esc(r.ret):""}</div></div><div class="rt"><div class="act"><button class="a" type="button" data-ed="${esc(r.sl)}">✎</button><button class="a no" type="button" data-rdel="${esc(r.sl)}">${t.rDel}</button></div></div></article>`).join("")||`<div class="empty">${t.rNone}</div>`}</div>
+ <div class="card" style="margin:12px 0 0;max-width:none"><p>${t.retP}</p>
+ <label for="rtt">${t.fTt}</label><select class="in" id="rtt"><option value="">${esc(t.noTt)}</option>${TT.map(([h,e])=>`<option value="${h}">${h} / ${e}</option>`).join("")}</select>
+ <div class="f"><div><label for="rhn">${t.fHn}</label><input class="in" id="rhn" maxlength="70"></div><div><label for="ren">${t.fEn}</label><input class="in" id="ren" maxlength="70"></div></div>
+ <label for="rmb">${t.mob}</label>${mobField("rmb")}
+ <label for="rhp">${t.rPost}</label><input class="in" id="rhp" maxlength="200"><label for="rep">${t.rPostEn}</label><input class="in" id="rep" maxlength="200">
+ <div class="f"><div><label for="rry">${t.rYear}</label><input class="in" id="rry" inputmode="numeric" maxlength="4"></div><div><label for="rbt">${t.rBatch}</label><input class="in" id="rbt" inputmode="numeric" maxlength="4"></div></div>
+ <label for="rds">${t.fDs}</label><select class="in" id="rds"><option value="">${esc(t.noneD)}</option>${Object.keys(DHI).sort((a,b)=>dn(a).localeCompare(dn(b),L=="en"?"en":"hi")).map(x=>`<option value="${esc(x)}">${esc(dn(x))}</option>`).join("")}</select>
+ <button class="btn" id="radd" type="button">${t.rAdd}</button><div id="rmsg"></div></div>
+ ${state.isSuper?devHtml(devs,users,byPh,t):""}
+ ${state.isSuper?`<div class="sec">${t.pdfH}</div><div class="card" style="margin:0;max-width:none"><p>${t.pdfP}</p><label for="pord">${t.pdfOrd}</label><select class="in" id="pord"><option value="list">${t.ordList}</option><option value="dist">${t.ordDist}</option><option value="post">${t.ordPost}</option></select><button class="btn" id="pdfb" type="button">${t.pdfBtn}</button></div>
+ <div class="sec">${t.importH}</div><div class="card" style="margin:0 0 24px;max-width:none"><p>${t.importP}</p><input type="file" id="imp" accept=".json,application/json" hidden><button class="btn alt" id="impb" type="button">${t.importBtn}</button><div id="impm"></div></div>`:""}</div>`;
  app.querySelectorAll("button[data-s]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"users",b.dataset.id),{status:b.dataset.s});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
  app.querySelectorAll("button[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.armed!="1"){b.dataset.armed="1";b.textContent=t.del+"?";return}
   b.disabled=true;try{await deleteDoc(doc(db,"users",b.dataset.del));renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
  app.querySelectorAll("button[data-ed]").forEach(b=>b.onclick=()=>{state.editing=+b.dataset.ed;render()});
  app.querySelectorAll("button[data-undo]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{if((state.edits[b.dataset.undo]||{}).pv)await deleteDoc(doc(db,"photos",b.dataset.undo)).catch(()=>{});await deleteDoc(doc(db,"edits",b.dataset.undo));delete state.edits[b.dataset.undo];buildIndex();renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
  $("cpm").onclick=async()=>{const m=t.grpMsg(link);try{await navigator.clipboard.writeText(m);$("genm").innerHTML=`<div class="msg ok">${esc(t.copied)}</div>`}catch(_){$("genm").innerHTML=`<div class="msg" style="white-space:pre-wrap;user-select:all">${esc(m)}</div>`}};
- $("pdfb").onclick=()=>exportPdf($("pord").value);
- $("impb").onclick=()=>$("imp").click();
+ if(state.isSuper)$("pdfb").onclick=()=>exportPdf($("pord").value);
+ if($("devall"))$("devall").onclick=()=>{app.querySelectorAll(".devx").forEach(x=>x.hidden=false);$("devall").remove()};
+ app.querySelectorAll("button[data-rdel]").forEach(b=>b.onclick=async()=>{if(b.dataset.armed!="1"){b.dataset.armed="1";b.textContent=t.rDel+"?";return}
+  b.disabled=true;const sl=+b.dataset.rdel,row=state.sen.rows.find(x=>x[0]==sl);
+  try{state.sen.rows=state.sen.rows.filter(x=>x[0]!=sl);await saveSen();if(row&&row[5])await deleteDoc(doc(db,"allowedPhones","91"+row[5])).catch(()=>{});
+   await deleteDoc(doc(db,"edits",String(sl))).catch(()=>{});await deleteDoc(doc(db,"photos",String(sl))).catch(()=>{});delete state.edits[String(sl)];buildIndex();renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ $("radd").onclick=async()=>{const m=$("rmsg"),tt=TT.find(x=>x[0]==$("rtt").value),hn0=$("rhn").value.trim().replace(/\s+/g," "),en0=$("ren").value.trim().replace(/\s+/g," "),ph=digits($("rmb").value),hp=$("rhp").value.trim().replace(/\s+/g," ");
+  if(hn0.length<2||!/^\d{10}$/.test(ph)||!hp){m.innerHTML=`<div class="msg err">${esc(t.rNeed)}</div>`;return}
+  if(R.some(r=>r.ph==ph)){m.innerHTML=`<div class="msg err">${esc(t.rDup)}</div>`;return}
+  const b=$("radd");b.disabled=true;const sl=Math.max(5000,...state.sen.rows.map(x=>x[0]))+1,ds=$("rds").value?[$("rds").value]:[];
+  const row=[sl,(tt?tt[0]+" ":"")+hn0,en0?(tt?tt[1]+" ":"")+en0:hn0,hp,$("rep").value.trim().replace(/\s+/g," ")||hp,ph,$("rbt").value.replace(/\D/g,""),ds,"",[],$("rry").value.replace(/\D/g,"").slice(0,4)];
+  try{state.sen.rows.push(row);await saveSen();await setDoc(doc(db,"allowedPhones","91"+ph),{ok:true,sl:[sl]});buildIndex();renderAdmin()}
+  catch(e){state.sen.rows=state.sen.rows.filter(x=>x[0]!=sl);b.disabled=false;m.innerHTML=`<div class="msg err">${esc(t.err+(e.code||e.message))}</div>`}};
+ if(state.isSuper){$("impb").onclick=()=>$("imp").click();
  $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$("impm");
   try{const rows=JSON.parse(await f.text());if(!Array.isArray(rows)||!rows.length||!Array.isArray(rows[0]))throw new Error("format");
    await setDoc(doc(db,"directory","main"),{data:JSON.stringify(rows),count:rows.length,updatedAt:serverTimestamp()});
    const pm={};rows.forEach(r=>{if(/^\d{10}$/.test(r[5]))(pm[r[5]]=pm[r[5]]||[]).push(+r[0])});const phones=Object.keys(pm);
    for(let i=0;i<phones.length;i+=400){const b=writeBatch(db);phones.slice(i,i+400).forEach(p=>b.set(doc(db,"allowedPhones","91"+p),{ok:true,sl:pm[p]}));await b.commit()}
    state.rows=rows;buildIndex();m.innerHTML=`<div class="msg ok">${esc(t.imported(rows.length))}</div>`}
-  catch(err){m.innerHTML=`<div class="msg err">${esc(t.err+(err.code||err.message))}</div>`}};
+  catch(err){m.innerHTML=`<div class="msg err">${esc(t.err+(err.code||err.message))}</div>`}}}
 }
+function devHtml(devs,users,byPh,t){if(devs===null)return "";const en=L=="en",g={};devs.forEach(d=>{(g[d.mobile]=g[d.mobile]||[]).push(d)});
+ const uN={};users.forEach(u=>{uN[u.mobile]=u.name});
+ const arr=Object.entries(g).map(([mb,ds])=>{ds.sort((a,b)=>(b.last?.seconds||0)-(a.last?.seconds||0));return[mb,ds]}).sort((a,b)=>b[1].length-a[1].length||(b[1][0].last?.seconds||0)-(a[1][0].last?.seconds||0));
+ const multi=arr.filter(x=>x[1].length>1).length;
+ return `<div class="sec">${t.devH}<span class="pill ${multi?"pending":""}">${arr.length}</span></div><p class="note" style="margin:0 0 10px">${t.devP}</p>
+ <div class="list">${arr.map(([mb,ds],i)=>{const o=byPh[mb];const nm=(o?(en?o.en:o.hn):uN[mb])||"—";
+  return `<article class="c${i>=25?" devx":""}"${i>=25?" hidden":""}><div><div class="nm">${esc(nm)} <span class="pill ${ds.length>1?"pending":""}">${t.devN(ds.length)}</span></div><div class="ps2">${esc(String(mb).replace(/^91(\d{5})(\d{5})$/,"+91 $1 $2"))}</div>${ds.map(d=>`<div class="ps" style="margin-top:6px">📱 <b>${esc(d.model)}</b> · ${esc(d.os)} · ${esc(d.br)}${d.app?" · "+t.devApp:""}<div class="ps2">${t.devFirst}: ${fmtDate(d.first)} · ${t.devLast}: ${fmtDate(d.last)}</div></div>`).join("")}</div></article>`}).join("")||`<div class="empty">${t.noDev}</div>`}
+ ${arr.length>25?`<button class="btn alt" id="devall" type="button">${t.devAll(arr.length)}</button>`:""}</div>`}
 function pdfHtml(ord){const t=T(),en=L=="en",today=new Date().toLocaleDateString(en?"en-IN":"hi-IN",{day:"2-digit",month:"long",year:"numeric"});
  const nm=r=>en?r.en:r.hn,ps=r=>en?r.ep:r.hp,ph=r=>r.ph?r.ph.replace(/(\d{5})(\d{5})/,"$1 $2"):"—",bt=r=>(String(r.batch).match(/\d{4}(?:-\d{2})?/)||[""])[0];
  const xs=r=>r.ex&&r.ex.length?`<div class="x">${t.addl}: ${r.ex.map(x=>esc(en?x[1]:x[0])).join("; ")}</div>`:"";
- const row=(r,i,showD)=>`<tr><td class="n">${i}</td><td class="nm">${esc(nm(r))}</td><td>${esc(ps(r))}${xs(r)}</td>${showD?`<td>${esc(r.ds.map(dn).join(", "))}</td>`:""}<td class="m">${ph(r)}</td><td class="b">${bt(r)}</td></tr>`;
+ const row=(r,i,showD)=>`<tr><td class="n">${i}</td><td class="nm">${esc(nm(r))}</td><td>${r.ret?t.formerP+": ":""}${esc(ps(r))}${r.ret&&r.ret!="✓"?` <span class="x">(${t.retB} ${esc(r.ret)})</span>`:""}${xs(r)}</td>${showD?`<td>${esc(r.ds.map(dn).join(", "))}</td>`:""}<td class="m">${ph(r)}</td><td class="b">${bt(r)}</td></tr>`;
  const head=showD=>`<thead><tr><th class="n">${t.cSl}</th><th>${t.cName}</th><th>${t.cPost}</th>${showD?`<th>${t.cDist}</th>`:""}<th class="m">${t.cMob}</th><th class="b">${t.cBatch}</th></tr></thead>`;
  let body="";
- if(ord=="dist"){const g={};R.forEach(r=>{(r.ds.length?r.ds:["~"]).forEach(d=>(g[d]=g[d]||[]).push(r))});
+ const RA=R.filter(r=>!r.ret),RR=R.filter(r=>r.ret);
+ if(ord=="dist"){const g={};RA.forEach(r=>{(r.ds.length?r.ds:["~"]).forEach(d=>(g[d]=g[d]||[]).push(r))});
   const keys=Object.keys(g).sort((a,b)=>a=="~"?1:b=="~"?-1:dn(a).localeCompare(dn(b),en?"en":"hi"));
   body=keys.map(k=>`<h2>${esc(k=="~"?t.noDist:dn(k))} <span>(${g[k].length})</span></h2><table>${head(false)}<tbody>${g[k].map((r,i)=>row(r,i+1,false)).join("")}</tbody></table>`).join("")}
- else{let list=R.slice();if(ord=="post"){const key=r=>sk(ps(r)).replace(/^(वरिष्ठ|मुख्य|सहायक|उप|अपर|संयुक्त)/,"");list.sort((a,b)=>ps(a).localeCompare(ps(b),en?"en":"hi"))}
+ else{let list=RA.slice();if(ord=="post"){const key=r=>sk(ps(r)).replace(/^(वरिष्ठ|मुख्य|सहायक|उप|अपर|संयुक्त)/,"");list.sort((a,b)=>ps(a).localeCompare(ps(b),en?"en":"hi"))}
   body=`<table>${head(true)}<tbody>${list.map((r,i)=>row(r,i+1,true)).join("")}</tbody></table>`}
+ if(RR.length)body+=`<h2>${t.retH} <span>(${RR.length})</span></h2><table>${head(true)}<tbody>${RR.map((r,i)=>row(r,i+1,true)).join("")}</tbody></table>`;
  return `<!DOCTYPE html><html lang="${L}"><head><meta charset="utf-8"><title>UPFAS Connect — ${t.pdfTitle}</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>@page{size:A4;margin:14mm 11mm 16mm;@bottom-center{content:counter(page) " / " counter(pages);font:9pt "Noto Sans",sans-serif;color:#666}}
@@ -539,7 +599,7 @@ tbody tr:nth-child(even) td{background:#f6f7fb}.n{width:34px;text-align:right;co
 .foot{margin-top:10px;font-size:8.5pt;color:#777;text-align:center}
 @media screen{body{max-width:900px;margin:20px auto;padding:0 16px}}</style></head><body>
 <div class="hd"><img src="${location.origin+location.pathname.replace(/[^/]*$/,"")}logo.png"><div><h1>UPFAS Connect — ${t.pdfTitle}</h1><div class="s">${en?"Finance & Accounts Service, Uttar Pradesh":"वित्त एवं लेखा सेवा, उत्तर प्रदेश"}</div></div></div>
-<div class="meta"><span>${t.pdfAsOn}: ${today}</span><span>${t.pdfTotal(R.length)}</span></div>${body}<div class="foot">${t.pdfFoot}</div>
+<div class="meta"><span>${t.pdfAsOn}: ${today}</span><span>${t.pdfTotal(RA.length)}</span></div>${body}<div class="foot">${t.pdfFoot}</div>
 <script>document.fonts.ready.then(()=>setTimeout(()=>print(),400))<\/script></body></html>`}
 function exportPdf(ord){const h=pdfHtml(ord),u=URL.createObjectURL(new Blob([h],{type:"text/html"}));const w=window.open(u,"_blank");if(!w)location.href=u}
 function alertMsg(e){const d=document.createElement("div");d.className="msg err";d.textContent=T().err+(e.code||e.message);app.prepend(d)}
