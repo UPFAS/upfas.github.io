@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172347">
+<title>UPFAS Connect</title>
+<meta name="apple-mobile-web-app-title" content="UPFAS Connect">
+<meta name="application-name" content="UPFAS Connect">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--ink:#1b2033;--ink2:#3a4156;--mut:#5b6274;--line:#dde1ea;--line2:#cdd3df;--mist:#eef0f4;--paper:#fff;
+--indigo:#172347;--indigo2:#0f1833;--indigoS:#e9ecf5;--brass:#a8823c;--brassL:#d9b870;--brassS:#f6efe0;
+--ok:#128937;--okT:#00522c;--okS:#f2fcef;--errT:#8a1a16;--errS:#fff6f5;--warnT:#8a4a00;
+--serif:"Tiro Devanagari Hindi","Noto Serif Devanagari",Georgia,serif;--sans:"Noto Sans","Noto Sans Devanagari",system-ui,sans-serif;
+--guil:none;--ros:none}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1rem/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+:lang(hi) body{font-family:"Noto Sans Devanagari","Noto Sans",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding-left:18px;padding-right:18px}
+input,select,button,textarea{font:inherit;font-size:1rem;color:var(--ink)}
+:focus-visible{outline:2px solid var(--brassL);outline-offset:2px}
+/* ---------- header: engraved treasury band ---------- */
+header{background:var(--indigo) var(--guil) center/360px repeat;color:#fff;position:relative;border-bottom:1px solid var(--brass)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.brand>div:last-child{min-width:0}
+.seal{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--indigo2) var(--ros) center/112% no-repeat;box-shadow:0 0 0 1px var(--brass),0 0 0 4px var(--indigo2),0 0 0 5px rgba(201,164,92,.55)}
+.seal span{font:400 14px/1 var(--serif);color:var(--brassL);letter-spacing:.02em;transform:translateY(1px)}
+.logo{flex:none;width:48px;height:48px;border-radius:12px;box-shadow:0 0 0 1px var(--brass)}
+.ttl{font:400 1.375rem/1.2 var(--serif);margin:0;letter-spacing:.005em;}
+.sub{font-size:.78rem;color:#c9cfdf;line-height:1.4;margin-top:3px}
+.hr{display:flex;gap:8px;align-items:center;flex:none}
+.lg{display:flex;border:1px solid rgba(217,184,112,.45);border-radius:999px;padding:2px}
+.lg button{border:0;background:transparent;color:#e8ebf3;min-height:30px;min-width:38px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+.lg button[aria-pressed=true]{background:var(--brassL);color:var(--indigo2)}
+.out{width:38px;height:38px;border-radius:50%;border:1px solid rgba(217,184,112,.45);font-size:0;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b870' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15 17l5-5-5-5M20 12H9'/%3E%3C/svg%3E") center/17px no-repeat}
+.tabs{display:flex;gap:6px}
+.tabs button{background:transparent;border:0;color:#c9cfdf;padding:10px 12px;font-size:.9375rem;font-weight:600;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--brassL)}
+/* ---------- gate screens (login / register / request) ---------- */
+body[data-s=gate]{background:var(--indigo2) var(--guil) center/360px repeat}
+body[data-s=gate] header{background:transparent;border-bottom-color:transparent}
+body[data-s=gate] footer{color:#aeb6cb;border-top-color:rgba(255,255,255,.12)}
+body[data-s=gate] footer [data-t=credit]{color:var(--brassL)}
+.card{position:relative;background:var(--paper);border-radius:18px;padding:52px 24px 26px;margin:52px auto 28px;max-width:430px;box-shadow:0 24px 60px rgba(5,10,30,.45);border-top:3px solid var(--brass)}
+.card .seal{position:absolute;top:-30px;left:50%;margin-left:-30px;width:60px;height:60px}
+.card .seal svg{width:24px;height:24px;color:var(--brassL)}
+.card h2{font:400 1.75rem/1.25 var(--serif);margin:0 0 6px;text-align:center;color:var(--indigo)}
+.card p{color:var(--mut);margin:0 0 18px;font-size:.9rem;text-align:center}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--ink2);margin:16px 0 6px}
+.in{width:100%;height:50px;border:1px solid var(--line2);border-radius:12px;padding:0 14px;background:#fafbfd;transition:border-color .15s,box-shadow .15s,background .15s}
+.in:focus{outline:0;background:#fff;border-color:var(--brass);box-shadow:0 0 0 3px rgba(168,130,60,.18)}
+textarea.in{height:84px;padding:12px 14px;resize:vertical}
+.ph{display:flex;gap:8px}.ph span{display:flex;align-items:center;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:var(--mist);font-weight:600;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:12px;border:0;background:var(--indigo);color:#fff;font-weight:600;letter-spacing:.01em;cursor:pointer;margin-top:22px;box-shadow:inset 0 -2px 0 var(--brass)}
+.btn:hover{background:#1f2e5c}
+.btn.alt{background:transparent;color:var(--indigo);box-shadow:none;border:1px solid var(--line2);margin-top:12px}
+.btn.alt:hover{background:var(--mist)}
+.btn:disabled{opacity:.55;cursor:wait}
+.msg{font-size:.875rem;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--indigoS)}
+.msg.err{background:var(--errS);color:var(--errT)}.msg.ok{background:var(--okS);color:var(--okT)}
+.note{font-size:.8rem;color:var(--mut);margin-top:20px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
+/* ---------- search panel continues the band ---------- */
+.panel{position:sticky;top:0;z-index:5;background:var(--indigo) var(--guil) center/360px repeat;border-bottom:1px solid var(--brass);box-shadow:0 8px 20px rgba(15,24,51,.18)}
+.pi{padding-top:4px;padding-bottom:14px}
+.sb{position:relative}.sb svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--brass)}
+.sb input{width:100%;height:54px;border:0;border-radius:14px;padding:0 16px 0 48px;background:#fff;box-shadow:0 0 0 1px rgba(217,184,112,.5)}
+.sb input::-webkit-search-cancel-button{-webkit-appearance:none;width:18px;height:18px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8823c' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/18px no-repeat}
+.sb input:focus{outline:0;box-shadow:0 0 0 2px var(--brassL)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+select{height:44px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;padding:0 12px;width:100%;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b870' stroke-width='2.2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+select option{color:var(--ink);background:#fff}
+.adm select,.card select{background-color:#fff;color:var(--ink);border-color:var(--line2)}
+.ex{display:flex;gap:8px;overflow-x:auto;margin-top:10px;align-items:center;scrollbar-width:none}
+.ex::-webkit-scrollbar{display:none}
+.ex .lb{font-size:.75rem;color:#aeb6cb;flex:none}
+.ex button{flex:none;border:1px solid rgba(217,184,112,.4);border-radius:999px;background:transparent;padding:0 14px;min-height:34px;font-size:.8125rem;color:#e8ebf3;cursor:pointer;white-space:nowrap}
+.ex button:hover{background:rgba(217,184,112,.14)}
+.meta{font-size:.85rem;color:var(--mut);padding:18px 2px 10px}
+/* ---------- officer card ---------- */
+.list{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
+.c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;padding:18px;background:var(--paper);border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(23,35,71,.04)}
+.av{grid-row:span 2;width:46px;height:46px;border-radius:50%;background:var(--brassS);color:var(--brass);display:grid;place-items:center;font:400 20px/1 var(--serif);box-shadow:inset 0 0 0 1px rgba(168,130,60,.45)}
+.nm{font:400 1.3rem/1.3 var(--serif);color:var(--indigo)}
+.ps{font-size:.92rem;color:var(--ink2);margin-top:4px;line-height:1.55}
+.xc{font-size:.82rem;margin-top:10px;padding:9px 12px;border-left:3px solid var(--brass);background:var(--brassS);color:#4a3a1a;border-radius:0 10px 10px 0;line-height:1.5}.xc b{color:var(--warnT);font-weight:700}
+.dist{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:.78rem;font-weight:600;color:var(--brass)}.dist svg{width:14px;height:14px}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.num{font:400 1.55rem/1 var(--serif);letter-spacing:.04em;white-space:nowrap;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.bt{font-size:.76rem;color:var(--mut);white-space:nowrap}.bt b{color:var(--ink);font-weight:700}
+.act{display:flex;gap:8px}
+.a{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;min-width:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:var(--paper);color:var(--ink2);text-decoration:none;font-size:.9rem;font-weight:600;cursor:pointer}
+.a svg{width:18px;height:18px}.a:hover{background:var(--mist)}
+.a.call{background:var(--indigo);border-color:var(--indigo);color:#fff;padding:0 20px;box-shadow:inset 0 -2px 0 var(--brass)}.a.call svg{color:var(--brassL)}.a.call:hover{background:#1f2e5c}
+.a.wa{color:#128937}
+.a.ok{background:var(--ok);border-color:var(--ok);color:#fff}.a.no{color:var(--errT)}
+.none{font-size:.82rem;color:var(--mut);font-style:italic}
+.empty{padding:34px 18px;color:var(--mut);text-align:center;background:var(--paper);border:1px dashed var(--line2);border-radius:16px}
+/* ---------- admin ---------- */
+.sec{font:400 1.25rem/1.3 var(--serif);color:var(--indigo);margin:28px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.pill{font:600 .75rem/1 var(--sans);border-radius:999px;padding:5px 10px;background:var(--mist);color:var(--mut)}
+.pill.pending{background:var(--brassS);color:var(--warnT)}.pill.approved,.pill.auto{background:var(--okS);color:var(--okT)}.pill.rejected,.pill.blocked{background:var(--errS);color:var(--errT)}
+.adm .c{grid-template-columns:minmax(0,1fr) auto}
+.adm .card{margin:0;max-width:none;padding:20px;box-shadow:0 1px 0 rgba(23,35,71,.04);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:16px}
+.adm .card p,.adm .card h2{text-align:left}
+.adm .note{text-align:left}
+/* ---------- footer ---------- */
+footer{color:var(--mut);font-size:.75rem;line-height:1.7;text-align:center;border-top:1px solid var(--line);margin-top:8px;padding:18px 0 40px}
+footer [data-t=credit]{display:inline-block;font:400 .95rem/1.4 var(--serif);color:var(--indigo);margin-bottom:4px}
+.spin{width:30px;height:30px;border:2px solid rgba(168,130,60,.25);border-top-color:var(--brass);border-radius:50%;animation:s 1s linear infinite;margin:70px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation:none}}
+@media(max-width:560px){.c{grid-template-columns:auto minmax(0,1fr)}.rt{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left;gap:10px;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}.act{flex-basis:100%}.a.call{flex:1}.adm .c{grid-template-columns:minmax(0,1fr)}.ttl{font-size:1.2rem}:lang(en) .ttl{font-size:1.1rem}.seal{width:42px;height:42px}.logo{width:44px;height:44px}.seal span{font-size:12.5px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hd">
+<div class="brand"><img class="logo" src="logo.png" alt="" width="48" height="48"><div><h1 class="ttl" data-t="title"></h1><div class="sub" data-t="sub"></div></div></div>
+<div class="hr"><div class="lg" role="group" aria-label="Language"><button type="button" data-l="hi">हिंदी</button><button type="button" data-l="en">EN</button></div><button class="out" id="out" type="button" hidden data-t="signout"></button></div>
+</div>
+<div class="wrap tabs" id="tabs" hidden><button type="button" data-tab="dir" data-t="tabDir"></button><button type="button" data-tab="admin" data-t="tabAdmin"></button></div>
+</header>
+<div id="app"><div class="spin"></div></div>
+<div class="wrap"><footer><span data-t="credit"></span><br><span data-t="foot"></span></footer></div>
+
+<script type="module">
+/* ============================================================
+   STEP: Firebase console > Project settings > Your apps > Web app
+   se apna config yahan paste karein (ye public hota hai, secret nahi).
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyCsTj4I1WBQS2utR2GHg0nd07B3PPgwzHM",
+  authDomain: "upfas-officers-directory.firebaseapp.com",
+  projectId: "upfas-officers-directory",
+  storageBucket: "upfas-officers-directory.firebasestorage.app",
+  messagingSenderId: "1066773694730",
+  appId: "1:1066773694730:web:de71f9b06cdd3baee412f3"
+};
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const fb = initializeApp(firebaseConfig);
+const auth = getAuth(fb);
+const db = getFirestore(fb);
+const MAILDOM = "@fas-directory.app";           // number ko login-ID banane ke liye (koi email nahi jaata)
+const idOf = m => "91" + m + MAILDOM;
+const mobOfUser = u => (u && u.email ? u.email.split("@")[0] : "");
+
+const TX={hi:{title:"UPFAS Connect",sub:"वित्त एवं लेखा सेवा, उत्तर प्रदेश",signout:"लॉग आउट",tabDir:"निर्देशिका",tabAdmin:"प्रशासन",
+credit:"अद्यतन: वर्ष 2026 तक",foot:"आधार: विभागीय अधिकारी सूची एवं स्थानान्तरण/अतिरिक्त प्रभार सम्बन्धी आदेश। यह निर्देशिका केवल विभागीय सन्दर्भ हेतु है; किसी भी विवरण की पुष्टि आधिकारिक अभिलेखों से कर लें।",
+loginH:"लॉग इन",loginP:"यह निर्देशिका केवल वित्त एवं लेखा सेवा के अधिकारियों हेतु है।",mob:"मोबाइल नम्बर",pw:"पासवर्ड",login:"लॉग इन करें",firstTime:"प्रथम बार उपयोग? पंजीकरण करें",badLogin:"मोबाइल नम्बर अथवा पासवर्ड त्रुटिपूर्ण है।",forgot:"पासवर्ड विस्मृत होने की स्थिति में प्रशासक से सम्पर्क करें। खाता पुनः स्थापित होने के उपरान्त नया पंजीकरण किया जा सकेगा।",
+regH:"प्रथम पंजीकरण",regP:"अपना मोबाइल नम्बर, विभागीय समूह में प्रेषित प्रवेश कोड तथा नया पासवर्ड अंकित करें। तत्पश्चात् केवल मोबाइल नम्बर एवं पासवर्ड से लॉग इन किया जा सकेगा।",fCode:"प्रवेश कोड",newPw:"नया पासवर्ड (न्यूनतम 6 अक्षर)",newPw2:"पासवर्ड की पुष्टि करें",register:"पंजीकरण करें",haveAcc:"← पूर्व में पंजीकृत? लॉग इन करें",
+badMob:"कृपया 10 अंकों का वैध मोबाइल नम्बर अंकित करें।",badCode:"प्रवेश कोड त्रुटिपूर्ण है। कृपया समूह में प्रेषित नवीनतम कोड अंकित करें।",shortPw:"पासवर्ड न्यूनतम 6 अक्षरों का होना चाहिए।",pwMismatch:"दोनों पासवर्ड समान नहीं हैं।",inUse:"यह मोबाइल नम्बर पूर्व से पंजीकृत है। यदि यह पंजीकरण आपके द्वारा नहीं किया गया है, तो कृपया तत्काल प्रशासक को अवगत कराएँ।",
+reqH:"प्रवेश हेतु अनुरोध",reqP:"आपका मोबाइल नम्बर अधिकारी सूची में उपलब्ध नहीं है (यथा नवीन बैच के अधिकारी)। कृपया निम्नलिखित विवरण अंकित करें। प्रशासक की स्वीकृति के उपरान्त निर्देशिका उपलब्ध हो जाएगी।",fName:"पूरा नाम",fPost:"वर्तमान पद",fBatch:"बैच (वर्ष)",fOffice:"कार्यालय / जनपद",fNote:"अभ्युक्ति (वैकल्पिक)",submit:"अनुरोध प्रेषित करें",fill:"कृपया नाम, पद, बैच एवं कार्यालय अंकित करें।",
+pendH:"अनुरोध विचाराधीन है",pendP:"आपका अनुरोध प्रशासक को प्रेषित कर दिया गया है। स्वीकृति के उपरान्त यह पृष्ठ खोलने पर निर्देशिका उपलब्ध होगी।",check:"स्थिति पुनः देखें",rejH:"प्रवेश उपलब्ध नहीं",rejP:"इस खाते का प्रवेश रोका गया है अथवा अनुरोध स्वीकृत नहीं हुआ है। त्रुटि की स्थिति में प्रशासक से सम्पर्क करें।",
+ph:"पद, जनपद अथवा नाम से खोजें — यथा AO basic hathras",alld:"समस्त जनपद",allp:"समस्त पद",quick:"त्वरित खोज:",res:n=>`${n} अधिकारी`,all:n=>`कुल ${n} अधिकारी`,none:"कोई परिणाम प्राप्त नहीं हुआ। पद अथवा जनपद का नाम भिन्न प्रकार से लिखकर देखें।",more:"प्रथम 150 परिणाम प्रदर्शित हैं — कृपया खोज को और सीमित करें।",nonum:"दूरभाष संख्या उपलब्ध नहीं",addl:"अतिरिक्त प्रभार",batch:"बैच",call:"कॉल",copy:"कॉपी",copied:"कॉपी हो गया",dir:"सीधी भर्ती",cad:"संवर्ग",
+noData:"निर्देशिका का डेटा अभी अपलोड नहीं किया गया है।",pendList:"लम्बित अनुरोध",allUsers:"पंजीकृत अधिकारी",approve:"स्वीकृत करें",reject:"अस्वीकृत करें",block:"प्रवेश रोकें",unblock:"पुनः अनुमति दें",del:"खाता अभिलेख हटाएँ",delNote:"पासवर्ड पुनः स्थापित करने अथवा त्रुटिपूर्ण पंजीकरण की स्थिति में: पहले Firebase console › Authentication में सम्बन्धित नम्बर का user हटाएँ, तत्पश्चात् यहाँ उसका अभिलेख हटाएँ। इसके उपरान्त अधिकारी पुनः पंजीकरण कर सकेंगे।",noPend:"कोई लम्बित अनुरोध नहीं है।",
+regOn:"पंजीकरण",lastOn:"अन्तिम लॉग इन",notInList:"सूची में उपलब्ध नहीं",
+importH:"निर्देशिका डेटा अपलोड / अद्यतन",importP:"officers-data.json फ़ाइल चुनें। इससे निर्देशिका तथा अधिकारी सूची के मोबाइल नम्बर अद्यतन हो जाएँगे।",importBtn:"फ़ाइल चुनकर अपलोड करें",imported:n=>`${n} अधिकारियों का डेटा अपलोड हो गया है।`,st:{pending:"लम्बित",approved:"स्वीकृत",rejected:"अस्वीकृत",blocked:"प्रवेश रोका गया"},
+codeAdmH:"प्रवेश कोड",curCode:"वर्तमान कोड",noCodeSet:"अभी कोई कोड निर्धारित नहीं है — नीचे अंकित कर निर्धारित करें।",newCode:"कोड निर्धारित करें",codeIn:"नया कोड (अक्षर/अंक; छोटे-बड़े अक्षर का भेद नहीं)",codeBad:"कोड में केवल अक्षर, अंक अथवा - का प्रयोग करें (3 से 30 अक्षर)।",newCodeNote:"नया कोड निर्धारित करने पर पुराना कोड नवीन पंजीकरण हेतु मान्य नहीं रहेगा। पूर्व में पंजीकृत अधिकारी अपने पासवर्ड से लॉग इन करते रहेंगे। कोड छोटे अथवा बड़े, किसी भी अक्षर में अंकित किया जा सकता है।",copyMsg:"समूह सन्देश कॉपी करें",
+grpMsg:(c,u)=>`UPFAS Connect — वित्त एवं लेखा सेवा, उत्तर प्रदेश के अधिकारियों की सम्पर्क निर्देशिका\nपद, जनपद अथवा नाम से अधिकारियों के सम्पर्क नम्बर खोजें (हिन्दी/English)।\n\nलिंक: ${u}\nप्रथम बार: अपना मोबाइल नम्बर, निम्नलिखित प्रवेश कोड तथा नया पासवर्ड अंकित करें।\nप्रवेश कोड: ${c}\nतत्पश्चात् केवल मोबाइल नम्बर एवं पासवर्ड से लॉग इन करें।\n\nकृपया यह कोड समूह से बाहर साझा न करें। किसी विवरण में त्रुटि होने पर सूचित करने का कष्ट करें।`,err:"त्रुटि हुई: "},
+en:{title:"UPFAS Connect",sub:"Finance & Accounts Service, Uttar Pradesh",signout:"Sign out",tabDir:"Directory",tabAdmin:"Administration",
+credit:"Updated till 2026",foot:"Based on the departmental officers' list and transfer/additional-charge orders. This directory is intended solely for departmental reference; please verify any detail against official records.",
+loginH:"Sign in",loginP:"This directory is restricted to officers of the Finance & Accounts Service.",mob:"Mobile number",pw:"Password",login:"Sign in",firstTime:"First-time user? Register",badLogin:"The mobile number or password is incorrect.",forgot:"Forgotten your password? Please contact the administrator. Once your account is reset, you may register afresh.",
+regH:"First-time registration",regP:"Enter your mobile number, the access code circulated in the departmental group, and a new password. Thereafter, you may sign in with your mobile number and password alone.",fCode:"Access code",newPw:"New password (minimum 6 characters)",newPw2:"Confirm password",register:"Register",haveAcc:"← Already registered? Sign in",
+badMob:"Please enter a valid 10-digit mobile number.",badCode:"The access code is incorrect. Please enter the latest code circulated in the group.",shortPw:"The password must contain at least 6 characters.",pwMismatch:"The passwords do not match.",inUse:"This mobile number is already registered. If you did not register it yourself, please inform the administrator at once.",
+reqH:"Request for access",reqP:"Your mobile number does not appear in the officers' list (e.g. officers of a newly joined batch). Kindly provide the details below; the directory will be accessible once the administrator approves.",fName:"Full name",fPost:"Present post",fBatch:"Batch (year)",fOffice:"Office / district",fNote:"Remarks (optional)",submit:"Submit request",fill:"Please enter your name, post, batch and office.",
+pendH:"Request under consideration",pendP:"Your request has been forwarded to the administrator. Once it is approved, the directory will be available when you open this page.",check:"Check status again",rejH:"Access unavailable",rejP:"Access to this account has been blocked, or the request was not approved. If you believe this is an error, please contact the administrator.",
+ph:"Search by post, district or name — e.g. AO basic hathras",alld:"All districts",allp:"All posts",quick:"Quick search:",res:n=>`${n} officer${n==1?"":"s"}`,all:n=>`${n} officers in all`,none:"No results found. Try writing the post or district differently.",more:"Showing the first 150 results — please narrow your search.",nonum:"Phone number not available",addl:"Additional charge",batch:"Batch",call:"Call",copy:"Copy",copied:"Copied",dir:"Direct recruit",cad:"Cadre",
+noData:"The directory data has not been uploaded yet.",pendList:"Pending requests",allUsers:"Registered officers",approve:"Approve",reject:"Reject",block:"Block access",unblock:"Restore access",del:"Delete account record",delNote:"To reset a password or correct a wrong registration: first delete the user for that number in Firebase console › Authentication, then delete the record here. The officer may then register again.",noPend:"There are no pending requests.",
+regOn:"Registered",lastOn:"Last sign-in",notInList:"Not in list",
+importH:"Upload / update directory data",importP:"Select the officers-data.json file. This updates the directory and the mobile numbers in the officers' list.",importBtn:"Select file and upload",imported:n=>`Data for ${n} officers has been uploaded.`,st:{pending:"Pending",approved:"Approved",rejected:"Rejected",blocked:"Access blocked"},
+codeAdmH:"Access code",curCode:"Current code",noCodeSet:"No code has been set yet — enter one below.",newCode:"Set code",codeIn:"New code (letters/numbers; not case-sensitive)",codeBad:"Use only letters, numbers or - (3 to 30 characters).",newCodeNote:"Once a new code is set, the previous code will no longer be valid for new registrations. Officers already registered will continue to sign in with their passwords. The code may be entered in capital or small letters.",copyMsg:"Copy group message",
+grpMsg:(c,u)=>`UPFAS Connect — contact directory of the officers of the Finance & Accounts Service, Uttar Pradesh\nSearch officers' contact numbers by post, district or name (Hindi/English).\n\nLink: ${u}\nFirst time: enter your mobile number, the access code below and a new password.\nAccess code: ${c}\nThereafter, sign in with your mobile number and password.\n\nKindly do not share this code outside the group. Please report any error in the details.`,err:"An error occurred: "}};
+
+const POSTS=[["AO basic","F&AO — Basic Education","वित्त एवं लेखाधिकारी — बेसिक शिक्षा"],["AO DIOS","F&AO — DIOS Office","वित्त एवं लेखाधिकारी — जिला विद्यालय निरीक्षक"],["AO CMO","F&AO — CMO Office","वित्त एवं लेखाधिकारी — मुख्य चिकित्साधिकारी"],["VPD","Financial Advisor — Zila Panchayat","वित्तीय परामर्शदाता — जिला पंचायत"],["CTO","Chief Treasury Officer","मुख्य कोषाधिकारी"],["STO","Senior Treasury Officer","वरिष्ठ कोषाधिकारी"],["TO","Treasury Officer","कोषाधिकारी"],["SrAO","Senior Finance & Accounts Officer","वरिष्ठ वित्त एवं लेखाधिकारी"],["CFAO","Chief Finance & Accounts Officer","मुख्य वित्त एवं लेखाधिकारी"],["FC","Finance Controller","वित्त नियंत्रक"],["FO university","Finance Officer — University","वित्त अधिकारी — विश्वविद्यालय"],["JD treasury","Joint Director — Treasury & Pension","संयुक्त निदेशक — कोषागार एवं पेंशन"],["divisional food","Divisional Accounts Officer — Food","सम्भागीय लेखाधिकारी — खाद्य"],["registrar","Registrar — Firms, Societies & Chits","निबन्धक — फर्म्स, सोसाइटी एवं चिट्स"],["attached","Attached","सम्बद्ध"]];
+const EX=["AO basic hathras","CTO meerut","VPD meerut","STO muzaffarnagar","FC lucknow"];
+const IC={lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>',cp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>',search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'};
+
+const $=id=>document.getElementById(id);
+const app=$("app"),tabs=$("tabs"),outBtn=$("out");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sk=s=>s.replace(/[ा-्ँ-ः़॑-॔\s.,()\-\/0-9]/g,"");
+const digits=v=>v.replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,"");
+const normCode=c=>c.toUpperCase().replace(/\s+/g,"");
+const fmtDate=ts=>{if(!ts||!ts.seconds)return "—";const d=new Date(ts.seconds*1000);return d.toLocaleDateString(L=="en"?"en-IN":"hi-IN",{day:"2-digit",month:"short",year:"numeric"})};
+let L="hi";try{L=localStorage.getItem("fo-lang")||"hi"}catch(e){}
+const T=()=>TX[L];
+let state={screen:"loading",user:null,isAdmin:false,rows:null,tab:"dir",q:"AO basic hathras",d:"",p:"",msg:null,busy:false,code:""};
+
+function applyLang(){document.documentElement.lang=L;document.title=T().title;
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=T()[e.dataset.t];if(typeof v=="string")e.textContent=v});
+ document.querySelectorAll(".lg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==L));}
+document.querySelector(".lg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;try{localStorage.setItem("fo-lang",L)}catch(_){}render()});
+outBtn.addEventListener("click",()=>{state.screen="login";signOut(auth)});
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.tab=b.dataset.tab;render()});
+
+/* ---------------- auth flow ---------------- */
+onAuthStateChanged(auth,async u=>{
+ state.user=u;state.rows=null;state.isAdmin=false;
+ if(state.busy)return;              // registration in progress: that code moves the screens itself
+ if(!u){if(state.screen!="register")state.screen="login";render();return}
+ state.screen="loading";render();
+ await afterSignIn();
+});
+async function afterSignIn(){
+ try{state.isAdmin=(await getDoc(doc(db,"admins",state.user.uid))).exists()}catch(e){state.isAdmin=false}
+ await resolveAccess();
+}
+async function resolveAccess(){
+ const u=state.user;
+ try{
+  const d=await getDoc(doc(db,"directory","main"));
+  if(d.exists()){state.rows=JSON.parse(d.data().data);buildIndex()}else{state.rows=[];R=[]}
+  state.screen="dir";
+  updateDoc(doc(db,"users",u.uid),{lastLogin:serverTimestamp()}).catch(()=>{});
+ }catch(e){
+  try{
+   const ud=await getDoc(doc(db,"users",u.uid));
+   if(!ud.exists())state.screen="request";
+   else{const s=ud.data().status;state.screen=s=="pending"?"pending":"rejected"}
+  }catch(e2){state.screen="rejected"}
+ }
+ render();
+}
+
+/* ---------------- render ---------------- */
+function render(){
+ applyLang();
+ document.body.dataset.s=state.screen=="dir"?"dir":"gate";
+ outBtn.hidden=!state.user||state.screen=="loading";
+ tabs.hidden=!(state.isAdmin&&state.screen=="dir");
+ tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab==state.tab));
+ const s=state.screen;
+ if(s=="loading"){app.innerHTML='<div class="spin"></div>';return}
+ if(s=="login")return renderLogin();
+ if(s=="register")return renderRegister();
+ if(s=="request")return renderRequest();
+ if(s=="pending")return renderInfo(T().pendH,T().pendP,true);
+ if(s=="rejected")return renderInfo(T().rejH,T().rejP,false);
+ if(s=="dir"){if(state.isAdmin&&state.tab=="admin")return renderAdmin();return renderDir()}
+}
+const msgHtml=()=>state.msg?`<div class="msg ${state.msg.k}">${esc(state.msg.t)}</div>`:"";
+const mobField=(id,val="")=>`<div class="ph"><span>+91</span><input class="in" id="${id}" inputmode="numeric" maxlength="10" autocomplete="username" value="${esc(val)}"></div>`;
+
+function renderLogin(){const t=T();
+ app.innerHTML=`<div class="wrap"><div class="card"><div class="seal" aria-hidden="true">${IC.lock}</div><h2>${t.loginH}</h2><p>${t.loginP}</p>
+ <form id="lf" novalidate><label for="lm">${t.mob}</label>${mobField("lm",state.lastMob||"")}
+ <label for="lp">${t.pw}</label><input class="in" id="lp" type="password" autocomplete="current-password">
+ <button class="btn" id="lb" type="submit">${t.login}</button></form>${msgHtml()}
+ <button class="btn alt" id="toReg" type="button">${t.firstTime}</button><div class="note">${t.forgot}</div></div></div>`;
+ $("toReg").onclick=()=>{state.msg=null;state.screen="register";render()};
+ $("lf").onsubmit=async e=>{e.preventDefault();const m=digits($("lm").value),pw=$("lp").value;state.lastMob=m;
+  if(!/^[6-9]\d{9}$/.test(m)){state.msg={k:"err",t:t.badMob};return renderLogin()}
+  $("lb").disabled=true;
+  try{await signInWithEmailAndPassword(auth,idOf(m),pw);state.msg=null}
+  catch(err){state.msg={k:"err",t:["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-email"].includes(err.code)?t.badLogin:t.err+(err.code||err.message)};renderLogin()}};
+}
+
+function renderRegister(){const t=T();
+ app.innerHTML=`<div class="wrap"><div class="card"><div class="seal" aria-hidden="true">${IC.user}</div><h2>${t.regH}</h2><p>${t.regP}</p>
+ <form id="rf" novalidate><label for="rm">${t.mob}</label>${mobField("rm",state.lastMob||"")}
+ <label for="rc">${t.fCode}</label><input class="in" id="rc" autocomplete="off" autocapitalize="characters" spellcheck="false" style="letter-spacing:.08em;font-weight:600" value="${esc(state.code)}">
+ <label for="rp1">${t.newPw}</label><input class="in" id="rp1" type="password" autocomplete="new-password">
+ <label for="rp2">${t.newPw2}</label><input class="in" id="rp2" type="password" autocomplete="new-password">
+ <button class="btn" id="rb" type="submit">${t.register}</button></form>${msgHtml()}
+ <button class="btn alt" id="toLogin" type="button">${t.haveAcc}</button></div></div>`;
+ $("toLogin").onclick=()=>{state.msg=null;state.screen="login";render()};
+ $("rf").onsubmit=async e=>{e.preventDefault();
+  const m=digits($("rm").value),code=normCode($("rc").value),p1=$("rp1").value,p2=$("rp2").value;
+  state.lastMob=m;state.code=code;
+  const fail=x=>{state.msg={k:"err",t:x};renderRegister()};
+  if(!/^[6-9]\d{9}$/.test(m))return fail(t.badMob);
+  if(p1.length<6)return fail(t.shortPw);
+  if(p1!==p2)return fail(t.pwMismatch);
+  $("rb").disabled=true;
+  try{if(!code||!(await getDoc(doc(db,"invites",code))).exists())return fail(t.badCode)}catch(err){return fail(t.badCode)}
+  state.busy=true;
+  try{
+   const cred=await createUserWithEmailAndPassword(auth,idOf(m),p1);
+   state.user=cred.user;
+   try{
+    await setDoc(doc(db,"users",cred.user.uid),{mobile:"91"+m,status:"approved",code,createdAt:serverTimestamp(),lastLogin:serverTimestamp(),lang:L});
+    state.busy=false;state.msg=null;state.screen="loading";render();await afterSignIn();
+   }catch(err){ // number not in list -> request form
+    state.busy=false;state.msg=null;state.screen="request";render();
+   }
+  }catch(err){state.busy=false;fail(err.code=="auth/email-already-in-use"?t.inUse:err.code=="auth/weak-password"?t.shortPw:t.err+(err.code||err.message))}
+ };
+}
+
+function renderRequest(){const t=T(),u=state.user;
+ app.innerHTML=`<div class="wrap"><div class="card"><div class="seal" aria-hidden="true">${IC.user}</div><h2>${t.reqH}</h2><p>${t.reqP}</p>
+ <label for="qn">${t.fName}</label><input class="in" id="qn">
+ <label for="qp">${t.fPost}</label><input class="in" id="qp">
+ <label for="qb">${t.fBatch}</label><input class="in" id="qb" inputmode="numeric" maxlength="7">
+ <label for="qo">${t.fOffice}</label><input class="in" id="qo">
+ ${state.code?"":`<label for="qc">${t.fCode}</label><input class="in" id="qc" autocomplete="off" autocapitalize="characters" spellcheck="false">`}
+ <label for="qt">${t.fNote}</label><textarea class="in" id="qt"></textarea>
+ <button class="btn" id="qsub" type="button">${t.submit}</button>${msgHtml()}</div></div>`;
+ $("qsub").onclick=async()=>{const v=id=>$(id).value.trim();
+  const code=state.code||normCode(v("qc"));
+  if(!v("qn")||!v("qp")||!v("qb")||!v("qo")||!code){state.msg={k:"err",t:t.fill};return renderRequest()}
+  $("qsub").disabled=true;
+  try{await setDoc(doc(db,"users",u.uid),{name:v("qn").slice(0,80),post:v("qp").slice(0,120),batch:v("qb").slice(0,10),office:v("qo").slice(0,120),mobile:mobOfUser(u),note:v("qt").slice(0,300),status:"pending",code,createdAt:serverTimestamp(),lastLogin:serverTimestamp(),lang:L});state.msg=null;state.screen="pending";render()}
+  catch(e){state.msg={k:"err",t:e.code=="permission-denied"?t.badCode:t.err+(e.code||e.message)};renderRequest()}};
+}
+function renderInfo(h,p,again){app.innerHTML=`<div class="wrap"><div class="card"><div class="seal" aria-hidden="true">${IC.lock}</div><h2>${esc(h)}</h2><p>${esc(p)}</p>${again?`<button class="btn alt" id="again" type="button">${T().check}</button>`:""}</div></div>`;
+ if(again)$("again").onclick=()=>{state.screen="loading";render();resolveAccess()};}
+
+/* ---------------- directory ---------------- */
+let R=[],dists=[];
+function buildIndex(){R=state.rows.map(r=>{const[sl,hn,en,hp,ep,ph,batch,ds,tg,xs]=r;const ex=xs||[];
+ const lat=(tg+" "+ds.join(" ")+" "+batch+" "+en+" "+ep+" "+ex.map(x=>x[1]).join(" ")).toLowerCase().replace(/w/g,"v").replace(/ee/g,"i").replace(/oo/g,"u").split(/[^a-z0-9&]+/).filter(Boolean);
+ return{sl,hn,en,hp,ep,ph,batch,ds,lat,hin:sk(hn+" "+hp+" "+ex.map(x=>x[0]).join(" ")),ex}});dists=[...new Set(R.flatMap(r=>r.ds))].sort()}
+const DHI={"Agra": "आगरा", "Aligarh": "अलीगढ़", "Ambedkar Nagar": "अम्बेडकरनगर", "Amethi": "अमेठी", "Amroha": "अमरोहा", "Auraiya": "औरैया", "Ayodhya": "अयोध्या", "Azamgarh": "आजमगढ़", "Baghpat": "बागपत", "Bahraich": "बहराइच", "Ballia": "बलिया", "Balrampur": "बलरामपुर", "Banda": "बाँदा", "Barabanki": "बाराबंकी", "Bareilly": "बरेली", "Basti": "बस्ती", "Bhadohi": "भदोही", "Bijnor": "बिजनौर", "Budaun": "बदायूँ", "Bulandshahr": "बुलन्दशहर", "Chandauli": "चन्दौली", "Chitrakoot": "चित्रकूट", "Deoria": "देवरिया", "Etah": "एटा", "Etawah": "इटावा", "Farrukhabad": "फर्रुखाबाद", "Fatehpur": "फतेहपुर", "Firozabad": "फिरोजाबाद", "Gautam Buddh Nagar": "गौतमबुद्धनगर", "Ghaziabad": "गाजियाबाद", "Ghazipur": "गाजीपुर", "Gonda": "गोण्डा", "Gorakhpur": "गोरखपुर", "Hamirpur": "हमीरपुर", "Hapur": "हापुड़", "Hardoi": "हरदोई", "Hathras": "हाथरस", "Jalaun": "जालौन", "Jaunpur": "जौनपुर", "Jhansi": "झाँसी", "Kannauj": "कन्नौज", "Kanpur": "कानपुर", "Kanpur Dehat": "कानपुर देहात", "Kanpur Nagar": "कानपुर नगर", "Kasganj": "कासगंज", "Kaushambi": "कौशाम्बी", "Kushinagar": "कुशीनगर", "Lakhimpur Kheri": "लखीमपुर खीरी", "Lalitpur": "ललितपुर", "Lucknow": "लखनऊ", "Maharajganj": "महराजगंज", "Mahoba": "महोबा", "Mainpuri": "मैनपुरी", "Mathura": "मथुरा", "Mau": "मऊ", "Meerut": "मेरठ", "Mirzapur": "मिर्जापुर", "Moradabad": "मुरादाबाद", "Muzaffarnagar": "मुजफ्फरनगर", "New Delhi": "नई दिल्ली", "Pilibhit": "पीलीभीत", "Pratapgarh": "प्रतापगढ़", "Prayagraj": "प्रयागराज", "Raebareli": "रायबरेली", "Rampur": "रामपुर", "Saharanpur": "सहारनपुर", "Sambhal": "सम्भल", "Sant Kabir Nagar": "संतकबीरनगर", "Shahjahanpur": "शाहजहाँपुर", "Shamli": "शामली", "Shravasti": "श्रावस्ती", "Siddharthnagar": "सिद्धार्थनगर", "Sitapur": "सीतापुर", "Sonbhadra": "सोनभद्र", "Sultanpur": "सुल्तानपुर", "Unnao": "उन्नाव", "Varanasi": "वाराणसी"};const dn=x=>L=="en"?x:(DHI[x]||x);
+const ini=n=>{const w=n.replace(/^(Smt|Shri|Sri|Ms|Mr|Mrs|Dr|Km|Kumari|Sushri)\.?\s+/i,"").split(/\s+/).filter(Boolean);return ((w[0]||"")[0]||"")+(w.length>1?w[w.length-1][0]:"")};
+const iniH=n=>{const w=n.replace(/^(श्रीमती|श्री|सुश्री|डा0|डॉ0|मो0|कु0)\s+/,"").split(/\s+/).filter(Boolean);const f=x=>(x.match(/^[\u0900-\u097F][\u093C\u094D]?[\u0900-\u097F]?/u)||[""])[0];const g=x=>{const m=x.match(/^[क-हअ-औ]/);return m?m[0]:x[0]||""};return g(w[0]||"")};
+
+(function(){const W=360,svgU=x=>'url("data:image/svg+xml,'+encodeURIComponent(x)+'")';let p="";
+for(let k=0;k<9;k++){let d="";for(let i=0;i<=W;i+=6){const y=20+k*40+10*Math.sin(i/W*4*Math.PI+k*.7)+5*Math.sin(i/W*12*Math.PI);d+=(i?"L":"M")+i+","+y.toFixed(1)}p+=`<path d="${d}"/>`}
+const wav=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W}"><g fill="none" stroke="#c9a45c" stroke-width=".6" opacity=".16">${p}</g></svg>`;
+const ro=(R,r,d,n,st)=>{let s="";for(let i=0;i<=st;i++){const t=2*Math.PI*n*i/st;const x=(R-r)*Math.cos(t)+d*Math.cos((R-r)/r*t),y=(R-r)*Math.sin(t)-d*Math.sin((R-r)/r*t);s+=(i?"L":"M")+(50+x).toFixed(1)+","+(50+y).toFixed(1)}return s};
+const ros=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="none" stroke="#c9a45c" stroke-width=".35"><path opacity=".55" d="${ro(46,17.5,22,7,900)}"/><path opacity=".35" d="${ro(40,10,14,4,600)}"/></g></svg>`;
+const r=document.documentElement.style;r.setProperty("--guil",svgU(wav));r.setProperty("--ros",svgU(ros));})();
+const syn={ao:["ao","fao"],fao:["ao","fao"],bsa:["basic"]};
+function tokOk(r,t){if(/[ऀ-ॿ]/.test(t)){const k=sk(t);return !k||r.hin.includes(k)}
+ if(/^\d+$/.test(t))return r.ph.includes(t);
+ const tn=t.replace(/w/g,"v").replace(/ee/g,"i").replace(/oo/g,"u");return (syn[tn]||[tn]).some(a=>r.lat.some(w=>w.startsWith(a)))}
+function batchTxt(b){const m=String(b||"").match(/\d{4}(?:-\d{2})?/);return m?`${T().batch} <b>${m[0]}</b>`:""}
+function card(r){const t=T(),en=L=="en";
+ const nm=en?r.en:r.hn,nm2=en?r.hn:r.en,ps=en?r.ep:r.hp,ps2=en?r.hp:r.ep;
+ const right=r.ph?`<div class="num">${esc(r.ph.replace(/(\d{5})(\d{5})/,"$1 $2"))}</div><div class="bt">${batchTxt(r.batch)}</div><div class="act"><a class="a call" href="tel:+91${esc(r.ph)}">${IC.call}&nbsp;${t.call}</a><a class="a wa" href="https://wa.me/91${esc(r.ph)}" title="WhatsApp" aria-label="WhatsApp">${IC.wa}</a><button class="a cp" type="button" data-n="${esc(r.ph)}" title="${t.copy}" aria-label="${t.copy}">${IC.cp}</button></div>`
+ :`<div class="none">${t.nonum}</div><div class="bt">${batchTxt(r.batch)}</div>`;
+ return `<article class="c"><div class="av" aria-hidden="true">${esc(en?ini(r.en).toUpperCase():iniH(r.hn))}</div><div><div class="nm">${esc(nm)}</div><div class="ps">${esc(ps)}</div>${r.ex&&r.ex.length?r.ex.map(x=>`<div class="xc"><b>${t.addl}:</b> ${esc(en?x[1]:x[0])}</div>`).join(""):""}${r.ds.length?`<span class="dist">${IC.pin}${esc(r.ds.map(dn).join(" · "))}</span>`:""}</div><div class="rt">${right}</div></article>`}
+function renderDir(){const t=T();
+ if(!R.length){app.innerHTML=`<div class="wrap"><div class="card"><p>${t.noData}</p></div></div>`;return}
+ app.innerHTML=`<div class="panel"><div class="wrap pi"><div class="sb">${IC.search}<input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search" placeholder="${esc(t.ph)}"></div>
+ <div class="f"><select id="fd" aria-label="District"><option value="">${esc(t.alld)}</option>${dists.map(x=>`<option value="${esc(x)}">${esc(dn(x))}</option>`).join("")}</select>
+ <select id="fp" aria-label="Post"><option value="">${esc(t.allp)}</option>${POSTS.map(([k,e,h])=>`<option value="${esc(k)}">${esc(L=="en"?e:h)}</option>`).join("")}</select></div>
+ <div class="ex" id="ex"><span class="lb">${esc(t.quick)}</span>${EX.map(e=>`<button type="button">${esc(e)}</button>`).join("")}</div></div></div>
+ <div class="wrap"><div class="meta" id="meta"></div><div class="list" id="list"></div></div>`;
+ const qi=$("q"),fd=$("fd"),fp=$("fp");qi.value=state.q;fd.value=state.d;fp.value=state.p;
+ const run=()=>{state.q=qi.value;state.d=fd.value;state.p=fp.value;
+  const q=(qi.value+" "+fp.value).toLowerCase().split(/\s+/).filter(Boolean),d=fd.value;
+  const res=R.filter(r=>(!d||r.ds.includes(d))&&q.every(x=>tokOk(r,x))),n=res.length;
+  $("meta").textContent=(q.length||d)?t.res(n):t.all(n);
+  $("list").innerHTML=n?res.slice(0,150).map(card).join("")+(n>150?`<div class="empty">${t.more}</div>`:""):`<div class="empty">${t.none}</div>`};
+ qi.oninput=run;fd.onchange=run;fp.onchange=run;
+ $("ex").onclick=e=>{const b=e.target.closest("button");if(!b)return;qi.value=b.textContent;fd.value="";fp.value="";run()};
+ $("list").onclick=async e=>{const b=e.target.closest(".cp");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.n);b.textContent=t.copied}catch(_){b.textContent=b.dataset.n}setTimeout(()=>{b.innerHTML=IC.cp},1500)};
+ run();
+}
+
+/* ---------------- admin ---------------- */
+async function renderAdmin(){const t=T();
+ app.innerHTML=`<div class="wrap"><div class="spin"></div></div>`;
+ let users=[],code="";
+ try{const s=await getDocs(collection(db,"users"));users=s.docs.map(d=>({id:d.id,...d.data()}));
+  const iv=await getDocs(collection(db,"invites"));code=iv.docs.map(d=>d.id).join(", ")}
+ catch(e){app.innerHTML=`<div class="wrap"><div class="msg err">${esc(t.err+(e.code||e.message))}</div></div>`;return}
+ const byPh={};R.forEach(r=>{if(r.ph)byPh["91"+r.ph]=r});
+ users.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ const pend=users.filter(u=>u.status=="pending"),rest=users.filter(u=>u.status!="pending");
+ const row=(u,actions)=>{const o=byPh[u.mobile],en=L=="en";
+  const nm=u.name||(o?(en?o.en:o.hn):"")||"—";
+  const sub=u.post?[u.post,u.office,u.batch&&(t.batch+" "+u.batch)].filter(Boolean).join(", "):(o?(en?o.ep:o.hp):t.notInList);
+  const mob=String(u.mobile||"").replace(/^91(\d{5})(\d{5})$/,"+91 $1 $2");
+  return `<article class="c"><div><div class="nm">${esc(nm)}</div><div class="ps">${esc(sub)}</div><div class="ps2">${esc(mob)} · ${t.regOn} ${fmtDate(u.createdAt)} · ${t.lastOn} ${fmtDate(u.lastLogin)}</div>${u.note?`<div class="ps2">“${esc(u.note)}”</div>`:""}</div><div class="rt"><span class="pill ${esc(u.status)}">${esc(t.st[u.status]||u.status)}</span><div class="act">${actions}</div></div></article>`};
+ const btn=(id,s,label,cls)=>`<button class="a ${cls}" type="button" data-id="${esc(id)}" data-s="${s}">${label}</button>`;
+ const delBtn=id=>`<button class="a" type="button" data-del="${esc(id)}" title="${esc(t.del)}" aria-label="${esc(t.del)}">✕</button>`;
+ const link=location.origin+location.pathname.replace(/index\.html$/,"");
+ app.innerHTML=`<div class="wrap adm">
+ <div class="sec">${t.codeAdmH}</div><div class="card" style="margin:0;max-width:none">${code?`<p>${t.curCode}</p><div style="font-size:28px;font-weight:700;letter-spacing:.12em;margin:-6px 0 6px">${esc(code)}</div>`:`<p>${t.noCodeSet}</p>`}<p class="note" style="margin:0">${t.newCodeNote}</p><label for="ncode">${t.codeIn}</label><input class="in" id="ncode" autocomplete="off" autocapitalize="characters" spellcheck="false" style="letter-spacing:.08em;font-weight:600"><div class="f" style="margin-top:4px"><button class="btn alt" id="gen" type="button">${t.newCode}</button>${code?`<button class="btn" id="cpm" type="button">${t.copyMsg}</button>`:""}</div><div id="genm"></div></div>
+ <div class="sec">${t.pendList}<span class="pill">${pend.length}</span></div>
+ <div class="list">${pend.length?pend.map(u=>row(u,btn(u.id,"approved",t.approve,"ok")+btn(u.id,"rejected",t.reject,"no"))).join(""):`<div class="empty">${t.noPend}</div>`}</div>
+ <div class="sec">${t.allUsers}<span class="pill">${rest.length}</span></div>
+ <div class="list">${rest.map(u=>row(u,(u.status=="approved"?btn(u.id,"blocked",t.block,"no"):btn(u.id,"approved",t.unblock,"ok"))+delBtn(u.id))).join("")||`<div class="empty">—</div>`}</div>
+ <p class="note" style="margin:-8px 0 0">${t.delNote}</p>
+ <div class="sec">${t.importH}</div><div class="card" style="margin:0 0 24px;max-width:none"><p>${t.importP}</p><input type="file" id="imp" accept=".json,application/json" hidden><button class="btn alt" id="impb" type="button">${t.importBtn}</button><div id="impm"></div></div></div>`;
+ app.querySelectorAll("button[data-s]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"users",b.dataset.id),{status:b.dataset.s});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ app.querySelectorAll("button[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.armed!="1"){b.dataset.armed="1";b.textContent=t.del+"?";return}
+  b.disabled=true;try{await deleteDoc(doc(db,"users",b.dataset.del));renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ $("gen").onclick=async()=>{const c=normCode($("ncode").value);if(!/^[A-Z0-9-]{3,30}$/.test(c)){$("genm").innerHTML=`<div class="msg err">${esc(t.codeBad)}</div>`;return}
+  try{const old=await getDocs(collection(db,"invites"));const b=writeBatch(db);old.docs.forEach(d=>{if(d.id!==c)b.delete(doc(db,"invites",d.id))});b.set(doc(db,"invites",c),{active:true,updatedAt:serverTimestamp()});await b.commit();renderAdmin()}catch(e){alertMsg(e)}};
+ if($("cpm"))$("cpm").onclick=async()=>{const m=t.grpMsg(code,link);try{await navigator.clipboard.writeText(m);$("genm").innerHTML=`<div class="msg ok">${esc(t.copied)}</div>`}catch(_){$("genm").innerHTML=`<div class="msg" style="white-space:pre-wrap;user-select:all">${esc(m)}</div>`}};
+ $("impb").onclick=()=>$("imp").click();
+ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$("impm");
+  try{const rows=JSON.parse(await f.text());if(!Array.isArray(rows)||!rows.length||!Array.isArray(rows[0]))throw new Error("format");
+   await setDoc(doc(db,"directory","main"),{data:JSON.stringify(rows),count:rows.length,updatedAt:serverTimestamp()});
+   const phones=[...new Set(rows.map(r=>r[5]).filter(p=>/^\d{10}$/.test(p)))];
+   for(let i=0;i<phones.length;i+=400){const b=writeBatch(db);phones.slice(i,i+400).forEach(p=>b.set(doc(db,"allowedPhones","91"+p),{ok:true}));await b.commit()}
+   state.rows=rows;buildIndex();m.innerHTML=`<div class="msg ok">${esc(t.imported(rows.length))}</div>`}
+  catch(err){m.innerHTML=`<div class="msg err">${esc(t.err+(err.code||err.message))}</div>`}};
+}
+function alertMsg(e){const d=document.createElement("div");d.className="msg err";d.textContent=T().err+(e.code||e.message);app.prepend(d)}
+
+applyLang();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+
+</body>
+</html>
