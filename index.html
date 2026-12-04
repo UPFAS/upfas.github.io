@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
 --ink:#1b2033;--ink2:#3a4156;--mut:#5b6274;--line:#dde1ea;--line2:#cdd3df;--mist:#eef0f4;--paper:#fff;
@@ -69,7 +69,7 @@ textarea.in{height:84px;padding:12px 14px;resize:vertical}
 .msg.err{background:var(--errS);color:var(--errT)}.msg.ok{background:var(--okS);color:var(--okT)}
 .note{font-size:.8rem;color:var(--mut);margin-top:20px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
 /* ---------- search panel continues the band ---------- */
-.panel{position:sticky;top:0;z-index:5;background:var(--indigo) var(--guil) center/360px repeat;border-bottom:1px solid var(--brass);box-shadow:0 8px 20px rgba(15,24,51,.18)}
+.panel{position:sticky;top:0;z-index:5;background:var(--indigo);border-bottom:1px solid var(--brass);box-shadow:0 8px 20px rgba(15,24,51,.18)}
 .pi{padding-top:4px;padding-bottom:14px}
 .sb{position:relative}.sb svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--brass)}
 .sb input{width:100%;height:54px;border:0;border-radius:14px;padding:0 16px 0 48px;background:#fff;box-shadow:0 0 0 1px rgba(217,184,112,.5)}
@@ -87,7 +87,7 @@ select option{color:var(--ink);background:#fff}
 .meta{font-size:.85rem;color:var(--mut);padding:18px 2px 10px}
 /* ---------- officer card ---------- */
 .list{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
-.c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;padding:18px;background:var(--paper);border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(23,35,71,.04)}
+.c{content-visibility:auto;contain-intrinsic-size:auto 240px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;padding:18px;background:var(--paper);border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(23,35,71,.04)}
 .av{grid-row:span 2;width:46px;height:46px;border-radius:50%;background:var(--brassS);color:var(--brass);display:grid;place-items:center;font:400 20px/1 var(--serif);box-shadow:inset 0 0 0 1px rgba(168,130,60,.45)}
 .nm{font:400 1.3rem/1.3 var(--serif);color:var(--indigo)}
 .ps{font-size:.92rem;color:var(--ink2);margin-top:4px;line-height:1.55}
@@ -102,6 +102,10 @@ select option{color:var(--ink);background:#fff}
 .a.call{background:var(--indigo);border-color:var(--indigo);color:#fff;padding:0 20px;box-shadow:inset 0 -2px 0 var(--brass)}.a.call svg{color:var(--brassL)}.a.call:hover{background:#1f2e5c}
 .a.wa{color:#128937}
 .a.ok{background:var(--ok);border-color:var(--ok);color:#fff}.a.no{color:var(--errT)}
+.ps2{font-size:.8rem;color:var(--mut);line-height:1.55;margin-top:2px}
+.selfup{display:block;margin-top:6px;font-size:.74rem;color:var(--okT)}
+.edb{margin-top:10px;height:38px;font-size:.82rem;color:var(--indigo);border-color:var(--brass);background:var(--brassS)}
+.mine{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;height:46px;border-radius:12px;border:1px dashed var(--brass);background:var(--brassS);color:var(--indigo);font-weight:600;cursor:pointer}
 .none{font-size:.82rem;color:var(--mut);font-style:italic}
 .empty{padding:34px 18px;color:var(--mut);text-align:center;background:var(--paper);border:1px dashed var(--line2);border-radius:16px}
 /* ---------- admin ---------- */
@@ -164,12 +168,18 @@ regH:"प्रथम पंजीकरण",regP:"अपना मोबाइ�
 badMob:"कृपया 10 अंकों का वैध मोबाइल नम्बर अंकित करें।",badCode:"प्रवेश कोड त्रुटिपूर्ण है। कृपया समूह में प्रेषित नवीनतम कोड अंकित करें।",shortPw:"पासवर्ड न्यूनतम 6 अक्षरों का होना चाहिए।",pwMismatch:"दोनों पासवर्ड समान नहीं हैं।",inUse:"यह मोबाइल नम्बर पूर्व से पंजीकृत है। यदि यह पंजीकरण आपके द्वारा नहीं किया गया है, तो कृपया तत्काल प्रशासक को अवगत कराएँ।",
 reqH:"प्रवेश हेतु अनुरोध",reqP:"आपका मोबाइल नम्बर अधिकारी सूची में उपलब्ध नहीं है (यथा नवीन बैच के अधिकारी)। कृपया निम्नलिखित विवरण अंकित करें। प्रशासक की स्वीकृति के उपरान्त निर्देशिका उपलब्ध हो जाएगी।",fName:"पूरा नाम",fPost:"वर्तमान पद",fBatch:"बैच (वर्ष)",fOffice:"कार्यालय / जनपद",fNote:"अभ्युक्ति (वैकल्पिक)",submit:"अनुरोध प्रेषित करें",fill:"कृपया नाम, पद, बैच एवं कार्यालय अंकित करें।",
 pendH:"अनुरोध विचाराधीन है",pendP:"आपका अनुरोध प्रशासक को प्रेषित कर दिया गया है। स्वीकृति के उपरान्त यह पृष्ठ खोलने पर निर्देशिका उपलब्ध होगी।",check:"स्थिति पुनः देखें",rejH:"प्रवेश उपलब्ध नहीं",rejP:"इस खाते का प्रवेश रोका गया है अथवा अनुरोध स्वीकृत नहीं हुआ है। त्रुटि की स्थिति में प्रशासक से सम्पर्क करें।",
-ph:"पद, जनपद अथवा नाम से खोजें — यथा AO basic hathras",alld:"समस्त जनपद",allp:"समस्त पद",quick:"त्वरित खोज:",res:n=>`${n} अधिकारी`,all:n=>`कुल ${n} अधिकारी`,none:"कोई परिणाम प्राप्त नहीं हुआ। पद अथवा जनपद का नाम भिन्न प्रकार से लिखकर देखें।",more:"प्रथम 150 परिणाम प्रदर्शित हैं — कृपया खोज को और सीमित करें।",nonum:"दूरभाष संख्या उपलब्ध नहीं",addl:"अतिरिक्त प्रभार",batch:"बैच",call:"कॉल",copy:"कॉपी",copied:"कॉपी हो गया",dir:"सीधी भर्ती",cad:"संवर्ग",
+ph:"पद, जनपद अथवा नाम से खोजें — यथा AO basic hathras",alld:"समस्त जनपद",allp:"समस्त पद",quick:"त्वरित खोज:",res:n=>`${n} अधिकारी`,all:n=>`कुल ${n} अधिकारी`,showMore:n=>`और देखें (${n})`,none:"कोई परिणाम प्राप्त नहीं हुआ। पद अथवा जनपद का नाम भिन्न प्रकार से लिखकर देखें।",more:"प्रथम 150 परिणाम प्रदर्शित हैं — कृपया खोज को और सीमित करें।",nonum:"दूरभाष संख्या उपलब्ध नहीं",addl:"अतिरिक्त प्रभार",batch:"बैच",call:"कॉल",copy:"कॉपी",copied:"कॉपी हो गया",dir:"सीधी भर्ती",cad:"संवर्ग",
 noData:"निर्देशिका का डेटा अभी अपलोड नहीं किया गया है।",pendList:"लम्बित अनुरोध",allUsers:"पंजीकृत अधिकारी",approve:"स्वीकृत करें",reject:"अस्वीकृत करें",block:"प्रवेश रोकें",unblock:"पुनः अनुमति दें",del:"खाता अभिलेख हटाएँ",delNote:"पासवर्ड पुनः स्थापित करने अथवा त्रुटिपूर्ण पंजीकरण की स्थिति में: पहले Firebase console › Authentication में सम्बन्धित नम्बर का user हटाएँ, तत्पश्चात् यहाँ उसका अभिलेख हटाएँ। इसके उपरान्त अधिकारी पुनः पंजीकरण कर सकेंगे।",noPend:"कोई लम्बित अनुरोध नहीं है।",
 regOn:"पंजीकरण",lastOn:"अन्तिम लॉग इन",notInList:"सूची में उपलब्ध नहीं",
 importH:"निर्देशिका डेटा अपलोड / अद्यतन",importP:"officers-data.json फ़ाइल चुनें। इससे निर्देशिका तथा अधिकारी सूची के मोबाइल नम्बर अद्यतन हो जाएँगे।",importBtn:"फ़ाइल चुनकर अपलोड करें",imported:n=>`${n} अधिकारियों का डेटा अपलोड हो गया है।`,st:{pending:"लम्बित",approved:"स्वीकृत",rejected:"अस्वीकृत",blocked:"प्रवेश रोका गया"},
 codeAdmH:"प्रवेश कोड",curCode:"वर्तमान कोड",noCodeSet:"अभी कोई कोड निर्धारित नहीं है — नीचे अंकित कर निर्धारित करें।",newCode:"कोड निर्धारित करें",codeIn:"नया कोड (अक्षर/अंक; छोटे-बड़े अक्षर का भेद नहीं)",codeBad:"कोड में केवल अक्षर, अंक अथवा - का प्रयोग करें (3 से 30 अक्षर)।",newCodeNote:"नया कोड निर्धारित करने पर पुराना कोड नवीन पंजीकरण हेतु मान्य नहीं रहेगा। पूर्व में पंजीकृत अधिकारी अपने पासवर्ड से लॉग इन करते रहेंगे। कोड छोटे अथवा बड़े, किसी भी अक्षर में अंकित किया जा सकता है।",copyMsg:"समूह सन्देश कॉपी करें",
-grpMsg:(c,u)=>`UPFAS Connect — वित्त एवं लेखा सेवा, उत्तर प्रदेश के अधिकारियों की सम्पर्क निर्देशिका\nपद, जनपद अथवा नाम से अधिकारियों के सम्पर्क नम्बर खोजें (हिन्दी/English)।\n\nलिंक: ${u}\nप्रथम बार: अपना मोबाइल नम्बर, निम्नलिखित प्रवेश कोड तथा नया पासवर्ड अंकित करें।\nप्रवेश कोड: ${c}\nतत्पश्चात् केवल मोबाइल नम्बर एवं पासवर्ड से लॉग इन करें।\n\nकृपया यह कोड समूह से बाहर साझा न करें। किसी विवरण में त्रुटि होने पर सूचित करने का कष्ट करें।`,err:"त्रुटि हुई: "},
+grpMsg:(c,u)=>`UPFAS Connect — वित्त एवं लेखा सेवा, उत्तर प्रदेश के अधिकारियों की सम्पर्क निर्देशिका\nपद, जनपद अथवा नाम से अधिकारियों के सम्पर्क नम्बर खोजें (हिन्दी/English)।\n\nलिंक: ${u}\nप्रथम बार: अपना मोबाइल नम्बर, निम्नलिखित प्रवेश कोड तथा नया पासवर्ड अंकित करें।\nप्रवेश कोड: ${c}\nतत्पश्चात् केवल मोबाइल नम्बर एवं पासवर्ड से लॉग इन करें।\n\nकृपया यह कोड समूह से बाहर साझा न करें। किसी विवरण में त्रुटि होने पर सूचित करने का कष्ट करें।`,err:"त्रुटि हुई: ",
+myEdit:"मेरा विवरण अद्यतन करें",editH:"अपना विवरण अद्यतन करें",editP:"नाम, मोबाइल नम्बर एवं बैच यहाँ से परिवर्तित नहीं किए जा सकते। यहाँ किया गया परिवर्तन तत्काल सभी अधिकारियों को दिखेगा।",
+fHp:"वर्तमान पद एवं कार्यालय (हिन्दी में)",fEp:"Present post & office (English में — वैकल्पिक)",fDs:"जनपद",fDs2:"दूसरा जनपद (यदि हो)",fXs:"अतिरिक्त प्रभार (प्रत्येक प्रभार अलग पंक्ति में; न हो तो खाली छोड़ें)",
+save:"सुरक्षित करें",cancel:"वापस",reset:"मूल विवरण पुनः स्थापित करें",saved:"आपका विवरण अद्यतन हो गया है।",noneD:"— चयन करें —",needHp:"कृपया वर्तमान पद अंकित करें।",
+selfUp:"स्वयं अद्यतित",adminEdit:"विवरण संशोधित करें",saveAnyway:"फिर भी सुरक्षित करें",
+dupWarn:n=>`यह पद अभी ${n} के नाम पर भी दर्ज है। यदि उनका स्थानान्तरण हो चुका है तो आप सुरक्षित कर सकते हैं — प्रशासक उनकी प्रविष्टि संशोधित कर देंगे।`,
+dupH:"एक पद पर दो प्रविष्टियाँ",noDup:"कोई दोहरी प्रविष्टि नहीं है।",dupNote:"किसी अधिकारी द्वारा अद्यतन किया गया पद यदि किसी अन्य अधिकारी के नाम पर भी दर्ज है तो वह यहाँ दिखेगा। जिनका स्थानान्तरण हो चुका है, उनका विवरण संशोधित कर दें।",editsH:"अधिकारियों द्वारा स्वयं किए गए अद्यतन",undo:"पूर्ववत करें",noEdits:"अभी कोई अद्यतन नहीं किया गया है।",oldL:"पूर्व",newL:"नया",editsNote:"किसी अद्यतन को पूर्ववत करने पर उस अधिकारी का मूल (सूची वाला) विवरण पुनः दिखने लगेगा।"},
 en:{title:"UPFAS Connect",sub:"Finance & Accounts Service, Uttar Pradesh",signout:"Sign out",tabDir:"Directory",tabAdmin:"Administration",
 credit:"Updated till 2026",foot:"Based on the departmental officers' list and transfer/additional-charge orders. This directory is intended solely for departmental reference; please verify any detail against official records.",
 loginH:"Sign in",loginP:"This directory is restricted to officers of the Finance & Accounts Service.",mob:"Mobile number",pw:"Password",login:"Sign in",firstTime:"First-time user? Register",badLogin:"The mobile number or password is incorrect.",forgot:"Forgotten your password? Please contact the administrator. Once your account is reset, you may register afresh.",
@@ -177,12 +187,18 @@ regH:"First-time registration",regP:"Enter your mobile number, the access code c
 badMob:"Please enter a valid 10-digit mobile number.",badCode:"The access code is incorrect. Please enter the latest code circulated in the group.",shortPw:"The password must contain at least 6 characters.",pwMismatch:"The passwords do not match.",inUse:"This mobile number is already registered. If you did not register it yourself, please inform the administrator at once.",
 reqH:"Request for access",reqP:"Your mobile number does not appear in the officers' list (e.g. officers of a newly joined batch). Kindly provide the details below; the directory will be accessible once the administrator approves.",fName:"Full name",fPost:"Present post",fBatch:"Batch (year)",fOffice:"Office / district",fNote:"Remarks (optional)",submit:"Submit request",fill:"Please enter your name, post, batch and office.",
 pendH:"Request under consideration",pendP:"Your request has been forwarded to the administrator. Once it is approved, the directory will be available when you open this page.",check:"Check status again",rejH:"Access unavailable",rejP:"Access to this account has been blocked, or the request was not approved. If you believe this is an error, please contact the administrator.",
-ph:"Search by post, district or name — e.g. AO basic hathras",alld:"All districts",allp:"All posts",quick:"Quick search:",res:n=>`${n} officer${n==1?"":"s"}`,all:n=>`${n} officers in all`,none:"No results found. Try writing the post or district differently.",more:"Showing the first 150 results — please narrow your search.",nonum:"Phone number not available",addl:"Additional charge",batch:"Batch",call:"Call",copy:"Copy",copied:"Copied",dir:"Direct recruit",cad:"Cadre",
+ph:"Search by post, district or name — e.g. AO basic hathras",alld:"All districts",allp:"All posts",quick:"Quick search:",res:n=>`${n} officer${n==1?"":"s"}`,all:n=>`${n} officers in all`,showMore:n=>`Show more (${n})`,none:"No results found. Try writing the post or district differently.",more:"Showing the first 150 results — please narrow your search.",nonum:"Phone number not available",addl:"Additional charge",batch:"Batch",call:"Call",copy:"Copy",copied:"Copied",dir:"Direct recruit",cad:"Cadre",
 noData:"The directory data has not been uploaded yet.",pendList:"Pending requests",allUsers:"Registered officers",approve:"Approve",reject:"Reject",block:"Block access",unblock:"Restore access",del:"Delete account record",delNote:"To reset a password or correct a wrong registration: first delete the user for that number in Firebase console › Authentication, then delete the record here. The officer may then register again.",noPend:"There are no pending requests.",
 regOn:"Registered",lastOn:"Last sign-in",notInList:"Not in list",
 importH:"Upload / update directory data",importP:"Select the officers-data.json file. This updates the directory and the mobile numbers in the officers' list.",importBtn:"Select file and upload",imported:n=>`Data for ${n} officers has been uploaded.`,st:{pending:"Pending",approved:"Approved",rejected:"Rejected",blocked:"Access blocked"},
 codeAdmH:"Access code",curCode:"Current code",noCodeSet:"No code has been set yet — enter one below.",newCode:"Set code",codeIn:"New code (letters/numbers; not case-sensitive)",codeBad:"Use only letters, numbers or - (3 to 30 characters).",newCodeNote:"Once a new code is set, the previous code will no longer be valid for new registrations. Officers already registered will continue to sign in with their passwords. The code may be entered in capital or small letters.",copyMsg:"Copy group message",
-grpMsg:(c,u)=>`UPFAS Connect — contact directory of the officers of the Finance & Accounts Service, Uttar Pradesh\nSearch officers' contact numbers by post, district or name (Hindi/English).\n\nLink: ${u}\nFirst time: enter your mobile number, the access code below and a new password.\nAccess code: ${c}\nThereafter, sign in with your mobile number and password.\n\nKindly do not share this code outside the group. Please report any error in the details.`,err:"An error occurred: "}};
+grpMsg:(c,u)=>`UPFAS Connect — contact directory of the officers of the Finance & Accounts Service, Uttar Pradesh\nSearch officers' contact numbers by post, district or name (Hindi/English).\n\nLink: ${u}\nFirst time: enter your mobile number, the access code below and a new password.\nAccess code: ${c}\nThereafter, sign in with your mobile number and password.\n\nKindly do not share this code outside the group. Please report any error in the details.`,err:"An error occurred: ",
+myEdit:"Update my details",editH:"Update your details",editP:"Name, mobile number and batch cannot be changed here. Any change you make here is shown to all officers immediately.",
+fHp:"Present post & office (in Hindi)",fEp:"Present post & office (in English — optional)",fDs:"District",fDs2:"Second district (if any)",fXs:"Additional charge (one per line; leave blank if none)",
+save:"Save",cancel:"Back",reset:"Restore original details",saved:"Your details have been updated.",noneD:"— Select —",needHp:"Please enter your present post.",
+selfUp:"Self-updated",adminEdit:"Edit details",saveAnyway:"Save anyway",
+dupWarn:n=>`This post is also recorded against ${n}. If they have been transferred, you may still save — the administrator will correct their entry.`,
+dupH:"One post, two entries",noDup:"There are no duplicate entries.",dupNote:"If a post updated by an officer is also recorded against another officer, it appears here. Correct the entry of whoever has been transferred.",editsH:"Updates made by officers",undo:"Undo",noEdits:"No updates have been made yet.",oldL:"Earlier",newL:"New",editsNote:"Undoing an update restores that officer's original details from the list."}};
 
 const POSTS=[["AO basic","F&AO — Basic Education","वित्त एवं लेखाधिकारी — बेसिक शिक्षा"],["AO DIOS","F&AO — DIOS Office","वित्त एवं लेखाधिकारी — जिला विद्यालय निरीक्षक"],["AO CMO","F&AO — CMO Office","वित्त एवं लेखाधिकारी — मुख्य चिकित्साधिकारी"],["VPD","Financial Advisor — Zila Panchayat","वित्तीय परामर्शदाता — जिला पंचायत"],["CTO","Chief Treasury Officer","मुख्य कोषाधिकारी"],["STO","Senior Treasury Officer","वरिष्ठ कोषाधिकारी"],["TO","Treasury Officer","कोषाधिकारी"],["SrAO","Senior Finance & Accounts Officer","वरिष्ठ वित्त एवं लेखाधिकारी"],["CFAO","Chief Finance & Accounts Officer","मुख्य वित्त एवं लेखाधिकारी"],["FC","Finance Controller","वित्त नियंत्रक"],["FO university","Finance Officer — University","वित्त अधिकारी — विश्वविद्यालय"],["JD treasury","Joint Director — Treasury & Pension","संयुक्त निदेशक — कोषागार एवं पेंशन"],["divisional food","Divisional Accounts Officer — Food","सम्भागीय लेखाधिकारी — खाद्य"],["registrar","Registrar — Firms, Societies & Chits","निबन्धक — फर्म्स, सोसाइटी एवं चिट्स"],["attached","Attached","सम्बद्ध"]];
 const EX=["AO basic hathras","CTO meerut","VPD meerut","STO muzaffarnagar","FC lucknow"];
@@ -197,7 +213,7 @@ const normCode=c=>c.toUpperCase().replace(/\s+/g,"");
 const fmtDate=ts=>{if(!ts||!ts.seconds)return "—";const d=new Date(ts.seconds*1000);return d.toLocaleDateString(L=="en"?"en-IN":"hi-IN",{day:"2-digit",month:"short",year:"numeric"})};
 let L="hi";try{L=localStorage.getItem("fo-lang")||"hi"}catch(e){}
 const T=()=>TX[L];
-let state={screen:"loading",user:null,isAdmin:false,rows:null,tab:"dir",q:"AO basic hathras",d:"",p:"",msg:null,busy:false,code:""};
+let state={screen:"loading",user:null,isAdmin:false,rows:null,edits:{},editing:false,tab:"dir",q:"AO basic hathras",d:"",p:"",msg:null,busy:false,code:""};
 
 function applyLang(){document.documentElement.lang=L;document.title=T().title;
  document.querySelectorAll("[data-t]").forEach(e=>{const v=T()[e.dataset.t];if(typeof v=="string")e.textContent=v});
@@ -215,14 +231,17 @@ onAuthStateChanged(auth,async u=>{
  await afterSignIn();
 });
 async function afterSignIn(){
- try{state.isAdmin=(await getDoc(doc(db,"admins",state.user.uid))).exists()}catch(e){state.isAdmin=false}
- await resolveAccess();
+ const ap=getDoc(doc(db,"admins",state.user.uid)).then(x=>x.exists()).catch(()=>false);
+ await resolveAccess(ap);
 }
-async function resolveAccess(){
+async function resolveAccess(ap){
  const u=state.user;
  try{
+  const ep=getDocs(collection(db,"edits")).catch(()=>null);
   const d=await getDoc(doc(db,"directory","main"));
+  state.edits={};const es=await ep;if(es)es.docs.forEach(x=>{state.edits[x.id]=x.data()});
   if(d.exists()){state.rows=JSON.parse(d.data().data);buildIndex()}else{state.rows=[];R=[]}
+  state.isAdmin=ap?await ap:state.isAdmin;
   state.screen="dir";
   updateDoc(doc(db,"users",u.uid),{lastLogin:serverTimestamp()}).catch(()=>{});
  }catch(e){
@@ -249,7 +268,7 @@ function render(){
  if(s=="request")return renderRequest();
  if(s=="pending")return renderInfo(T().pendH,T().pendP,true);
  if(s=="rejected")return renderInfo(T().rejH,T().rejP,false);
- if(s=="dir"){if(state.isAdmin&&state.tab=="admin")return renderAdmin();return renderDir()}
+ if(s=="dir"){if(state.editing)return renderEdit();if(state.isAdmin&&state.tab=="admin")return renderAdmin();return renderDir()}
 }
 const msgHtml=()=>state.msg?`<div class="msg ${state.msg.k}">${esc(state.msg.t)}</div>`:"";
 const mobField=(id,val="")=>`<div class="ph"><span>+91</span><input class="in" id="${id}" inputmode="numeric" maxlength="10" autocomplete="username" value="${esc(val)}"></div>`;
@@ -321,9 +340,12 @@ function renderInfo(h,p,again){app.innerHTML=`<div class="wrap"><div class="card
 
 /* ---------------- directory ---------------- */
 let R=[],dists=[];
-function buildIndex(){R=state.rows.map(r=>{const[sl,hn,en,hp,ep,ph,batch,ds,tg,xs]=r;const ex=xs||[];
+const PT=[["मुख्य कोषाधिकारी","CTO chief treasury officer"],["वरिष्ठ कोषाधिकारी","STO senior treasury officer"],["कोषाधिकारी","TO treasury officer"],["कोषागार","treasury koshagar"],["मुख्य वित्त एवं लेखाधिकारी","CFAO chief finance accounts officer"],["वरिष्ठ वित्त एवं लेखाधिकारी","SrAO senior finance accounts officer"],["वित्त एवं लेखाधिकारी","AO FAO finance accounts officer"],["वित्तीय परामर्श","VPD FA financial advisor ZP zila panchayat"],["जिला पंचायत","ZP zila panchayat"],["वित्त नियंत्रक","FC finance controller"],["वित्त अधिकारी","FO finance officer"],["बेसिक शिक्षा","basic BSA basic education"],["जिला विद्यालय निरीक्षक","DIOS secondary madhyamik"],["माध्यमिक","secondary madhyamik"],["मुख्य चिकित्सा","CMO health"],["चिकित्सा","medical health"],["विश्वविद्यालय","university"],["विकास प्राधिकरण","development authority"],["प्राधिकरण","authority"],["नगर निगम","nagar nigam municipal corporation"],["संयुक्त निदेशक","JD joint director"],["अपर निदेशक","AD additional director"],["उप निदेशक","DD deputy director"],["निदेशक","director"],["अपर आयुक्त","additional commissioner"],["राजस्व परिषद","revenue board"],["सम्भागीय","divisional accounts officer"],["संभागीय","divisional"],["उप निबन्धक","DR deputy registrar firms society chits"],["सहायक निबन्धक","AR assistant registrar firms society chits"],["तकनीकी शिक्षा","technical education"],["प्राविधिक","technical"],["शासन","secretariat shasan"],["पेंशन","pension"],["मण्डल","division mandal"],["पुलिस","police"],["आबकारी","excise"],["कृषि","agriculture"],["समाज कल्याण","social welfare"],["ग्राम्य विकास","rural development"],["जल निगम","jal nigam"],["सिंचाई","irrigation"],["लोक निर्माण","PWD"],["उच्च शिक्षा","higher education"]];
+const myMob=()=>((state.user&&state.user.email)||"").split("@")[0];
+function buildIndex(){R=state.rows.map(r0=>{let[sl,hn,en,hp,ep,ph,batch,ds,tg,xs]=r0;const E=state.edits[String(sl)];let ex=xs||[],self=null;
+ if(E&&E.hp){hp=E.hp;ep=E.ep||E.hp;ds=Array.isArray(E.ds)?E.ds:ds;ex=(E.xs||[]).map(x=>[x,x]);tg=PT.filter(([h])=>sk(hp).includes(sk(h))).map(x=>x[1]).join(" ");self=E.at||true}
  const lat=(tg+" "+ds.join(" ")+" "+batch+" "+en+" "+ep+" "+ex.map(x=>x[1]).join(" ")).toLowerCase().replace(/w/g,"v").replace(/ee/g,"i").replace(/oo/g,"u").split(/[^a-z0-9&]+/).filter(Boolean);
- return{sl,hn,en,hp,ep,ph,batch,ds,lat,hin:sk(hn+" "+hp+" "+ex.map(x=>x[0]).join(" ")),ex}});dists=[...new Set(R.flatMap(r=>r.ds))].sort()}
+ return{sl,hn,en,hp,ep,ph,batch,ds,lat,hin:sk(hn+" "+hp+" "+ex.map(x=>x[0]).join(" ")),ex,self,mine:!!ph&&("91"+ph)===myMob()}});dists=[...new Set(R.flatMap(r=>r.ds))].sort()}
 const DHI={"Agra": "आगरा", "Aligarh": "अलीगढ़", "Ambedkar Nagar": "अम्बेडकरनगर", "Amethi": "अमेठी", "Amroha": "अमरोहा", "Auraiya": "औरैया", "Ayodhya": "अयोध्या", "Azamgarh": "आजमगढ़", "Baghpat": "बागपत", "Bahraich": "बहराइच", "Ballia": "बलिया", "Balrampur": "बलरामपुर", "Banda": "बाँदा", "Barabanki": "बाराबंकी", "Bareilly": "बरेली", "Basti": "बस्ती", "Bhadohi": "भदोही", "Bijnor": "बिजनौर", "Budaun": "बदायूँ", "Bulandshahr": "बुलन्दशहर", "Chandauli": "चन्दौली", "Chitrakoot": "चित्रकूट", "Deoria": "देवरिया", "Etah": "एटा", "Etawah": "इटावा", "Farrukhabad": "फर्रुखाबाद", "Fatehpur": "फतेहपुर", "Firozabad": "फिरोजाबाद", "Gautam Buddh Nagar": "गौतमबुद्धनगर", "Ghaziabad": "गाजियाबाद", "Ghazipur": "गाजीपुर", "Gonda": "गोण्डा", "Gorakhpur": "गोरखपुर", "Hamirpur": "हमीरपुर", "Hapur": "हापुड़", "Hardoi": "हरदोई", "Hathras": "हाथरस", "Jalaun": "जालौन", "Jaunpur": "जौनपुर", "Jhansi": "झाँसी", "Kannauj": "कन्नौज", "Kanpur": "कानपुर", "Kanpur Dehat": "कानपुर देहात", "Kanpur Nagar": "कानपुर नगर", "Kasganj": "कासगंज", "Kaushambi": "कौशाम्बी", "Kushinagar": "कुशीनगर", "Lakhimpur Kheri": "लखीमपुर खीरी", "Lalitpur": "ललितपुर", "Lucknow": "लखनऊ", "Maharajganj": "महराजगंज", "Mahoba": "महोबा", "Mainpuri": "मैनपुरी", "Mathura": "मथुरा", "Mau": "मऊ", "Meerut": "मेरठ", "Mirzapur": "मिर्जापुर", "Moradabad": "मुरादाबाद", "Muzaffarnagar": "मुजफ्फरनगर", "New Delhi": "नई दिल्ली", "Pilibhit": "पीलीभीत", "Pratapgarh": "प्रतापगढ़", "Prayagraj": "प्रयागराज", "Raebareli": "रायबरेली", "Rampur": "रामपुर", "Saharanpur": "सहारनपुर", "Sambhal": "सम्भल", "Sant Kabir Nagar": "संतकबीरनगर", "Shahjahanpur": "शाहजहाँपुर", "Shamli": "शामली", "Shravasti": "श्रावस्ती", "Siddharthnagar": "सिद्धार्थनगर", "Sitapur": "सीतापुर", "Sonbhadra": "सोनभद्र", "Sultanpur": "सुल्तानपुर", "Unnao": "उन्नाव", "Varanasi": "वाराणसी"};const dn=x=>L=="en"?x:(DHI[x]||x);
 const ini=n=>{const w=n.replace(/^(Smt|Shri|Sri|Ms|Mr|Mrs|Dr|Km|Kumari|Sushri)\.?\s+/i,"").split(/\s+/).filter(Boolean);return ((w[0]||"")[0]||"")+(w.length>1?w[w.length-1][0]:"")};
 const iniH=n=>{const w=n.replace(/^(श्रीमती|श्री|सुश्री|डा0|डॉ0|मो0|कु0)\s+/,"").split(/\s+/).filter(Boolean);const f=x=>(x.match(/^[\u0900-\u097F][\u093C\u094D]?[\u0900-\u097F]?/u)||[""])[0];const g=x=>{const m=x.match(/^[क-हअ-औ]/);return m?m[0]:x[0]||""};return g(w[0]||"")};
@@ -343,24 +365,56 @@ function card(r){const t=T(),en=L=="en";
  const nm=en?r.en:r.hn,nm2=en?r.hn:r.en,ps=en?r.ep:r.hp,ps2=en?r.hp:r.ep;
  const right=r.ph?`<div class="num">${esc(r.ph.replace(/(\d{5})(\d{5})/,"$1 $2"))}</div><div class="bt">${batchTxt(r.batch)}</div><div class="act"><a class="a call" href="tel:+91${esc(r.ph)}">${IC.call}&nbsp;${t.call}</a><a class="a wa" href="https://wa.me/91${esc(r.ph)}" title="WhatsApp" aria-label="WhatsApp">${IC.wa}</a><button class="a cp" type="button" data-n="${esc(r.ph)}" title="${t.copy}" aria-label="${t.copy}">${IC.cp}</button></div>`
  :`<div class="none">${t.nonum}</div><div class="bt">${batchTxt(r.batch)}</div>`;
- return `<article class="c"><div class="av" aria-hidden="true">${esc(en?ini(r.en).toUpperCase():iniH(r.hn))}</div><div><div class="nm">${esc(nm)}</div><div class="ps">${esc(ps)}</div>${r.ex&&r.ex.length?r.ex.map(x=>`<div class="xc"><b>${t.addl}:</b> ${esc(en?x[1]:x[0])}</div>`).join(""):""}${r.ds.length?`<span class="dist">${IC.pin}${esc(r.ds.map(dn).join(" · "))}</span>`:""}</div><div class="rt">${right}</div></article>`}
+ return `<article class="c"><div class="av" aria-hidden="true">${esc(en?ini(r.en).toUpperCase():iniH(r.hn))}</div><div><div class="nm">${esc(nm)}</div><div class="ps">${esc(ps)}</div>${r.ex&&r.ex.length?r.ex.map(x=>`<div class="xc"><b>${t.addl}:</b> ${esc(en?x[1]:x[0])}</div>`).join(""):""}${r.ds.length?`<span class="dist">${IC.pin}${esc(r.ds.map(dn).join(" · "))}</span>`:""}${r.self?`<span class="selfup">✓ ${t.selfUp}${r.self.seconds?" · "+fmtDate(r.self):""}</span>`:""}${r.mine||state.isAdmin?`<button class="a edb" type="button" data-ed="${esc(r.sl)}">✎ ${r.mine?t.myEdit:t.adminEdit}</button>`:""}</div><div class="rt">${right}</div></article>`}
 function renderDir(){const t=T();
  if(!R.length){app.innerHTML=`<div class="wrap"><div class="card"><p>${t.noData}</p></div></div>`;return}
  app.innerHTML=`<div class="panel"><div class="wrap pi"><div class="sb">${IC.search}<input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search" placeholder="${esc(t.ph)}"></div>
  <div class="f"><select id="fd" aria-label="District"><option value="">${esc(t.alld)}</option>${dists.map(x=>`<option value="${esc(x)}">${esc(dn(x))}</option>`).join("")}</select>
  <select id="fp" aria-label="Post"><option value="">${esc(t.allp)}</option>${POSTS.map(([k,e,h])=>`<option value="${esc(k)}">${esc(L=="en"?e:h)}</option>`).join("")}</select></div>
  <div class="ex" id="ex"><span class="lb">${esc(t.quick)}</span>${EX.map(e=>`<button type="button">${esc(e)}</button>`).join("")}</div></div></div>
- <div class="wrap"><div class="meta" id="meta"></div><div class="list" id="list"></div></div>`;
+ <div class="wrap">${R.some(r=>r.mine)?`<button class="mine" id="mine" type="button">✎ ${t.myEdit}</button>`:""}<div class="meta" id="meta"></div><div class="list" id="list"></div></div>`;
  const qi=$("q"),fd=$("fd"),fp=$("fp");qi.value=state.q;fd.value=state.d;fp.value=state.p;
  const run=()=>{state.q=qi.value;state.d=fd.value;state.p=fp.value;
   const q=(qi.value+" "+fp.value).toLowerCase().split(/\s+/).filter(Boolean),d=fd.value;
   const res=R.filter(r=>(!d||r.ds.includes(d))&&q.every(x=>tokOk(r,x))),n=res.length;
   $("meta").textContent=(q.length||d)?t.res(n):t.all(n);
-  $("list").innerHTML=n?res.slice(0,150).map(card).join("")+(n>150?`<div class="empty">${t.more}</div>`:""):`<div class="empty">${t.none}</div>`};
- qi.oninput=run;fd.onchange=run;fp.onchange=run;
+  state.res=res;state.shown=40;$("list").innerHTML=n?res.slice(0,40).map(card).join("")+(n>40?`<button class="btn alt" id="moreb" type="button">${t.showMore(n-40)}</button>`:""):`<div class="empty">${t.none}</div>`};
+ let tm;qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,180)};fd.onchange=run;fp.onchange=run;
  $("ex").onclick=e=>{const b=e.target.closest("button");if(!b)return;qi.value=b.textContent;fd.value="";fp.value="";run()};
- $("list").onclick=async e=>{const b=e.target.closest(".cp");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.n);b.textContent=t.copied}catch(_){b.textContent=b.dataset.n}setTimeout(()=>{b.innerHTML=IC.cp},1500)};
+ if($("mine"))$("mine").onclick=()=>{state.editing=R.find(r=>r.mine).sl;render()};
+ $("list").onclick=async e=>{if(e.target.id=="moreb"){const n=state.res.length,a=state.shown;state.shown=a+40;e.target.outerHTML=state.res.slice(a,a+40).map(card).join("")+(n>a+40?`<button class="btn alt" id="moreb" type="button">${t.showMore(n-a-40)}</button>`:"");return}const ed=e.target.closest(".edb");if(ed){state.editing=+ed.dataset.ed;render();return}const b=e.target.closest(".cp");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.n);b.textContent=t.copied}catch(_){b.textContent=b.dataset.n}setTimeout(()=>{b.innerHTML=IC.cp},1500)};
  run();
+}
+
+/* ---------------- self edit ---------------- */
+function renderEdit(){const t=T(),r=R.find(x=>x.sl==state.editing);if(!r||!(r.mine||state.isAdmin)){state.editing=false;return render()}
+ let warned=false;
+ const all=Object.keys(DHI).sort((a,b)=>dn(a).localeCompare(dn(b),L=="en"?"en":"hi"));
+ const sel=(id,v)=>`<select class="in" id="${id}"><option value="">${esc(t.noneD)}</option>${all.map(x=>`<option value="${esc(x)}"${x==v?" selected":""}>${esc(dn(x))}</option>`).join("")}</select>`;
+ const E=state.edits[String(r.sl)];
+ app.innerHTML=`<div class="wrap adm"><div class="card" style="margin:24px 0;max-width:none"><h2 style="text-align:left">${t.editH}</h2><p style="text-align:left">${t.editP}</p>
+ <div class="nm" style="margin-top:4px">${esc(L=="en"?r.en:r.hn)}</div><div class="ps2">${esc((r.ph||"").replace(/(\d{5})(\d{5})/,"+91 $1 $2"))} · ${batchTxt(r.batch)}</div>
+ <label for="ehp">${t.fHp}</label><textarea class="in" id="ehp" maxlength="300">${esc(r.hp)}</textarea>
+ <label for="eep">${t.fEp}</label><textarea class="in" id="eep" maxlength="300">${esc(r.ep==r.hp?"":r.ep)}</textarea>
+ <div class="f"><div><label for="ed1">${t.fDs}</label>${sel("ed1",r.ds[0])}</div><div><label for="ed2">${t.fDs2}</label>${sel("ed2",r.ds[1])}</div></div>
+ <label for="exs">${t.fXs}</label><textarea class="in" id="exs" style="height:96px">${esc(r.ex.map(x=>L=="en"?x[1]:x[0]).join("\n"))}</textarea>
+ <div id="em"></div>
+ <button class="btn" id="esave" type="button">${t.save}</button><button class="btn alt" id="eback" type="button">${t.cancel}</button>
+ ${E?`<button class="btn alt" id="ereset" type="button">${t.reset}</button>`:""}</div></div>`;
+ const ep0=$("eep").value;$("ehp").oninput=()=>{if($("eep").value==ep0)$("eep").value=""};
+ $("eback").onclick=()=>{state.editing=false;render()};
+ const done=async()=>{const s2=await getDocs(collection(db,"edits"));state.edits={};s2.docs.forEach(x=>{state.edits[x.id]=x.data()});buildIndex()};
+ $("esave").onclick=async()=>{const hp=$("ehp").value.trim().replace(/\s+/g," ");if(!hp){$("em").innerHTML=`<div class="msg err">${esc(t.needHp)}</div>`;return}
+  const ds=[$("ed1").value,$("ed2").value].filter(Boolean).filter((x,i,a)=>a.indexOf(x)==i);
+  const xs=$("exs").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,6).map(x=>x.slice(0,200));
+  const dup=R.filter(o=>o.sl!=r.sl&&sk(o.hp)==sk(hp));
+  if(dup.length&&!warned){warned=true;$("em").innerHTML=`<div class="msg err">${esc(t.dupWarn(dup.map(o=>L=="en"?o.en:o.hn).join(", ")))}</div>`;$("esave").textContent=t.saveAnyway;return}
+  const b=$("esave");b.disabled=true;
+  let ep=$("eep").value.trim().replace(/\s+/g," ");if(hp!=r.hp&&ep==(r.ep==r.hp?"":r.ep))ep="";
+  try{await setDoc(doc(db,"edits",String(r.sl)),{hp:hp.slice(0,300),ep:ep.slice(0,300),ds,xs,mobile:myMob(),at:serverTimestamp()});
+   await done();state.editing=false;if(state.tab!="admin"){state.q=L=="en"?r.en:r.hn;state.d="";state.p=""}render()}
+  catch(e){b.disabled=false;$("em").innerHTML=`<div class="msg err">${esc(t.err+(e.code||e.message))}</div>`}};
+ if($("ereset"))$("ereset").onclick=async()=>{try{await deleteDoc(doc(db,"edits",String(r.sl)));await done();state.editing=false;render()}catch(e){$("em").innerHTML=`<div class="msg err">${esc(t.err+(e.code||e.message))}</div>`}};
 }
 
 /* ---------------- admin ---------------- */
@@ -368,6 +422,7 @@ async function renderAdmin(){const t=T();
  app.innerHTML=`<div class="wrap"><div class="spin"></div></div>`;
  let users=[],code="";
  try{const s=await getDocs(collection(db,"users"));users=s.docs.map(d=>({id:d.id,...d.data()}));
+  try{const se=await getDocs(collection(db,"edits"));state.edits={};se.docs.forEach(x=>{state.edits[x.id]=x.data()});buildIndex()}catch(_){}
   const iv=await getDocs(collection(db,"invites"));code=iv.docs.map(d=>d.id).join(", ")}
  catch(e){app.innerHTML=`<div class="wrap"><div class="msg err">${esc(t.err+(e.code||e.message))}</div></div>`;return}
  const byPh={};R.forEach(r=>{if(r.ph)byPh["91"+r.ph]=r});
@@ -381,17 +436,28 @@ async function renderAdmin(){const t=T();
  const btn=(id,s,label,cls)=>`<button class="a ${cls}" type="button" data-id="${esc(id)}" data-s="${s}">${label}</button>`;
  const delBtn=id=>`<button class="a" type="button" data-del="${esc(id)}" title="${esc(t.del)}" aria-label="${esc(t.del)}">✕</button>`;
  const link=location.origin+location.pathname.replace(/index\.html$/,"");
+ const grp={};R.forEach(r=>{const k=sk(r.hp);if(k)(grp[k]=grp[k]||[]).push(r)});
+ const dups=Object.values(grp).filter(g=>g.length>1&&g.some(r=>r.self));
  app.innerHTML=`<div class="wrap adm">
+ <div class="sec">${t.dupH}<span class="pill ${dups.length?"pending":""}">${dups.length}</span></div>
+ <div class="list">${dups.map(g=>`<article class="c"><div><div class="ps"><b>${esc(L=="en"?g[0].ep:g[0].hp)}</b></div>${g.map(o=>`<div class="ps2" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px"><span>${esc(L=="en"?o.en:o.hn)}${o.self?` <span class="selfup" style="display:inline">✓ ${t.selfUp}</span>`:""}</span><button class="a" type="button" data-ed="${esc(o.sl)}">✎ ${t.adminEdit}</button></div>`).join("")}</div></article>`).join("")||`<div class="empty">${t.noDup}</div>`}</div>
+ <p class="note" style="margin:-8px 0 0">${t.dupNote}</p>
  <div class="sec">${t.codeAdmH}</div><div class="card" style="margin:0;max-width:none">${code?`<p>${t.curCode}</p><div style="font-size:28px;font-weight:700;letter-spacing:.12em;margin:-6px 0 6px">${esc(code)}</div>`:`<p>${t.noCodeSet}</p>`}<p class="note" style="margin:0">${t.newCodeNote}</p><label for="ncode">${t.codeIn}</label><input class="in" id="ncode" autocomplete="off" autocapitalize="characters" spellcheck="false" style="letter-spacing:.08em;font-weight:600"><div class="f" style="margin-top:4px"><button class="btn alt" id="gen" type="button">${t.newCode}</button>${code?`<button class="btn" id="cpm" type="button">${t.copyMsg}</button>`:""}</div><div id="genm"></div></div>
  <div class="sec">${t.pendList}<span class="pill">${pend.length}</span></div>
  <div class="list">${pend.length?pend.map(u=>row(u,btn(u.id,"approved",t.approve,"ok")+btn(u.id,"rejected",t.reject,"no"))).join(""):`<div class="empty">${t.noPend}</div>`}</div>
  <div class="sec">${t.allUsers}<span class="pill">${rest.length}</span></div>
  <div class="list">${rest.map(u=>row(u,(u.status=="approved"?btn(u.id,"blocked",t.block,"no"):btn(u.id,"approved",t.unblock,"ok"))+delBtn(u.id))).join("")||`<div class="empty">—</div>`}</div>
  <p class="note" style="margin:-8px 0 0">${t.delNote}</p>
+ <div class="sec">${t.editsH}<span class="pill">${Object.keys(state.edits).length}</span></div>
+ <div class="list">${Object.entries(state.edits).sort((a,b)=>(b[1].at?.seconds||0)-(a[1].at?.seconds||0)).map(([sl,E])=>{const o=state.rows.find(x=>String(x[0])==sl)||[];const en=L=="en";
+  return `<article class="c"><div><div class="nm">${esc(en?o[2]:o[1])}</div><div class="ps2">${t.oldL}: ${esc(en?o[4]:o[3])}${(o[9]||[]).length?" · "+t.addl+": "+esc(o[9].map(x=>en?x[1]:x[0]).join("; ")):""}</div><div class="ps"><b>${t.newL}:</b> ${esc(E.hp)}${(E.xs||[]).length?" · "+t.addl+": "+esc(E.xs.join("; ")):""}${(E.ds||[]).length?" · "+esc(E.ds.map(dn).join(", ")):""}</div><div class="ps2">${fmtDate(E.at)}</div></div><div class="rt"><div class="act"><button class="a no" type="button" data-undo="${esc(sl)}">${t.undo}</button></div></div></article>`}).join("")||`<div class="empty">${t.noEdits}</div>`}</div>
+ <p class="note" style="margin:-8px 0 0">${t.editsNote}</p>
  <div class="sec">${t.importH}</div><div class="card" style="margin:0 0 24px;max-width:none"><p>${t.importP}</p><input type="file" id="imp" accept=".json,application/json" hidden><button class="btn alt" id="impb" type="button">${t.importBtn}</button><div id="impm"></div></div></div>`;
  app.querySelectorAll("button[data-s]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"users",b.dataset.id),{status:b.dataset.s});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
  app.querySelectorAll("button[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.armed!="1"){b.dataset.armed="1";b.textContent=t.del+"?";return}
   b.disabled=true;try{await deleteDoc(doc(db,"users",b.dataset.del));renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ app.querySelectorAll("button[data-ed]").forEach(b=>b.onclick=()=>{state.editing=+b.dataset.ed;render()});
+ app.querySelectorAll("button[data-undo]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await deleteDoc(doc(db,"edits",b.dataset.undo));delete state.edits[b.dataset.undo];buildIndex();renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
  $("gen").onclick=async()=>{const c=normCode($("ncode").value);if(!/^[A-Z0-9-]{3,30}$/.test(c)){$("genm").innerHTML=`<div class="msg err">${esc(t.codeBad)}</div>`;return}
   try{const old=await getDocs(collection(db,"invites"));const b=writeBatch(db);old.docs.forEach(d=>{if(d.id!==c)b.delete(doc(db,"invites",d.id))});b.set(doc(db,"invites",c),{active:true,updatedAt:serverTimestamp()});await b.commit();renderAdmin()}catch(e){alertMsg(e)}};
  if($("cpm"))$("cpm").onclick=async()=>{const m=t.grpMsg(code,link);try{await navigator.clipboard.writeText(m);$("genm").innerHTML=`<div class="msg ok">${esc(t.copied)}</div>`}catch(_){$("genm").innerHTML=`<div class="msg" style="white-space:pre-wrap;user-select:all">${esc(m)}</div>`}};
@@ -399,8 +465,8 @@ async function renderAdmin(){const t=T();
  $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$("impm");
   try{const rows=JSON.parse(await f.text());if(!Array.isArray(rows)||!rows.length||!Array.isArray(rows[0]))throw new Error("format");
    await setDoc(doc(db,"directory","main"),{data:JSON.stringify(rows),count:rows.length,updatedAt:serverTimestamp()});
-   const phones=[...new Set(rows.map(r=>r[5]).filter(p=>/^\d{10}$/.test(p)))];
-   for(let i=0;i<phones.length;i+=400){const b=writeBatch(db);phones.slice(i,i+400).forEach(p=>b.set(doc(db,"allowedPhones","91"+p),{ok:true}));await b.commit()}
+   const pm={};rows.forEach(r=>{if(/^\d{10}$/.test(r[5]))(pm[r[5]]=pm[r[5]]||[]).push(+r[0])});const phones=Object.keys(pm);
+   for(let i=0;i<phones.length;i+=400){const b=writeBatch(db);phones.slice(i,i+400).forEach(p=>b.set(doc(db,"allowedPhones","91"+p),{ok:true,sl:pm[p]}));await b.commit()}
    state.rows=rows;buildIndex();m.innerHTML=`<div class="msg ok">${esc(t.imported(rows.length))}</div>`}
   catch(err){m.innerHTML=`<div class="msg err">${esc(t.err+(err.code||err.message))}</div>`}};
 }
