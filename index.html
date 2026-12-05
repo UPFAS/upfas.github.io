@@ -584,7 +584,8 @@ async function renderAdmin(){const t=T();
  app.querySelectorAll("button[data-ap]").forEach(b=>b.onclick=async()=>{const u=users.find(x=>x.id==b.dataset.ap);if(!u)return;b.disabled=true;
   const v=(app.querySelector(`input[data-lid="${CSS.escape(u.id)}"]`)||{}).value||"",m=v.match(/\[#(\d+)\]\s*$/),mob=String(u.mobile||"").replace(/^91/,"");
   try{if(m){const sl=+m[1];const a=await getDoc(doc(db,"allowedPhones","91"+mob));const cur=a.exists()?(a.data().sl||[]):[];await setDoc(doc(db,"allowedPhones","91"+mob),{ok:true,sl:[...new Set(cur.concat(sl))]});const ex=await getDoc(doc(db,"edits",String(sl))),E0=ex.exists()?ex.data():{},card=R.find(r=>r.sl==sl);
-    const pri=E0.ph||(sl>=5000&&card?card.ph:"");
+    const orig0=(state.rows.concat(state.sen.rows).find(x=>x[0]==sl)||[])[5],oldLive=orig0&&orig0!=mob&&users.some(x=>x.mobile=="91"+orig0&&x.status=="approved");
+    const pri=E0.ph||(sl>=5000&&card?card.ph:"")||(oldLive?orig0:"");
     if(pri&&pri!=mob){if(E0.ph2!=mob)await setDoc(doc(db,"edits",String(sl)),{ph2:mob},{merge:true})}
     else if(!card||card.ph!=mob){await setDoc(doc(db,"edits",String(sl)),{ph:mob},{merge:true});
      const orig=(state.rows.concat(state.sen.rows).find(x=>x[0]==sl)||[])[5];
