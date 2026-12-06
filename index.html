@@ -598,4 +598,105 @@ async function renderAdmin(){const t=T();
   if(save)await saveSen();const a=await getDoc(doc(db,"allowedPhones","91"+mob));const cur=a.exists()?(a.data().sl||[]):[];await setDoc(doc(db,"allowedPhones","91"+mob),{ok:true,sl:[...new Set(cur.concat(sl))]});await seedPP(u,sl)};
  app.querySelectorAll("button[data-mr]").forEach(b=>b.onclick=async()=>{const u=users.find(x=>x.id==b.dataset.mr);if(!u)return;b.disabled=true;
   try{await addRet(u,true);buildIndex();renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
- app.querySelectorAll("button[data-unhide]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{state.sen.hide=state.sen.hide.filter(x=>x!=+b.dataset.
+ app.querySelectorAll("button[data-unhide]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{state.sen.hide=state.sen.hide.filter(x=>x!=+b.dataset.unhide);await saveSen();buildIndex();renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ if($("snq"))$("snq").oninput=()=>{const q=$("snq").value.trim().toLowerCase(),qs=sk(q),qd=q.replace(/\D/g,"");app.querySelectorAll("#snlist .snr").forEach(d=>{const k=d.dataset.k.toLowerCase();d.hidden=!(!q||k.includes(q)||(qs&&sk(k).includes(qs))||(qd.length>=4&&k.replace(/\D/g,"").includes(qd)))})};
+ if($("usq"))$("usq").oninput=()=>{const q=$("usq").value.trim().toLowerCase(),qs=sk(q),qd=q.replace(/\D/g,"");let n=0;
+  app.querySelectorAll("#uslist .usr").forEach(d=>{const k=d.dataset.k.toLowerCase(),ok=!q||k.includes(q)||(qs&&sk(k).includes(qs))||(qd.length>=4&&k.replace(/\D/g,"").includes(qd));d.hidden=!ok;if(ok)n++});$("usnone").hidden=n>0};
+ if($("retAll"))$("retAll").onclick=async()=>{const b=$("retAll");b.disabled=true;try{for(const u of retNo)await addRet(u,false);await saveSen();buildIndex();renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}};
+ app.querySelectorAll('.cmp input[type=radio]').forEach(x=>x.onchange=()=>{const id=x.name.slice(5),i=app.querySelector(`input[data-lid="${CSS.escape(id)}"]`);if(i)i.value=x.value});
+ app.querySelectorAll("button[data-ap]").forEach(b=>b.onclick=async()=>{const u=users.find(x=>x.id==b.dataset.ap);if(!u)return;b.disabled=true;
+  const v=(app.querySelector(`input[data-lid="${CSS.escape(u.id)}"]`)||{}).value||"",m=v.match(/\[#(\d+)\]\s*$/),mob=String(u.mobile||"").replace(/^91/,"");
+  if(!v&&app.querySelector(`input[name="pick-${CSS.escape(u.id)}"]`)&&!app.querySelector(`input[name="pick-${CSS.escape(u.id)}"]:checked`)){b.disabled=false;alert(t.pickFirst);return}
+  try{if(m){const sl=+m[1];const a=await getDoc(doc(db,"allowedPhones","91"+mob));const cur=a.exists()?(a.data().sl||[]):[];await setDoc(doc(db,"allowedPhones","91"+mob),{ok:true,sl:[...new Set(cur.concat(sl))]});const ex=await getDoc(doc(db,"edits",String(sl))),E0=ex.exists()?ex.data():{},card=R.find(r=>r.sl==sl);
+    const orig0=(state.rows.concat(state.sen.rows).find(x=>x[0]==sl)||[])[5],oldLive=orig0&&orig0!=mob&&users.some(x=>x.mobile=="91"+orig0&&x.status=="approved");
+    const pri=E0.ph||(sl>=5000&&card?card.ph:"")||(oldLive?orig0:""),asMain=((app.querySelector(`input[name="pri-${CSS.escape(u.id)}"]:checked`)||{}).value||"new")=="new";
+    if(pri&&pri!=mob&&asMain){await setDoc(doc(db,"edits",String(sl)),{ph:mob,ph2:pri},{merge:true})}
+    else if(pri&&pri!=mob){if(E0.ph2!=mob)await setDoc(doc(db,"edits",String(sl)),{ph2:mob},{merge:true})}
+    else if(!card||card.ph!=mob){await setDoc(doc(db,"edits",String(sl)),{ph:mob},{merge:true});
+     const orig=(state.rows.concat(state.sen.rows).find(x=>x[0]==sl)||[])[5];
+     if(orig&&orig!=mob){const od=await getDoc(doc(db,"allowedPhones","91"+orig));if(od.exists()){const left=(od.data().sl||[]).filter(x=>+x!=sl);if(left.length)await setDoc(doc(db,"allowedPhones","91"+orig),{ok:true,sl:left});else await deleteDoc(doc(db,"allowedPhones","91"+orig))}}}}
+   const uRet=isRetU(u),uRy=String(ryOfU(u));
+   if(m&&uRet){state.sen.mark[String(+m[1])]=uRy;await saveSen()}if(m&&uRet)await seedPP(u,+m[1]);
+   if(!m){const sl=Math.max(5000,...state.sen.rows.map(x=>x[0]))+1,bt=String(u.batch||"").replace(/\D/g,"").slice(0,4);state.sen.rows.push(uRet?[sl,u.name||mob,u.nameEn||"","—","—",mob,bt,DHI[u.office]?[u.office]:[],"",[],uRy]:[sl,u.name||mob,u.nameEn||"",[u.post,u.office].filter(Boolean).join(", ")||"—",[u.post,u.office].filter(Boolean).join(", ")||"—",mob,bt,[],"",[]]);await saveSen();await setDoc(doc(db,"allowedPhones","91"+mob),{ok:true,sl:[sl]});if(uRet)await seedPP(u,sl)}
+   await updateDoc(doc(db,"users",u.id),{status:"approved"});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ app.querySelectorAll("button[data-s]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"users",b.dataset.id),{status:b.dataset.s});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ app.querySelectorAll("button[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.armed!="1"){b.dataset.armed="1";b.textContent=t.del+"?";return}
+  b.disabled=true;try{const u=users.find(x=>x.id==b.dataset.del);await deleteDoc(doc(db,"users",b.dataset.del));if(u&&u.mobile)await deleteDoc(doc(db,"allowedPhones",u.mobile)).catch(()=>{});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ app.querySelectorAll("button[data-ed]").forEach(b=>b.onclick=()=>{state.editing=+b.dataset.ed;render()});
+ app.querySelectorAll("button[data-undo]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{if((state.edits[b.dataset.undo]||{}).pv)await deleteDoc(doc(db,"photos",b.dataset.undo)).catch(()=>{});await deleteDoc(doc(db,"edits",b.dataset.undo));delete state.edits[b.dataset.undo];buildIndex();renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ $("cpm").onclick=async()=>{const m=t.grpMsg(link);try{await navigator.clipboard.writeText(m);$("genm").innerHTML=`<div class="msg ok">${esc(t.copied)}</div>`}catch(_){$("genm").innerHTML=`<div class="msg" style="white-space:pre-wrap;user-select:all">${esc(m)}</div>`}};
+ if(state.isSuper)$("pdfb").onclick=()=>exportPdf($("pord").value);
+ if($("devall"))$("devall").onclick=()=>{app.querySelectorAll(".devx").forEach(x=>x.hidden=false);$("devall").remove()};
+ app.querySelectorAll("button[data-rdel]").forEach(b=>b.onclick=async()=>{if(b.dataset.armed!="1"){b.dataset.armed="1";b.textContent=t.rDel+"?";return}
+  b.disabled=true;const sl=+b.dataset.rdel,row=state.sen.rows.find(x=>x[0]==sl);
+  try{state.sen.rows=state.sen.rows.filter(x=>x[0]!=sl);await saveSen();if(row&&row[5])await deleteDoc(doc(db,"allowedPhones","91"+row[5])).catch(()=>{});
+   await deleteDoc(doc(db,"edits",String(sl))).catch(()=>{});await deleteDoc(doc(db,"photos",String(sl))).catch(()=>{});delete state.edits[String(sl)];buildIndex();renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ $("radd").onclick=async()=>{const m=$("rmsg"),tt=TT.find(x=>x[0]==$("rtt").value),hn0=$("rhn").value.trim().replace(/\s+/g," "),en0=$("ren").value.trim().replace(/\s+/g," "),ph=digits($("rmb").value),hp="—";
+  if(hn0.length<2||!/^\d{10}$/.test(ph)){m.innerHTML=`<div class="msg err">${esc(t.rNeed)}</div>`;return}
+  if(R.some(r=>r.ph==ph)){m.innerHTML=`<div class="msg err">${esc(t.rDup)}</div>`;return}
+  const b=$("radd");b.disabled=true;const sl=Math.max(5000,...state.sen.rows.map(x=>x[0]))+1,ds=$("rds").value?[$("rds").value]:[];
+  const row=[sl,(tt?tt[0]+" ":"")+hn0,en0?(tt?tt[1]+" ":"")+en0:hn0,hp,"—",ph,$("rbt").value.replace(/\D/g,""),ds,"",[],$("rry").value.replace(/\D/g,"").slice(0,4)];
+  try{state.sen.rows.push(row);await saveSen();await setDoc(doc(db,"allowedPhones","91"+ph),{ok:true,sl:[sl]});buildIndex();renderAdmin()}
+  catch(e){state.sen.rows=state.sen.rows.filter(x=>x[0]!=sl);b.disabled=false;m.innerHTML=`<div class="msg err">${esc(t.err+(e.code||e.message))}</div>`}};
+ if(state.isSuper){$("impb").onclick=()=>$("imp").click();
+ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$("impm");
+  try{const js=JSON.parse(await f.text());
+   if(js&&!Array.isArray(js)&&js.rdates){await setDoc(doc(db,"directory","rdates"),{data:JSON.stringify(js.rdates),at:serverTimestamp()});state.rdates=js.rdates;buildIndex();m.innerHTML=`<div class="msg ok">${Object.keys(js.rdates).length} ${L=="en"?"retirement dates saved. Officers move to the retired list automatically on retirement.":"अधिकारियों की सेवानिवृत्ति तिथियाँ सुरक्षित की गईं। सेवानिवृत्ति की तिथि के बाद वे स्वतः सेवानिवृत्त सूची में चले जाएँगे।"}</div>`;return}
+   if(js&&!Array.isArray(js)&&(js.seniors||js.mark)){const have=new Set(R.map(r=>r.ph).filter(Boolean));let sl=Math.max(5000,...state.sen.rows.map(x=>x[0])),add=[];
+    let upd=0;(js.seniors||[]).forEach(x=>{x=x.slice();const o=state.sen.rows.find(o=>o[1]==x[1]&&o[10]==x[10]);if(o){if(x[2]&&o[2]!=x[2]){o[2]=x[2];upd++}return}if(!/^\d{10}$/.test(x[5])||have.has(x[5]))x[5]="";else have.add(x[5]);x[0]=++sl;add.push(x)});
+    Object.assign(state.sen.mark,js.mark||{});state.sen.rows=state.sen.rows.concat(add);await saveSen();
+    for(let i=0;i<add.length;i+=400){const b=writeBatch(db);add.slice(i,i+400).filter(x=>x[5]).forEach(x=>b.set(doc(db,"allowedPhones","91"+x[5]),{ok:true,sl:[x[0]]}));await b.commit()}
+    buildIndex();m.innerHTML=`<div class="msg ok">${esc(((add.length||!upd)?t.senImported(add.length,Object.keys(js.mark||{}).length)+" ":"")+(upd?t.senUpd(upd):""))}</div>`;return}
+   const rows=js;if(!Array.isArray(rows)||!rows.length||!Array.isArray(rows[0]))throw new Error("format");
+   await setDoc(doc(db,"directory","main"),{data:JSON.stringify(rows),count:rows.length,updatedAt:serverTimestamp()});
+   const pm={};rows.forEach(r=>{if(/^\d{10}$/.test(r[5]))(pm[r[5]]=pm[r[5]]||[]).push(+r[0])});const phones=Object.keys(pm);
+   for(let i=0;i<phones.length;i+=400){const b=writeBatch(db);phones.slice(i,i+400).forEach(p=>b.set(doc(db,"allowedPhones","91"+p),{ok:true,sl:pm[p]}));await b.commit()}
+   state.rows=rows;buildIndex();m.innerHTML=`<div class="msg ok">${esc(t.imported(rows.length))}</div>`}
+  catch(err){m.innerHTML=`<div class="msg err">${esc(t.err+(err.code||err.message))}</div>`}}}
+}
+function devHtml(devs,users,byPh,t){if(devs===null)return "";const en=L=="en",g={};devs.forEach(d=>{(g[d.mobile]=g[d.mobile]||[]).push(d)});
+ const uN={};users.forEach(u=>{uN[u.mobile]=u.name});
+ const arr=Object.entries(g).map(([mb,ds])=>{ds.sort((a,b)=>(b.last?.seconds||0)-(a.last?.seconds||0));return[mb,ds]}).sort((a,b)=>b[1].length-a[1].length||(b[1][0].last?.seconds||0)-(a[1][0].last?.seconds||0));
+ const multi=arr.filter(x=>x[1].length>1).length;
+ return `<div class="sec">${t.devH}<span class="pill ${multi?"pending":""}">${arr.length}</span></div><p class="note" style="margin:0 0 10px">${t.devP}</p>
+ <div class="list">${arr.map(([mb,ds],i)=>{const o=byPh[mb];const nm=(o?(en?o.en:o.hn):uN[mb])||"—";
+  return `<article class="c${i>=25?" devx":""}"${i>=25?" hidden":""}><div><div class="nm">${esc(nm)} <span class="pill ${ds.length>1?"pending":""}">${t.devN(ds.length)}</span></div><div class="ps2">${esc(String(mb).replace(/^91(\d{5})(\d{5})$/,"+91 $1 $2"))}</div>${ds.map(d=>`<div class="ps" style="margin-top:6px">📱 <b>${esc(d.model)}</b> · ${esc(d.os)} · ${esc(d.br)}${d.app?" · "+t.devApp:""}<div class="ps2">${t.devFirst}: ${fmtDate(d.first)} · ${t.devLast}: ${fmtDate(d.last)}</div></div>`).join("")}</div></article>`}).join("")||`<div class="empty">${t.noDev}</div>`}
+ ${arr.length>25?`<button class="btn alt" id="devall" type="button">${t.devAll(arr.length)}</button>`:""}</div>`}
+function pdfHtml(ord){const t=T(),en=L=="en",today=new Date().toLocaleDateString(en?"en-IN":"hi-IN",{day:"2-digit",month:"long",year:"numeric"});
+ const nm=r=>en?r.en:r.hn,ps=r=>en?r.ep:r.hp,ph=r=>r.ph?r.ph.replace(/(\d{5})(\d{5})/,"$1 $2"):"—",bt=r=>(String(r.batch).match(/\d{4}(?:-\d{2})?/)||[""])[0];
+ const xs=r=>r.ex&&r.ex.length?`<div class="x">${t.addl}: ${r.ex.map(x=>esc(en?x[1]:x[0])).join("; ")}</div>`:"";
+ const row=(r,i,showD)=>`<tr><td class="n">${i}</td><td class="nm">${esc(nm(r))}</td><td>${r.ret&&ps(r)!="—"?t.formerP+": ":""}${ps(r)=="—"?"":esc(ps(r))}${r.ret&&r.ret!="✓"?` <span class="x">(${t.retIn(esc(r.ret))})</span>`:""}${xs(r)}</td>${showD?`<td>${esc(r.ds.map(dn).join(", "))}</td>`:""}<td class="m">${ph(r)}</td><td class="b">${bt(r)}</td></tr>`;
+ const head=showD=>`<thead><tr><th class="n">${t.cSl}</th><th>${t.cName}</th><th>${t.cPost}</th>${showD?`<th>${t.cDist}</th>`:""}<th class="m">${t.cMob}</th><th class="b">${t.cBatch}</th></tr></thead>`;
+ let body="";
+ const RA=R.filter(r=>!r.ret),RR=R.filter(r=>r.ret);
+ if(ord=="dist"){const g={};RA.forEach(r=>{(r.ds.length?r.ds:["~"]).forEach(d=>(g[d]=g[d]||[]).push(r))});
+  const keys=Object.keys(g).sort((a,b)=>a=="~"?1:b=="~"?-1:dn(a).localeCompare(dn(b),en?"en":"hi"));
+  body=keys.map(k=>`<h2>${esc(k=="~"?t.noDist:dn(k))} <span>(${g[k].length})</span></h2><table>${head(false)}<tbody>${g[k].map((r,i)=>row(r,i+1,false)).join("")}</tbody></table>`).join("")}
+ else{let list=RA.slice();if(ord=="post"){const key=r=>sk(ps(r)).replace(/^(वरिष्ठ|मुख्य|सहायक|उप|अपर|संयुक्त)/,"");list.sort((a,b)=>ps(a).localeCompare(ps(b),en?"en":"hi"))}
+  body=`<table>${head(true)}<tbody>${list.map((r,i)=>row(r,i+1,true)).join("")}</tbody></table>`}
+ if(RR.length)body+=`<h2>${t.retH} <span>(${RR.length})</span></h2><table>${head(true)}<tbody>${RR.map((r,i)=>row(r,i+1,true)).join("")}</tbody></table>`;
+ return `<!DOCTYPE html><html lang="${L}"><head><meta charset="utf-8"><title>UPFAS Connect — ${t.pdfTitle}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>@page{size:A4;margin:14mm 11mm 16mm;@bottom-center{content:counter(page) " / " counter(pages);font:9pt "Noto Sans",sans-serif;color:#666}}
+*{box-sizing:border-box}body{margin:0;font:9.5pt/1.45 "Noto Sans","Noto Sans Devanagari",sans-serif;color:#1b2033}
+:lang(hi) body{font-family:"Noto Sans Devanagari","Noto Sans",sans-serif}
+.hd{display:flex;align-items:center;gap:14px;border-bottom:2.5px solid #172347;padding-bottom:10px;margin-bottom:4px}.hd img{width:54px;height:54px;border-radius:12px}
+.hd h1{margin:0;font:400 20pt/1.1 "Tiro Devanagari Hindi",serif;color:#172347}.hd .s{font-size:10pt;color:#444}.meta{display:flex;justify-content:space-between;font-size:9pt;color:#555;margin:6px 0 12px;border-bottom:1px solid #a8823c;padding-bottom:6px}
+table{width:100%;border-collapse:collapse;page-break-inside:auto;margin-bottom:10px}thead{display:table-header-group}tr{page-break-inside:avoid}
+th{background:#172347;color:#fff;font-weight:600;text-align:left;padding:5px 6px;font-size:9pt}td{padding:4.5px 6px;border-bottom:1px solid #dde1ea;vertical-align:top}
+tbody tr:nth-child(even) td{background:#f6f7fb}.n{width:34px;text-align:right;color:#666}th.n{color:#fff}.nm{font-weight:600;width:24%}.m{width:92px;white-space:nowrap;font-family:"Noto Sans",sans-serif;font-weight:600}.b{width:52px;text-align:center}
+.x{font-size:8.3pt;color:#7a5a1a;margin-top:2px}h2{font:700 11.5pt "Noto Sans Devanagari","Noto Sans",sans-serif;color:#172347;margin:14px 0 4px;border-left:4px solid #a8823c;padding-left:8px;page-break-after:avoid}h2 span{font-weight:400;color:#777;font-size:9.5pt}
+.foot{margin-top:10px;font-size:8.5pt;color:#777;text-align:center}
+@media screen{body{max-width:900px;margin:20px auto;padding:0 16px}}</style></head><body>
+<div class="hd"><img src="${location.origin+location.pathname.replace(/[^/]*$/,"")}logo.png"><div><h1>UPFAS Connect — ${t.pdfTitle}</h1><div class="s">${en?"Finance & Accounts Service, Uttar Pradesh":"वित्त एवं लेखा सेवा, उत्तर प्रदेश"}</div></div></div>
+<div class="meta"><span>${t.pdfAsOn}: ${today}</span><span>${t.pdfTotal(RA.length)}</span></div>${body}<div class="foot">${t.pdfFoot}</div>
+<script>document.fonts.ready.then(()=>setTimeout(()=>print(),400))<\/script></body></html>`}
+function exportPdf(ord){const h=pdfHtml(ord),u=URL.createObjectURL(new Blob([h],{type:"text/html"}));const w=window.open(u,"_blank");if(!w)location.href=u}
+function alertMsg(e){const d=document.createElement("div");d.className="msg err";d.textContent=T().err+(e.code||e.message);app.prepend(d)}
+
+applyLang();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+
+</body>
+</html>
