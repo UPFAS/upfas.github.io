@@ -541,7 +541,7 @@ async function renderAdmin(){const t=T();
  catch(e){app.innerHTML=`<div class="wrap"><div class="msg err">${esc(t.err+(e.code||e.message))}</div></div>`;return}
  const byPh={};R.forEach(r=>{if(r.ph)byPh["91"+r.ph]=r});
  users.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
- const isRetU=u=>u.svc=="ret"||/retir|retd|\brtd\b|\bret\.|reti?e?red|retair|सेवानि|सेवा\s*निवृ|सेवा-निवृ|रिटाय|से\s*[.•·।]\s*नि(?![ा-ौ])/i.test([u.post,u.office,u.note].join(" ")),ryOfU=u=>u.ry||((String(u.post||"")+" "+String(u.note||"")).match(/\b(19[89]\d|20[0-4]\d)\b/)||[])[1]||"";
+ const isRetU=u=>u.svc=="ret"||/retir|retd|\brtd\b|\bret\.|reti?e?red|retair|सेवानि|सेवा\s*निवृ|सेवा-निवृ|रिटाय|से\s*[.•·।॰∙‧⋅]\s*नि(?![ा-ौ])/i.test([u.post,u.office,u.note].join(" ")),ryOfU=u=>u.ry||((String(u.post||"")+" "+String(u.note||"")).match(/\b(19[89]\d|20[0-4]\d)\b/)||[])[1]||"";
  const retNo=users.filter(u=>u.status=="approved"&&isRetU(u)&&(!byPh[u.mobile]||!byPh[u.mobile].ret));
  const pend=users.filter(u=>u.status=="pending");state.pend=pend.length;paintBadge();const rest=users.filter(u=>u.status!="pending");
  const row=(u,actions)=>{const o=byPh[u.mobile],en=L=="en";
