@@ -654,6 +654,10 @@ async function renderAdmin(){const t=T();
  if(state.isSuper){$("impb").onclick=()=>$("imp").click();
  $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$("impm");
   try{const js=JSON.parse(await f.text());
+   if(js&&!Array.isArray(js)&&js.edits){const done=[],miss=[];for(const [k,v] of Object.entries(js.edits)){const r=R.find(x=>x.sl==+k);if(!r||!v||!v.hp){miss.push(k);continue}
+     const rec={hn:r.hn,en:r.en,hp:String(v.hp).slice(0,300),ep:String(v.ep||v.hp).slice(0,300),ds:Array.isArray(v.ds)&&v.ds.length?v.ds:r.ds,xs:Array.isArray(v.xs)?v.xs.map(x=>String(x).slice(0,200)).slice(0,6):[],mobile:myMob(),at:serverTimestamp()};
+     await setDoc(doc(db,"edits",String(r.sl)),rec,{merge:true});state.edits[String(r.sl)]=Object.assign({},state.edits[String(r.sl)]||{},rec);done.push(`${r.hn} (#${r.sl})`)}
+    buildIndex();m.innerHTML=`<div class="msg ok">${L=="en"?"Cards updated":"कार्ड अद्यतन किए गए"} (${done.length}): ${esc(done.join(", "))}${miss.length?`<br>${L=="en"?"Not found":"नहीं मिले"}: ${esc(miss.join(", "))}`:""}</div>`;return}
    if(js&&!Array.isArray(js)&&js.rdates){await setDoc(doc(db,"directory","rdates"),{data:JSON.stringify(js.rdates),at:serverTimestamp()});state.rdates=js.rdates;buildIndex();m.innerHTML=`<div class="msg ok">${Object.keys(js.rdates).length} ${L=="en"?"retirement dates saved. Officers move to the retired list automatically on retirement.":"अधिकारियों की सेवानिवृत्ति तिथियाँ सुरक्षित की गईं। सेवानिवृत्ति की तिथि के बाद वे स्वतः सेवानिवृत्त सूची में चले जाएँगे।"}</div>`;return}
    if(js&&!Array.isArray(js)&&(js.seniors||js.mark)){const have=new Set(R.map(r=>r.ph).filter(Boolean));let sl=Math.max(5000,...state.sen.rows.map(x=>x[0])),add=[];
     let upd=0;(js.seniors||[]).forEach(x=>{x=x.slice();const o=state.sen.rows.find(o=>o[1]==x[1]&&o[10]==x[10]);if(o){if(x[2]&&o[2]!=x[2]){o[2]=x[2];upd++}return}if(!/^\d{10}$/.test(x[5])||have.has(x[5]))x[5]="";else have.add(x[5]);x[0]=++sl;add.push(x)});
