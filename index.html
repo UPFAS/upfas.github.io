@@ -496,7 +496,7 @@ function renderEdit(){const t=T(),r=R.find(x=>x.sl==state.editing);if(!r||!(r.mi
  ${state.isAdmin&&!r.sen?`<label style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="eret"${r.ret?" checked":""} style="width:20px;height:20px">${t.markRet}</label><label for="ery">${t.rYear}</label><input class="in" id="ery" inputmode="numeric" maxlength="4" value="${esc(r.ret&&r.ret!="✓"?r.ret:"")}">`:""}
  <div${r.ret?" hidden":""}><label for="exs">${t.fXs}</label><textarea class="in" id="exs" style="height:96px">${esc(r.ex.map(x=>L=="en"?x[1]:x[0]).join("\n"))}</textarea></div>
  <div id="em"></div>
- <button class="btn" id="esave" type="button">${t.save}</button><button class="btn alt" id="eback" type="button">${t.cancel}</button>${state.isAdmin?`<button class="btn alt" id="edel" type="button" style="color:#a3301f;border-color:#e3b2a8">${t.delCard}</button>`:""}
+ <button class="btn" id="esave" type="button">${t.save}</button><button class="btn alt" id="eback" type="button">${t.cancel}</button>${state.isAdmin&&(state.edits[String(r.sl)]||{}).bak?`<button class="btn alt" id="erev" type="button" style="color:#8a5a00">↶ ${L=="en"?"Undo last order import for this card":"आदेश आयात से पहले की स्थिति वापस लाएँ"}</button>`:""}${state.isAdmin?`<button class="btn alt" id="edel" type="button" style="color:#a3301f;border-color:#e3b2a8">${t.delCard}</button>`:""}
  ${E?`<button class="btn alt" id="ereset" type="button">${t.reset}</button>`:""}</div></div>`;
  let newImg;loadPhotos($("epv"));
  $("epf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{newImg=await shrink(f);$("epv").innerHTML=`<img class="avimg" src="${newImg}" alt="">`}catch(_){$("em").innerHTML=`<div class="msg err">${esc(t.phErr)}</div>`}};
@@ -508,6 +508,8 @@ function renderEdit(){const t=T(),r=R.find(x=>x.sl==state.editing);if(!r||!(r.mi
    state.editing=false;buildIndex();render()}catch(e){b.disabled=false;$("em").innerHTML=`<div class="msg err">${esc(t.err+(e.code||e.message))}</div>`}};
  $("eback").onclick=()=>{state.editing=false;render()};
  const done=async()=>{const s2=await getDocs(collection(db,"edits"));state.edits={};s2.docs.forEach(x=>{state.edits[x.id]=x.data()});buildIndex()};
+ if($("erev"))$("erev").onclick=async()=>{if(!confirm(L=="en"?"Restore this card to how it was before the last order import?":"इस कार्ड को अंतिम आदेश आयात से पहले की स्थिति में लौटाएँ?"))return;const b=$("erev");b.disabled=true;
+  try{const k=String(r.sl),old=JSON.parse(state.edits[k].bak||"{}");if(Object.keys(old).length)await setDoc(doc(db,"edits",k),old);else await deleteDoc(doc(db,"edits",k));await done();state.editing=false;render()}catch(e){b.disabled=false;$("em").innerHTML=`<div class="msg err">${esc(t.err+(e.code||e.message))}</div>`}};
  $("esave").onclick=async()=>{const tt=TT.find(x=>x[0]==$("ett").value),hn0=$("ehn").value.trim().replace(/\s+/g," "),en0=$("een").value.trim().replace(/\s+/g," ");
   const hn=(tt?tt[0]+" ":"")+hn0,en=en0?(tt?tt[1]+" ":"")+en0:"";if(hn0.length<2){$("em").innerHTML=`<div class="msg err">${esc(t.needHn)}</div>`;return}
   const ph=digits($("emb").value);if(ph&&!/^[6-9]\d{9}$/.test(ph)){$("em").innerHTML=`<div class="msg err">${esc(t.badMob)}</div>`;return}
@@ -591,6 +593,7 @@ async function renderAdmin(){const t=T();
  <button class="btn" id="radd" type="button">${t.rAdd}</button><div id="rmsg"></div></div>
  ${state.isSuper?devHtml(devs,users,byPh,t):""}
  ${state.isSuper?`<div class="sec">${t.pdfH}</div><div class="card" style="margin:0;max-width:none"><p>${t.pdfP}</p><label for="pord">${t.pdfOrd}</label><select class="in" id="pord"><option value="list">${t.ordList}</option><option value="dist">${t.ordDist}</option><option value="post">${t.ordPost}</option></select><button class="btn" id="pdfb" type="button">${t.pdfBtn}</button></div>
+ <div class="sec">${L=="en"?"Full backup":"सम्पूर्ण बैकअप"}</div><div class="card" style="margin:0;max-width:none"><p>${L=="en"?"Saves all app data (directory, cards edited by officers or admins, profiles, registrations, sign-in permissions) as one file on this phone. Download a backup before every big import. Keep the file private: it contains mobile numbers.":"ऐप का सारा डेटा (निर्देशिका, अधिकारियों/प्रशासक द्वारा संशोधित कार्ड, प्रोफ़ाइल, पंजीकरण, लॉग इन अनुमति) एक फ़ाइल के रूप में इसी फ़ोन में सुरक्षित हो जाता है। हर बड़े आयात से पहले बैकअप अवश्य लें। फ़ाइल गोपनीय रखें, इसमें मोबाइल नम्बर हैं।"}</p><label class="shw" style="margin:0 0 10px"><input type="checkbox" id="bkph"> ${L=="en"?"Include photos (larger file)":"फ़ोटो सहित (फ़ाइल बड़ी होगी)"}</label><button class="btn" id="bkb" type="button">⬇ ${L=="en"?"Download full backup":"सम्पूर्ण बैकअप डाउनलोड करें"}</button><div id="bkm"></div></div>
  <div class="sec">${t.importH}</div><div class="card" style="margin:0 0 24px;max-width:none"><p>${t.importP}</p><input type="file" id="imp" accept=".json,application/json" hidden><button class="btn alt" id="impb" type="button">${t.importBtn}</button><div id="impm"></div></div>`:""}</div>`;
  const addRet=async(u,save)=>{const ry=(((app.querySelector(`input[data-ry="${CSS.escape(u.id)}"]`)||{}).value||"")||String(u.ry||"")).replace(/\D/g,"").slice(0,4),dsU=DHI[u.office]?[u.office]:[],mob=String(u.mobile||"").replace(/^91/,""),card=byPh[u.mobile];
     if(card){state.sen.mark[String(card.sl)]=ry;if(save)await saveSen();await seedPP(u,card.sl);return}
@@ -651,13 +654,26 @@ async function renderAdmin(){const t=T();
     if(extra.length){state.sen.hide=[...new Set((state.sen.hide||[]).concat(extra))];await saveSen()}
     buildIndex();await renderAdmin();const m=document.createElement("div");m.className="msg ok";m.textContent=t.lnkDone;app.querySelector(".adm").prepend(m)}
    catch(e){pb.disabled=false;alert(t.err+(e.code||e.message))}})});
+
+ if($("bkb"))$("bkb").onclick=async()=>{const b=$("bkb"),m=$("bkm");b.disabled=true;m.innerHTML='<div class="spin"></div>';
+  const cols=["directory","edits","profiles","users","allowedPhones","admins","priv","meta","posts","replies","repo","reports","delreq","devices"].concat($("bkph").checked?["photos","postimgs"]:[]);
+  const out={backup:"UPFAS Connect",at:new Date().toISOString(),by:myMob(),collections:{}},miss=[];let n=0;
+  for(const c of cols){try{const q=await getDocs(collection(db,c));out.collections[c]={};q.docs.forEach(d=>{out.collections[c][d.id]=d.data();n++})}catch(e){miss.push(c)}}
+  const txt=JSON.stringify(out,(k,v)=>v&&typeof v=="object"&&typeof v.toMillis=="function"?{_ts:v.toMillis()}:v);
+  const d=new Date(),nm=`UPFAS-Connect-Backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+  b.disabled=false;m.innerHTML=`<div class="msg ok">${L=="en"?`Backup saved: ${nm} (${n} records, ${Math.round(txt.length/1024)} KB)`:`बैकअप सुरक्षित: ${nm} (${n} प्रविष्टियाँ, ${Math.round(txt.length/1024)} KB)`}${miss.length?`<br>${L=="en"?"Not included":"सम्मिलित नहीं"}: ${esc(miss.join(", "))}`:""}</div>`};
  if(state.isSuper){$("impb").onclick=()=>$("imp").click();
  $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$("impm");
   try{const js=JSON.parse(await f.text());
+   if(js&&js.backup=="UPFAS Connect"&&js.collections&&js.collections.edits){const E2=js.collections.edits,ks=Object.keys(E2);
+     if(!confirm(L=="en"?`Restore ${ks.length} edited cards from the backup of ${js.at.slice(0,10)}? Cards edited after that date will go back to their state in the backup.`:`${js.at.slice(0,10)} के बैकअप से ${ks.length} संशोधित कार्ड वापस लाएँ? इस तिथि के बाद बदले गए कार्ड बैकअप वाली स्थिति में लौट जाएँगे।`)){m.innerHTML="";return}
+     const fix=v=>v&&typeof v=="object"?(v._ts!==undefined?new Date(v._ts):Array.isArray(v)?v.map(fix):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fix(x)]))):v;
+     let c=0;for(const k of ks){await setDoc(doc(db,"edits",k),fix(E2[k]));state.edits[k]=fix(E2[k]);c++}buildIndex();m.innerHTML=`<div class="msg ok">${c} ${L=="en"?"cards restored from backup.":"कार्ड बैकअप से वापस लाए गए।"}</div>`;return}
    if(js&&!Array.isArray(js)&&js.edits){const done=[],miss=[],selfS=[];for(const [k,v] of Object.entries(js.edits)){const r=R.find(x=>x.sl==+k);if(!r||!v||(!v.hp&&!Array.isArray(v.xsAdd))){miss.push(k);continue}if(r.self&&!v.force){selfS.push(`${r.hn} (#${r.sl})`);continue}
      const cur=(r.ex||[]).map(x=>x[0]).filter(x=>x&&x!="—"),add=Array.isArray(v.xsAdd)?v.xsAdd.map(String):[],xsN=Array.isArray(v.xs)?v.xs.map(String):cur.concat(add.filter(x=>!cur.some(c=>sk(c)==sk(x))));
      const rec={hn:r.hn,en:r.en,hp:String(v.hp||r.hp).slice(0,300),ep:String(v.ep||(v.hp?v.hp:r.ep)||v.hp||r.hp).slice(0,300),ds:Array.isArray(v.ds)&&v.ds.length?v.ds:r.ds,xs:xsN.map(x=>x.slice(0,300)).slice(0,6),mobile:myMob(),at:serverTimestamp()};
-     await setDoc(doc(db,"edits",String(r.sl)),rec,{merge:true});state.edits[String(r.sl)]=Object.assign({},state.edits[String(r.sl)]||{},rec);done.push(`${r.hn} (#${r.sl})`)}
+     const old=Object.assign({},state.edits[String(r.sl)]||{});delete old.bak;rec.bak=JSON.stringify(old);await setDoc(doc(db,"edits",String(r.sl)),rec,{merge:true});state.edits[String(r.sl)]=Object.assign({},state.edits[String(r.sl)]||{},rec);done.push(`${r.hn} (#${r.sl})`)}
     buildIndex();m.innerHTML=`<div class="msg ok">${L=="en"?"Cards updated":"कार्ड अद्यतन किए गए"} (${done.length}): ${esc(done.join(", "))}${miss.length?`<br>${L=="en"?"Not found":"नहीं मिले"}: ${esc(miss.join(", "))}`:""}${selfS.length?`<br>${L=="en"?"Left unchanged (updated by the officer)":"अपरिवर्तित (अधिकारी द्वारा स्वयं अद्यतन)"}: ${esc(selfS.join(", "))}`:""}</div>`;return}
    if(js&&!Array.isArray(js)&&js.rdates){await setDoc(doc(db,"directory","rdates"),{data:JSON.stringify(js.rdates),at:serverTimestamp()});state.rdates=js.rdates;buildIndex();m.innerHTML=`<div class="msg ok">${Object.keys(js.rdates).length} ${L=="en"?"retirement dates saved. Officers move to the retired list automatically on retirement.":"अधिकारियों की सेवानिवृत्ति तिथियाँ सुरक्षित की गईं। सेवानिवृत्ति की तिथि के बाद वे स्वतः सेवानिवृत्त सूची में चले जाएँगे।"}</div>`;return}
    if(js&&!Array.isArray(js)&&(js.seniors||js.mark)){const have=new Set(R.map(r=>r.ph).filter(Boolean));let sl=Math.max(5000,...state.sen.rows.map(x=>x[0])),add=[];
