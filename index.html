@@ -317,7 +317,7 @@ function renderLogin(){const t=T();
  <form id="lf" novalidate><label for="lm">${t.mob}</label>${mobField("lm",state.lastMob||"")}
  <label for="lp">${t.pw}</label><input class="in" id="lp" type="password" autocomplete="current-password">
  <button class="btn" id="lb" type="submit">${t.login}</button></form>${msgHtml()}
- <button class="btn alt" id="toReg" type="button">${t.firstTime}</button><div class="note">${t.forgot}</div><div class="note">${t.devNote}</div></div></div>`;
+ <button class="btn alt" id="toReg" type="button">${t.firstTime}</button><div class="note">${t.forgot}</div></div></div>`;
  $("toReg").onclick=()=>{state.msg=null;state.screen="register";render()};
  $("lf").onsubmit=async e=>{e.preventDefault();const m=digits($("lm").value),pw=$("lp").value;state.lastMob=m;
   if(!/^[6-9]\d{9}$/.test(m)){state.msg={k:"err",t:t.badMob};return renderLogin()}
