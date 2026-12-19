@@ -172,11 +172,14 @@ const auth = getAuth(fb);
 const db = getFirestore(fb);
 const MAILDOM = "@fas-directory.app";           // number ko login-ID banane ke liye (koi email nahi jaata)
 const idOf = m => "91" + m + MAILDOM;
+const idOfV = (m,v) => "91" + m + (v ? "@r" + v + ".fas-directory.app" : MAILDOM);
+async function loginId(m){try{const x=await getDoc(doc(db,"pwv","91"+m));if(x.exists()&&x.data().v)return idOfV(m,x.data().v)}catch(_){}return idOf(m)}
 const mobOfUser = u => (u && u.email ? u.email.split("@")[0] : "");
 
 const TX={hi:{title:"UPFAS Connect",sub:"वित्त एवं लेखा सेवा, उत्तर प्रदेश",signout:"लॉग आउट",tabDir:"निर्देशिका",tabAdmin:"प्रशासन",
 credit:"अद्यतन: वर्ष 2026 तक",foot:"आधार: विभागीय अधिकारी सूची एवं स्थानान्तरण/अतिरिक्त प्रभार सम्बन्धी आदेश। यह निर्देशिका केवल विभागीय सन्दर्भ हेतु है; किसी भी विवरण की पुष्टि आधिकारिक अभिलेखों से कर लें।",
-loginH:"लॉग इन",loginP:"यह निर्देशिका केवल वित्त एवं लेखा सेवा के अधिकारियों हेतु है।",mob:"मोबाइल नम्बर",pw:"पासवर्ड",login:"लॉग इन करें",firstTime:"प्रथम बार उपयोग? पंजीकरण करें",badLogin:"मोबाइल नम्बर अथवा पासवर्ड त्रुटिपूर्ण है।",forgot:"पासवर्ड विस्मृत होने की स्थिति में प्रशासक से सम्पर्क करें। खाता पुनः स्थापित होने के उपरान्त नया पंजीकरण किया जा सकेगा।",
+loginH:"लॉग इन",loginP:"यह निर्देशिका केवल वित्त एवं लेखा सेवा के अधिकारियों हेतु है।",mob:"मोबाइल नम्बर",pw:"पासवर्ड",login:"लॉग इन करें",firstTime:"प्रथम बार उपयोग? पंजीकरण करें",badLogin:"मोबाइल नम्बर अथवा पासवर्ड त्रुटिपूर्ण है।",fgLink:"पासवर्ड विस्मृत हो गया?",fgBack:"← लॉग इन पर वापस जाएँ",fgH:"पासवर्ड पुनः स्थापना",fgP:"अपना पंजीकृत मोबाइल नम्बर अंकित करें। अनुरोध प्रशासक को भेजा जाएगा; स्वीकृति के उपरान्त इसी विकल्प से नया पासवर्ड बनाया जा सकेगा।",fgOkP:"आपका अनुरोध स्वीकृत हो गया है। कृपया नया पासवर्ड बनाएँ।",fgGo:"अनुरोध भेजें / स्थिति देखें",fgSet:"नया पासवर्ड सुरक्षित करें",fgSent:"आपका अनुरोध प्रशासक को भेज दिया गया है। स्वीकृति के उपरान्त इसी विकल्प से नया पासवर्ड बनाया जा सकेगा।",fgWait:"आपका अनुरोध प्रशासक के पास विचाराधीन है। स्वीकृति के उपरान्त पुनः प्रयास करें।",fgApproved:"अनुरोध स्वीकृत है। नया पासवर्ड बनाएँ (स्वीकृति 24 घण्टे तक मान्य है)।",fgUsed:"इस स्वीकृति से पासवर्ड पहले ही बनाया जा चुका है। कृपया लॉग इन करें अथवा नया अनुरोध भेजें।",fgAdmH:"पासवर्ड पुनः स्थापना अनुरोध",fgWarn:"स्वीकृति से पहले उसी नम्बर पर फ़ोन करके पुष्टि कर लें।",fgOk:"स्वीकृत करें",fgNo:"अस्वीकार करें",fgCancel:"स्वीकृति निरस्त करें",fgReqOn:"अनुरोध",fgWaitOff:n=>`स्वीकृत — अधिकारी द्वारा नया पासवर्ड बनाया जाना शेष (${n} तक मान्य)`,
+forgot:"पासवर्ड विस्मृत होने की स्थिति में प्रशासक से सम्पर्क करें। खाता पुनः स्थापित होने के उपरान्त नया पंजीकरण किया जा सकेगा।",
 regH:"प्रथम पंजीकरण",regP:"अपना मोबाइल नम्बर तथा नया पासवर्ड अंकित करें। तत्पश्चात् इन्हीं से लॉग इन करें।",fCode:"प्रवेश कोड",newPw:"नया पासवर्ड (न्यूनतम 6 अक्षर)",newPw2:"पासवर्ड की पुष्टि करें",register:"पंजीकरण करें",haveAcc:"← पूर्व में पंजीकृत? लॉग इन करें",
 badMob:"कृपया 10 अंकों का वैध मोबाइल नम्बर अंकित करें।",badCode:"प्रवेश कोड त्रुटिपूर्ण है। कृपया समूह में प्रेषित नवीनतम कोड अंकित करें।",shortPw:"पासवर्ड न्यूनतम 6 अक्षरों का होना चाहिए।",pwMismatch:"दोनों पासवर्ड समान नहीं हैं।",inUse:"यह मोबाइल नम्बर पूर्व से पंजीकृत है। यदि यह पंजीकरण आपके द्वारा नहीं किया गया है, तो कृपया तत्काल प्रशासक को अवगत कराएँ।",
 reqH:"प्रवेश हेतु अनुरोध",reqP:"आपका मोबाइल नम्बर अधिकारी सूची में उपलब्ध नहीं है (यथा नवीन बैच के अधिकारी)। कृपया निम्नलिखित विवरण अंकित करें। प्रशासक की स्वीकृति के उपरान्त निर्देशिका उपलब्ध हो जाएगी।",fName:"पूरा नाम",fPost:"वर्तमान पद",fBatch:"बैच (वर्ष)",fOffice:"कार्यालय / जनपद",fPlace:"तैनाती स्थल (कार्यालय / जनपद)",existW:x=>`यह अधिकारी पहले से नम्बर ${x} से पंजीकृत हैं। स्वीकृत करने पर नया नम्बर इसी कार्ड से जुड़ेगा तथा पुराना नम्बर वैकल्पिक के रूप में बना रहेगा, जिसे बाद में कार्ड संशोधित कर हटाया जा सकता है।`,twinW:x=>`इसी नाम एवं बैच से अन्य नम्बर से भी पंजीकरण है: ${x}। यदि यह एक ही अधिकारी हैं, तो दोनों अनुरोधों में एक ही कार्ड चुनें; दूसरा नम्बर उस कार्ड पर वैकल्पिक नम्बर के रूप में जुड़ जाएगा।`,stPend:"लम्बित",stOk:"स्वीकृत",delCard:"यह कार्ड हटाएँ",delCardQ:"पुष्टि हेतु पुनः टैप करें",retNoH:"सेवानिवृत्त के रूप में पंजीकृत — सेवानिवृत्त सूची में नहीं",retNoP:"इन अधिकारियों ने पंजीकरण के समय अपने विवरण में स्वयं को सेवानिवृत्त अंकित किया है, किन्तु ये सेवानिवृत्त सूची में नहीं हैं। सेवानिवृत्ति का वर्ष (यदि ज्ञात हो) जाँचकर एक-एक करके अथवा एक साथ सम्मिलित करें।",retNoBtn:"सेवानिवृत्त सूची में सम्मिलित करें",newNo:"नया नम्बर",senShow:n=>`सूची देखें / खोजें (${n})`,cmpOne:"निर्देशिका में इसी नाम एवं बैच का कार्ड मिला है — किससे जोड़ना है, चुनें:",cmpMany:n=>`इसी नाम एवं बैच के ${n} कार्ड हैं — पद देखकर सही कार्ड चुनें:`,newCard:"नया कार्ड बनाएँ (अनुरोध के विवरण से)",pickFirst:"कृपया पहले चुनें कि यह अनुरोध किस कार्ड से जोड़ना है, अथवा नया कार्ड बनाना है।",noNum:"नम्बर नहीं",hidH:"हटाए गए कार्ड",restoreCard:"पुनः दर्शाएँ",asMain:"मुख्य नम्बर बनाएँ",asAlt:"वैकल्पिक रखें",usq:"नाम, पद अथवा मोबाइल नम्बर से खोजें",noRes:"कोई परिणाम नहीं",retAll:n=>`सभी ${n} अधिकारियों को सेवानिवृत्त सूची में सम्मिलित करें`,fNameHi:"पूरा नाम (हिन्दी में)",fNameEn:"पूरा नाम (अंग्रेज़ी में)",svcL:"सेवा की स्थिति",svcOn:"सेवारत",svcRet:"सेवानिवृत्त",ryPh:"यथा 2024",badRy:"कृपया सेवानिवृत्ति का सही वर्ष अंकित करें।",fNote:"अभ्युक्ति (वैकल्पिक)",submit:"अनुरोध प्रेषित करें",fill:"कृपया नाम, पद, बैच एवं कार्यालय अंकित करें।",
@@ -203,7 +206,8 @@ dupWarn:n=>`यह पद अभी ${n} के नाम पर भी दर�
 dupH:"एक पद पर दो प्रविष्टियाँ",noDup:"कोई दोहरी प्रविष्टि नहीं है।",dupNote:"किसी अधिकारी द्वारा अद्यतन किया गया पद यदि किसी अन्य अधिकारी के नाम पर भी दर्ज है तो वह यहाँ दिखेगा। जिनका स्थानान्तरण हो चुका है, उनका विवरण संशोधित कर दें।",editsH:"अधिकारियों द्वारा स्वयं किए गए अद्यतन",undo:"पूर्ववत करें",noEdits:"अभी कोई अद्यतन नहीं किया गया है।",oldL:"पूर्व",newL:"नया",editsNote:"किसी अद्यतन को पूर्ववत करने पर उस अधिकारी का मूल (सूची वाला) विवरण पुनः दिखने लगेगा।"},
 en:{title:"UPFAS Connect",sub:"Finance & Accounts Service, Uttar Pradesh",signout:"Sign out",tabDir:"Directory",tabAdmin:"Administration",
 credit:"Updated till 2026",foot:"Based on the departmental officers' list and transfer/additional-charge orders. This directory is intended solely for departmental reference; please verify any detail against official records.",
-loginH:"Sign in",loginP:"This directory is restricted to officers of the Finance & Accounts Service.",mob:"Mobile number",pw:"Password",login:"Sign in",firstTime:"First-time user? Register",badLogin:"The mobile number or password is incorrect.",forgot:"Forgotten your password? Please contact the administrator. Once your account is reset, you may register afresh.",
+loginH:"Sign in",loginP:"This directory is restricted to officers of the Finance & Accounts Service.",mob:"Mobile number",pw:"Password",login:"Sign in",firstTime:"First-time user? Register",badLogin:"The mobile number or password is incorrect.",fgLink:"Forgotten your password?",fgBack:"← Back to sign in",fgH:"Reset password",fgP:"Enter your registered mobile number. The request goes to the administrator; once approved, you can set a new password here.",fgOkP:"Your request has been approved. Please set a new password.",fgGo:"Send request / check status",fgSet:"Save new password",fgSent:"Your request has been sent to the administrator. Once approved, you can set a new password here.",fgWait:"Your request is awaiting the administrator's approval. Please try again after approval.",fgApproved:"Request approved. Set a new password (approval valid for 24 hours).",fgUsed:"A password has already been set with this approval. Please sign in, or send a new request.",fgAdmH:"Password reset requests",fgWarn:"Before approving, call this number to confirm.",fgOk:"Approve",fgNo:"Reject",fgCancel:"Cancel approval",fgReqOn:"Requested",fgWaitOff:n=>`Approved — officer yet to set a new password (valid until ${n})`,
+forgot:"Forgotten your password? Please contact the administrator. Once your account is reset, you may register afresh.",
 regH:"First-time registration",regP:"Enter your mobile number and a new password. Thereafter, sign in with these.",fCode:"Access code",newPw:"New password (minimum 6 characters)",newPw2:"Confirm password",register:"Register",haveAcc:"← Already registered? Sign in",
 badMob:"Please enter a valid 10-digit mobile number.",badCode:"The access code is incorrect. Please enter the latest code circulated in the group.",shortPw:"The password must contain at least 6 characters.",pwMismatch:"The passwords do not match.",inUse:"This mobile number is already registered. If you did not register it yourself, please inform the administrator at once.",
 reqH:"Request for access",reqP:"Your mobile number does not appear in the officers' list (e.g. officers of a newly joined batch). Kindly provide the details below; the directory will be accessible once the administrator approves.",fName:"Full name",fPost:"Present post",fBatch:"Batch (year)",fOffice:"Office / district",fPlace:"Place of posting (office / district)",existW:x=>`This officer is already registered with ${x}. Approving links the new number to this same card; the old number stays as the alternate and can be removed later by editing the card.`,twinW:x=>`Also registered with the same name and batch from another number: ${x}. If this is the same officer, pick the same card in both requests; the second number will be added to that card as the alternate number.`,stPend:"pending",stOk:"approved",delCard:"Delete this card",delCardQ:"Tap again to confirm",retNoH:"Registered as retired — not in the list",retNoP:"These officers marked themselves as retired while registering, but have no card in the directory. Check the year of retirement and tap \"Add to retired list\".",retNoBtn:"Add to retired list",newNo:"New number",senShow:n=>`View / search the list (${n})`,cmpOne:"A card with the same name and batch is in the directory — choose what to link:",cmpMany:n=>`${n} cards share this name and batch — check the post and pick the right one:`,newCard:"Create a new card (from the request)",pickFirst:"Please first choose which card to link this request to, or create a new card.",noNum:"no number",hidH:"Deleted cards",restoreCard:"Restore",asMain:"Make it the main number",asAlt:"Keep as alternate",usq:"Search by name, post or mobile number",noRes:"No results",retAll:n=>`Add all ${n} officers to the retired list`,fNameHi:"Full name (in Hindi)",fNameEn:"Full name (in English)",svcL:"Service status",svcOn:"In service",svcRet:"Retired",ryPh:"e.g. 2024",badRy:"Please enter a valid year of retirement.",fNote:"Remarks (optional)",submit:"Submit request",fill:"Please enter your name, post, batch and office.",
@@ -254,7 +258,7 @@ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
 onAuthStateChanged(auth,async u=>{
  state.user=u;state.rows=null;state.isAdmin=false;state.isSuper=false;
  if(state.busy)return;              // registration in progress: that code moves the screens itself
- if(!u){if(state.screen!="register")state.screen="login";render();return}
+ if(!u){if(state.screen!="register"&&state.screen!="forgot")state.screen="login";render();return}
  state.screen="loading";render();
  await afterSignIn();
 });
@@ -290,9 +294,11 @@ async function resolveAccess(ap){
 const TG={b:"8630219817:AAFMy47Sj1WpA6JEwA6eYFU1vLLln-A274w",c:"-1005897788759"};
 function tgAlert(n,p,b,o,m){try{const txt=`🔔 नया प्रवेश अनुरोध\n\n${n}\n${p}${o?", "+o:""}${b?"\nबैच "+b:""}\n📞 +91 ${String(m).replace(/^91/,"")}\n\nस्वीकृति हेतु: ${location.origin}/`;
  fetch(`https://api.telegram.org/bot${TG.b}/sendMessage?chat_id=${encodeURIComponent(TG.c)}&text=${encodeURIComponent(txt)}`,{mode:"no-cors"}).catch(()=>{})}catch(_){}}
+function tgPw(m){try{const txt=`🔑 पासवर्ड पुनः स्थापना अनुरोध\n\n📞 +91 ${m}\n\nस्वीकृति से पहले उसी नम्बर पर फ़ोन करके पुष्टि कर लें।\nस्वीकृति हेतु: ${location.origin}/`;
+ fetch(`https://api.telegram.org/bot${TG.b}/sendMessage?chat_id=${encodeURIComponent(TG.c)}&text=${encodeURIComponent(txt)}`,{mode:"no-cors"}).catch(()=>{})}catch(_){}}
 function paintBadge(){const b=$("bell");if(!b)return;b.hidden=!(state.isSuper&&state.screen=="dir");$("bellN").textContent=state.pend>0?state.pend:"";b.title=state.pend>0?T().pendBar(state.pend):T().noPendBell}
 $("bell").addEventListener("click",()=>{state.editing=false;state.tab="admin";render()});
-async function checkPending(){if(!state.isSuper)return;try{const q=await getDocs(query(collection(db,"users"),where("status","==","pending")));const n=q.docs.length,ch=n!=state.pend;state.pend=n;paintBadge();}catch(_){}}
+async function checkPending(){if(!state.isSuper)return;try{const q=await getDocs(query(collection(db,"users"),where("status","==","pending")));let pw=0;try{pw=(await getDocs(query(collection(db,"pwreq"),where("status","==","pending")))).docs.length}catch(_){}const n=q.docs.length+pw,ch=n!=state.pend;state.pend=n;paintBadge();}catch(_){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")checkPending()});
 function render(){
  applyLang();
@@ -304,6 +310,7 @@ function render(){
  if(s=="loading"){app.innerHTML='<div class="spin"></div>';return}
  if(s=="login")return renderLogin();
  if(s=="register")return renderRegister();
+ if(s=="forgot")return renderForgot();
  if(s=="request")return renderRequest();
  if(s=="pending")return renderInfo(T().pendH,T().pendP,true);
  if(s=="rejected")return renderInfo(T().rejH,T().rejP,false);
@@ -317,15 +324,44 @@ function renderLogin(){const t=T();
  <form id="lf" novalidate><label for="lm">${t.mob}</label>${mobField("lm",state.lastMob||"")}
  <label for="lp">${t.pw}</label><input class="in" id="lp" type="password" autocomplete="current-password">
  <button class="btn" id="lb" type="submit">${t.login}</button></form>${msgHtml()}
- <button class="btn alt" id="toReg" type="button">${t.firstTime}</button><div class="note">${t.forgot}</div></div></div>`;
+ <button class="btn alt" id="toReg" type="button">${t.firstTime}</button><div class="note"><button id="toFg" type="button" style="background:none;border:0;padding:4px;color:inherit;text-decoration:underline;font:inherit;cursor:pointer">${t.fgLink}</button></div></div></div>`;
  $("toReg").onclick=()=>{state.msg=null;state.screen="register";render()};
+ $("toFg").onclick=()=>{state.msg=null;state.fg=null;state.lastMob=digits($("lm").value)||state.lastMob;state.screen="forgot";render()};
  $("lf").onsubmit=async e=>{e.preventDefault();const m=digits($("lm").value),pw=$("lp").value;state.lastMob=m;
   if(!/^[6-9]\d{9}$/.test(m)){state.msg={k:"err",t:t.badMob};return renderLogin()}
   $("lb").disabled=true;
-  try{await signInWithEmailAndPassword(auth,idOf(m),pw);state.msg=null}
+  try{await signInWithEmailAndPassword(auth,await loginId(m),pw);state.msg=null}
   catch(err){state.msg={k:"err",t:["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-email"].includes(err.code)?t.badLogin:t.err+(err.code||err.message)};renderLogin()}};
 }
 
+function renderForgot(){const t=T(),f=state.fg||{};
+ app.innerHTML=`<div class="wrap"><div class="card"><div class="seal" aria-hidden="true">${IC.lock}</div><h2>${t.fgH}</h2><p>${f.ok?t.fgOkP:t.fgP}</p>
+ <form id="ff" novalidate><label for="fm">${t.mob}</label>${mobField("fm",f.ok?f.m:(state.lastMob||""))}
+ ${f.ok?`<label for="fp1">${t.newPw}</label><input class="in" id="fp1" type="password" autocomplete="new-password"><label for="fp2">${t.newPw2}</label><input class="in" id="fp2" type="password" autocomplete="new-password">`:""}
+ <button class="btn" id="fb" type="submit">${f.ok?t.fgSet:t.fgGo}</button></form>${msgHtml()}
+ <button class="btn alt" id="toLogin" type="button">${t.fgBack}</button></div></div>`;
+ $("toLogin").onclick=()=>{state.msg=null;state.fg=null;state.screen="login";render()};
+ if(f.ok)$("fm").readOnly=true;
+ $("ff").onsubmit=async e=>{e.preventDefault();const m=digits($("fm").value);state.lastMob=m;
+  const fail=x=>{state.busy=false;state.msg={k:"err",t:x};renderForgot()};
+  if(!/^[6-9]\d{9}$/.test(m))return fail(t.badMob);
+  if(f.ok&&f.m==m){const p1=$("fp1").value,p2=$("fp2").value;if(p1.length<6)return fail(t.shortPw);if(p1!==p2)return fail(t.pwMismatch);
+   $("fb").disabled=true;state.busy=true;
+   try{const cred=await createUserWithEmailAndPassword(auth,idOfV(m,f.v),p1);state.user=cred.user;
+    try{await setDoc(doc(db,"users",cred.user.uid),{mobile:"91"+m,status:"approved",createdAt:serverTimestamp(),lastLogin:serverTimestamp(),lang:L});
+     await setDoc(doc(db,"pwv","91"+m),{v:f.v,at:serverTimestamp()});
+     await updateDoc(doc(db,"pwreq","91"+m),{status:"done",newUid:cred.user.uid,doneAt:serverTimestamp()}).catch(()=>{})}
+    catch(err){state.fg=null;try{await signOut(auth)}catch(_){}return fail(t.err+(err.code||err.message))}
+    state.fg=null;state.busy=false;state.msg=null;state.screen="loading";render();await afterSignIn()}
+   catch(err){state.fg=null;fail(err.code=="auth/email-already-in-use"?t.fgUsed:err.code=="auth/weak-password"?t.shortPw:t.err+(err.code||err.message))}
+   return}
+  $("fb").disabled=true;
+  try{const x=await getDoc(doc(db,"pwreq","91"+m));const d=x.exists()?x.data():null;
+   if(d&&d.status=="ok"&&d.okAt&&Date.now()/1e3-d.okAt.seconds<86400){state.fg={ok:true,m,v:d.v};state.msg={k:"ok",t:t.fgApproved};return renderForgot()}
+   if(d&&d.status=="pending"){state.msg={k:"ok",t:t.fgWait};return renderForgot()}
+   await setDoc(doc(db,"pwreq","91"+m),{mobile:"91"+m,status:"pending",at:serverTimestamp()});tgPw(m);state.fg=null;state.msg={k:"ok",t:t.fgSent};renderForgot()}
+  catch(err){fail(t.err+(err.code||err.message))}};
+}
 function renderRegister(){const t=T();
  app.innerHTML=`<div class="wrap"><div class="card"><div class="seal" aria-hidden="true">${IC.user}</div><h2>${t.regH}</h2><p>${t.regP}</p>
  <form id="rf" novalidate><label for="rm">${t.mob}</label>${mobField("rm",state.lastMob||"")}
@@ -542,17 +578,20 @@ function renderEdit(){const t=T(),r=R.find(x=>x.sl==state.editing);if(!r||!(r.mi
 async function seedPP(u,sl){const pp=String(u.pp||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).join("\n").slice(0,1000);if(!pp)return;try{const k=String(sl),E=state.edits[k];if(E&&E.pp)return;await setDoc(doc(db,"edits",k),{pp,mobile:String(u.mobile||""),at:serverTimestamp()},{merge:true});state.edits[k]=Object.assign({},E||{},{pp})}catch(_){}}
 async function renderAdmin(){const t=T();
  app.innerHTML=`<div class="wrap"><div class="spin"></div></div>`;
- let users=[],code="",devs=[];
+ let users=[],code="",devs=[],preqs=[];
  try{const s=await getDocs(collection(db,"users"));users=s.docs.map(d=>({id:d.id,...d.data()}));
   try{const se=await getDocs(collection(db,"edits"));state.edits={};se.docs.forEach(x=>{state.edits[x.id]=x.data()});state.sen=readSen(await getDoc(doc(db,"directory","seniors")));buildIndex()}catch(_){}
   if(state.isSuper)try{const sv=await getDocs(collection(db,"devices"));devs=sv.docs.map(d=>d.data())}catch(_){devs=null}
+  if(state.isSuper)try{const pq=await getDocs(collection(db,"pwreq"));preqs=pq.docs.map(d=>({id:d.id,...d.data()}));
+   for(const d of preqs.filter(x=>x.status=="done"&&x.newUid)){for(const u of users.filter(u=>u.mobile==d.id&&u.id!=d.newUid&&u.status!="blocked")){try{await updateDoc(doc(db,"users",u.id),{status:"blocked"});u.status="blocked"}catch(_){}}
+    try{await updateDoc(doc(db,"pwreq",d.id),{status:"closed"});d.status="closed"}catch(_){}}}catch(_){preqs=[]}
 }
  catch(e){app.innerHTML=`<div class="wrap"><div class="msg err">${esc(t.err+(e.code||e.message))}</div></div>`;return}
  const byPh={};R.forEach(r=>{if(r.ph)byPh["91"+r.ph]=r});
  users.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
  const isRetU=u=>u.svc=="ret"||/retir|retd|\brtd\b|\bret\.|reti?e?red|retair|सेवानि|सेवा\s*निवृ|सेवा-निवृ|रिटाय|से\s*[.•·।॰∙‧⋅]\s*नि(?![ा-ौ])/i.test([u.post,u.office,u.note].join(" ")),ryOfU=u=>u.ry||((String(u.post||"")+" "+String(u.note||"")).match(/\b(19[89]\d|20[0-4]\d)\b/)||[])[1]||"";
  const retNo=users.filter(u=>u.status=="approved"&&isRetU(u)&&(!byPh[u.mobile]||!byPh[u.mobile].ret));
- const pend=users.filter(u=>u.status=="pending");state.pend=pend.length;paintBadge();const rest=users.filter(u=>u.status!="pending");
+ const pend=users.filter(u=>u.status=="pending");const pwq=preqs.filter(x=>x.status=="pending"||(x.status=="ok"&&x.okAt&&Date.now()/1e3-x.okAt.seconds<86400)).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));state.pend=pend.length+pwq.filter(x=>x.status=="pending").length;paintBadge();const rest=users.filter(u=>u.status!="pending");
  const row=(u,actions)=>{const o=byPh[u.mobile],en=L=="en";
   const nm=u.name||(o?(en?o.en:o.hn):"")||"—";
   const sub=u.post?[u.post,(!en&&DHI[u.office])||u.office,u.batch&&(t.batch+" "+u.batch)].filter(Boolean).join(", "):(o?(en?o.ep:o.hp):t.notInList);
@@ -564,8 +603,10 @@ async function renderAdmin(){const t=T();
  const link=location.origin+location.pathname.replace(/index\.html$/,"");
  const grp={};R.filter(r=>!r.ret).forEach(r=>{const k=sk(r.hp);if(k)(grp[k]=grp[k]||[]).push(r)});
  const dups=Object.values(grp).filter(g=>g.length>1&&g.some(r=>r.self));
+ const pwHtml=!state.isSuper||!pwq.length?"":`<div class="sec">${t.fgAdmH}<span class="pill ${pwq.some(x=>x.status=="pending")?"pending":""}">${pwq.length}</span></div><div class="list">${pwq.map(x=>{const o=byPh[x.id],uu=users.find(u=>u.mobile==x.id&&u.status=="approved"),en=L=="en",nm=(o?(en?o.en:o.hn):"")||(uu&&uu.name)||"—",mob=String(x.id).replace(/^91(\d{5})(\d{5})$/,"+91 $1 $2"),till=x.okAt?new Date((x.okAt.seconds+86400)*1e3).toLocaleString(en?"en-IN":"hi-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+  return `<article class="c"><div><div class="nm">${esc(nm)}</div>${o?`<div class="ps">${esc(en?o.ep:o.hp)}</div>`:""}<div class="ps2">${esc(mob)} · ${t.fgReqOn} ${fmtDate(x.at)}</div>${x.status=="pending"?`<div class="msg" style="margin:8px 0 0;padding:8px 10px;font-size:.85rem;background:#fff6e0;border:1px solid #ecd49a;color:#6b4e12">⚠ ${t.fgWarn}</div>`:`<div class="ps2" style="margin-top:6px;color:#1d6b3a">${esc(t.fgWaitOff(till))}</div>`}<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${x.status=="pending"?`<button class="a ok" style="white-space:nowrap;padding:8px 14px" type="button" data-pwok="${esc(x.id)}">${t.fgOk}</button><button class="a" style="white-space:nowrap;padding:8px 14px" type="button" data-pwno="${esc(x.id)}">${t.fgNo}</button>`:`<button class="a" style="white-space:nowrap;padding:8px 14px" type="button" data-pwno="${esc(x.id)}">${t.fgCancel}</button>`}</div></div></article>`}).join("")}</div>`;
  app.innerHTML=`<div class="wrap adm">
- <div class="sec">${t.pendList}<span class="pill">${pend.length}</span></div>
+ ${pwHtml}<div class="sec">${t.pendList}<span class="pill">${pend.length}</span></div>
  <div class="list">${pend.length?pend.map(u=>{const by=x=>String(x||"").replace(/\D/g,"").slice(0,4),ub=by(u.batch),cand=R.filter(r=>sk(u.name||"")&&sk(r.hn)==sk(u.name||"")&&(!by(r.batch)||!ub||by(r.batch)==ub)),g=cand.length==1?cand[0]:null,tw=users.filter(x=>x.id!=u.id&&x.status!="rejected"&&sk(u.name||"")&&sk(x.name||"")==sk(u.name||"")&&by(x.batch)==ub);const ex=g?users.filter(x=>x.status=="approved"&&x.id!=u.id&&(x.mobile=="91"+g.ph||(g.ph2&&x.mobile=="91"+g.ph2))):[];return row(u,(ex.length?`<div class="msg" style="flex-basis:100%;margin:0 0 6px;padding:8px 10px;font-size:.85rem;background:#fdecea;border:1px solid #efb9b0;color:#7a2417">⚠ ${esc(t.existW(ex.map(x=>String(x.mobile).replace(/^91(\d{5})(\d{5})$/,"+91 $1 $2")).join(", ")))}</div>`:"")+(tw.length?`<div class="msg" style="flex-basis:100%;margin:0 0 6px;padding:8px 10px;font-size:.85rem;background:#fff6e0;border:1px solid #ecd49a;color:#6b4e12">⚠ ${esc(t.twinW(tw.map(x=>String(x.mobile||"").replace(/^91(\d{5})(\d{5})$/,"+91 $1 $2")+" ("+(x.status=="pending"?t.stPend:t.stOk)+")").join(", ")))}</div>`:"")+(cand.length?`<div class="cmp"><div class="cmph">${cand.length>1?t.cmpMany(cand.length):t.cmpOne}</div>${cand.map(c=>`<label class="cc"><input type="radio" name="pick-${esc(u.id)}" value="${esc(optOf(c))}"${g===c?" checked":""}><span><b>${esc(c.hn)}</b>${c.ret?` <i class="retb">${t.retB}</i>`:""}<br>${esc(c.hp||"—")}<br><span class="ps2">${c.ph?"+91 "+esc(c.ph.replace(/(\d{5})(\d{5})/,"$1 $2")):t.noNum}${c.ph2?" · "+t.altShort+" "+esc(c.ph2):""} · ${batchTxt(c.batch)}</span></span></label>`).join("")}<label class="cc"><input type="radio" name="pick-${esc(u.id)}" value=""><span><b>${t.newCard}</b><br>${esc([u.name,u.post,u.office].filter(Boolean).join(" · "))}<br><span class="ps2">+91 ${esc(String(u.mobile||"").replace(/^91(\d{5})(\d{5})$/,"$1 $2"))} · ${batchTxt(u.batch)}</span></span></label></div>`:"")+`<input class="in lnk" list="offl" data-lid="${esc(u.id)}" placeholder="${esc(t.linkPh)}" value="${g?esc(optOf(g)):""}" style="flex-basis:100%;height:42px;margin:0 0 4px">`+`<div class="prisel" style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:0 0 6px"><span style="color:var(--mut)">${t.newNo}:</span><label><input type="radio" name="pri-${esc(u.id)}" value="new" checked> ${t.asMain}</label><label><input type="radio" name="pri-${esc(u.id)}" value="alt"> ${t.asAlt}</label></div>`+`<button class="a ok" type="button" data-ap="${esc(u.id)}">${t.approve}</button>`+btn(u.id,"rejected",t.reject,"no"))}).join("")+`<datalist id="offl">${R.filter(r=>!r.ret).map(r=>`<option value="${esc(optOf(r))}">`).join("")}</datalist><p class="note" style="margin:4px 0 0">${t.linkNote}</p>`:`<div class="empty">${t.noPend}</div>`}</div>
  ${retNo.length?`<div class="sec">${t.retNoH}<span class="pill pending">${retNo.length}</span></div><p class="note" style="margin:0 0 10px">${t.retNoP}</p><button class="btn" id="retAll" type="button" style="margin:0 0 12px">${t.retAll(retNo.length)}</button><div class="list">${retNo.map(u=>row(u,`<input class="in lnk" data-ry="${esc(u.id)}" inputmode="numeric" maxlength="4" placeholder="${esc(t.rYear)}" value="${esc(ryOfU(u))}" style="flex-basis:100%;height:42px;margin:0 0 4px"><button class="a ok" type="button" data-mr="${esc(u.id)}">${t.retNoBtn}</button>`)).join("")}</div>`:""}
  <div class="sec">${t.dupH}<span class="pill ${dups.length?"pending":""}">${dups.length}</span></div>
@@ -630,6 +671,9 @@ async function renderAdmin(){const t=T();
  app.querySelectorAll("button[data-undo]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{if((state.edits[b.dataset.undo]||{}).pv)await deleteDoc(doc(db,"photos",b.dataset.undo)).catch(()=>{});await deleteDoc(doc(db,"edits",b.dataset.undo));delete state.edits[b.dataset.undo];buildIndex();renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
  $("cpm").onclick=async()=>{const m=t.grpMsg(link);try{await navigator.clipboard.writeText(m);$("genm").innerHTML=`<div class="msg ok">${esc(t.copied)}</div>`}catch(_){$("genm").innerHTML=`<div class="msg" style="white-space:pre-wrap;user-select:all">${esc(m)}</div>`}};
  if(state.isSuper)$("pdfb").onclick=()=>exportPdf($("pord").value);
+ app.querySelectorAll("button[data-pwok]").forEach(b=>b.onclick=async()=>{b.disabled=true;const m=b.dataset.pwok,x=preqs.find(p=>p.id==m)||{};let v=(x.v||0);try{const y=await getDoc(doc(db,"pwv",m));if(y.exists())v=Math.max(v,y.data().v||0)}catch(_){}
+  try{await updateDoc(doc(db,"pwreq",m),{status:"ok",v:v+1,okAt:serverTimestamp(),by:myMob()});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ app.querySelectorAll("button[data-pwno]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"pwreq",b.dataset.pwno),{status:"no",by:myMob()});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
  if($("devall"))$("devall").onclick=()=>{app.querySelectorAll(".devx").forEach(x=>x.hidden=false);$("devall").remove()};
  if($("dsort"))$("dsort").onchange=()=>{const v=$("dsort").value,L0=$("devlist"),all=!$("devall"),ar=[...L0.querySelectorAll("article")];
   ar.sort((a,b)=>v=="o"?(+a.dataset.l)-(+b.dataset.l):v=="n"?(b.dataset.n-a.dataset.n)||(b.dataset.l-a.dataset.l):(b.dataset.l-a.dataset.l));
