@@ -178,7 +178,7 @@ const mobOfUser = u => (u && u.email ? u.email.split("@")[0] : "");
 
 const TX={hi:{title:"UPFAS Connect",sub:"वित्त एवं लेखा सेवा, उत्तर प्रदेश",signout:"लॉग आउट",tabDir:"निर्देशिका",tabAdmin:"प्रशासन",
 credit:"अद्यतन: वर्ष 2026 तक",foot:"आधार: विभागीय अधिकारी सूची एवं स्थानान्तरण/अतिरिक्त प्रभार सम्बन्धी आदेश। यह निर्देशिका केवल विभागीय सन्दर्भ हेतु है; किसी भी विवरण की पुष्टि आधिकारिक अभिलेखों से कर लें।",
-loginH:"लॉग इन",loginP:"यह निर्देशिका केवल वित्त एवं लेखा सेवा के अधिकारियों हेतु है।",mob:"मोबाइल नम्बर",pw:"पासवर्ड",login:"लॉग इन करें",firstTime:"प्रथम बार उपयोग? पंजीकरण करें",badLogin:"मोबाइल नम्बर अथवा पासवर्ड त्रुटिपूर्ण है।",fgLink:"पासवर्ड विस्मृत हो गया?",fgBack:"← लॉग इन पर वापस जाएँ",fgH:"पासवर्ड पुनः स्थापना",fgP:"अपना पंजीकृत मोबाइल नम्बर अंकित करें। अनुरोध प्रशासक को भेजा जाएगा; स्वीकृति के उपरान्त इसी विकल्प से नया पासवर्ड बनाया जा सकेगा।",fgOkP:"आपका अनुरोध स्वीकृत हो गया है। कृपया नया पासवर्ड बनाएँ।",fgGo:"अनुरोध भेजें / स्थिति देखें",fgSet:"नया पासवर्ड सुरक्षित करें",fgSent:"आपका अनुरोध प्रशासक को भेज दिया गया है। स्वीकृति के उपरान्त इसी विकल्प से नया पासवर्ड बनाया जा सकेगा।",fgWait:"आपका अनुरोध प्रशासक के पास विचाराधीन है। स्वीकृति के उपरान्त पुनः प्रयास करें।",fgApproved:"अनुरोध स्वीकृत है। नया पासवर्ड बनाएँ (स्वीकृति 24 घण्टे तक मान्य है)।",fgUsed:"इस स्वीकृति से पासवर्ड पहले ही बनाया जा चुका है। कृपया लॉग इन करें अथवा नया अनुरोध भेजें।",fgAdmH:"पासवर्ड पुनः स्थापना अनुरोध",fgWarn:"स्वीकृति से पहले उसी नम्बर पर फ़ोन करके पुष्टि कर लें।",fgOk:"स्वीकृत करें",fgNo:"अस्वीकार करें",fgCancel:"स्वीकृति निरस्त करें",fgReqOn:"अनुरोध",fgWaitOff:n=>`स्वीकृत — अधिकारी द्वारा नया पासवर्ड बनाया जाना शेष (${n} तक मान्य)`,
+loginH:"लॉग इन",loginP:"यह निर्देशिका केवल वित्त एवं लेखा सेवा के अधिकारियों हेतु है।",mob:"मोबाइल नम्बर",pw:"पासवर्ड",login:"लॉग इन करें",firstTime:"प्रथम बार उपयोग? पंजीकरण करें",badLogin:"मोबाइल नम्बर अथवा पासवर्ड त्रुटिपूर्ण है।",fgLink:"पासवर्ड विस्मृत हो गया?",fgBack:"← लॉग इन पर वापस जाएँ",fgH:"पासवर्ड पुनः स्थापना",fgP:"अपना पंजीकृत मोबाइल नम्बर तथा नया पासवर्ड अंकित करें। प्रशासक की स्वीकृति के उपरान्त इसी नम्बर और नए पासवर्ड से सीधे लॉग इन कर सकेंगे।",fgOkP:"आपका अनुरोध स्वीकृत हो गया है। कृपया नया पासवर्ड बनाएँ।",fgGo:"अनुरोध भेजें",fgSet:"नया पासवर्ड सुरक्षित करें",fgSent:"आपका अनुरोध प्रशासक को भेज दिया गया है। स्वीकृति के उपरान्त लॉग इन स्क्रीन पर इसी नम्बर और नए पासवर्ड से सीधे लॉग इन करें।",fgAlready:"आपका अनुरोध स्वीकृत हो चुका है। लॉग इन स्क्रीन पर नए पासवर्ड से लॉग इन करें।",fgNotYet:"आपका पासवर्ड परिवर्तन अनुरोध अभी स्वीकृत नहीं हुआ है। स्वीकृति के उपरान्त पुनः लॉग इन करें।",fgExpired:"स्वीकृति की अवधि समाप्त हो गई है। कृपया पुनः अनुरोध भेजें।",fgWait:"आपका अनुरोध पहले से प्रशासक के पास विचाराधीन है। स्वीकृति के उपरान्त नए पासवर्ड से लॉग इन करें।",fgApproved:"अनुरोध स्वीकृत है। नया पासवर्ड बनाएँ (स्वीकृति 24 घण्टे तक मान्य है)।",fgUsed:"इस स्वीकृति से पासवर्ड पहले ही बनाया जा चुका है। कृपया लॉग इन करें अथवा नया अनुरोध भेजें।",fgAdmH:"पासवर्ड पुनः स्थापना अनुरोध",fgWarn:"स्वीकृति से पहले उसी नम्बर पर फ़ोन करके पुष्टि कर लें।",fgOk:"स्वीकृत करें",fgNo:"अस्वीकार करें",fgCancel:"स्वीकृति निरस्त करें",fgReqOn:"अनुरोध",fgWaitOff:n=>`स्वीकृत — अधिकारी के नए पासवर्ड से लॉग इन की प्रतीक्षा (${n} तक मान्य)`,
 forgot:"पासवर्ड विस्मृत होने की स्थिति में प्रशासक से सम्पर्क करें। खाता पुनः स्थापित होने के उपरान्त नया पंजीकरण किया जा सकेगा।",
 regH:"प्रथम पंजीकरण",regP:"अपना मोबाइल नम्बर तथा नया पासवर्ड अंकित करें। तत्पश्चात् इन्हीं से लॉग इन करें।",fCode:"प्रवेश कोड",newPw:"नया पासवर्ड (न्यूनतम 6 अक्षर)",newPw2:"पासवर्ड की पुष्टि करें",register:"पंजीकरण करें",haveAcc:"← पूर्व में पंजीकृत? लॉग इन करें",
 badMob:"कृपया 10 अंकों का वैध मोबाइल नम्बर अंकित करें।",badCode:"प्रवेश कोड त्रुटिपूर्ण है। कृपया समूह में प्रेषित नवीनतम कोड अंकित करें।",shortPw:"पासवर्ड न्यूनतम 6 अक्षरों का होना चाहिए।",pwMismatch:"दोनों पासवर्ड समान नहीं हैं।",inUse:"यह मोबाइल नम्बर पूर्व से पंजीकृत है। यदि यह पंजीकरण आपके द्वारा नहीं किया गया है, तो कृपया तत्काल प्रशासक को अवगत कराएँ।",
@@ -206,7 +206,7 @@ dupWarn:n=>`यह पद अभी ${n} के नाम पर भी दर�
 dupH:"एक पद पर दो प्रविष्टियाँ",noDup:"कोई दोहरी प्रविष्टि नहीं है।",dupNote:"किसी अधिकारी द्वारा अद्यतन किया गया पद यदि किसी अन्य अधिकारी के नाम पर भी दर्ज है तो वह यहाँ दिखेगा। जिनका स्थानान्तरण हो चुका है, उनका विवरण संशोधित कर दें।",editsH:"अधिकारियों द्वारा स्वयं किए गए अद्यतन",undo:"पूर्ववत करें",noEdits:"अभी कोई अद्यतन नहीं किया गया है।",oldL:"पूर्व",newL:"नया",editsNote:"किसी अद्यतन को पूर्ववत करने पर उस अधिकारी का मूल (सूची वाला) विवरण पुनः दिखने लगेगा।"},
 en:{title:"UPFAS Connect",sub:"Finance & Accounts Service, Uttar Pradesh",signout:"Sign out",tabDir:"Directory",tabAdmin:"Administration",
 credit:"Updated till 2026",foot:"Based on the departmental officers' list and transfer/additional-charge orders. This directory is intended solely for departmental reference; please verify any detail against official records.",
-loginH:"Sign in",loginP:"This directory is restricted to officers of the Finance & Accounts Service.",mob:"Mobile number",pw:"Password",login:"Sign in",firstTime:"First-time user? Register",badLogin:"The mobile number or password is incorrect.",fgLink:"Forgotten your password?",fgBack:"← Back to sign in",fgH:"Reset password",fgP:"Enter your registered mobile number. The request goes to the administrator; once approved, you can set a new password here.",fgOkP:"Your request has been approved. Please set a new password.",fgGo:"Send request / check status",fgSet:"Save new password",fgSent:"Your request has been sent to the administrator. Once approved, you can set a new password here.",fgWait:"Your request is awaiting the administrator's approval. Please try again after approval.",fgApproved:"Request approved. Set a new password (approval valid for 24 hours).",fgUsed:"A password has already been set with this approval. Please sign in, or send a new request.",fgAdmH:"Password reset requests",fgWarn:"Before approving, call this number to confirm.",fgOk:"Approve",fgNo:"Reject",fgCancel:"Cancel approval",fgReqOn:"Requested",fgWaitOff:n=>`Approved — officer yet to set a new password (valid until ${n})`,
+loginH:"Sign in",loginP:"This directory is restricted to officers of the Finance & Accounts Service.",mob:"Mobile number",pw:"Password",login:"Sign in",firstTime:"First-time user? Register",badLogin:"The mobile number or password is incorrect.",fgLink:"Forgotten your password?",fgBack:"← Back to sign in",fgH:"Reset password",fgP:"Enter your registered mobile number and a new password. Once the administrator approves, sign in directly with this number and the new password.",fgOkP:"Your request has been approved. Please set a new password.",fgGo:"Send request",fgSet:"Save new password",fgSent:"Your request has been sent to the administrator. Once approved, sign in on the sign-in screen with this number and your new password.",fgAlready:"Your request is already approved. Sign in with your new password.",fgNotYet:"Your password change request has not been approved yet. Please sign in again after approval.",fgExpired:"The approval has expired. Please send a new request.",fgWait:"Your request is already awaiting the administrator's approval. Once approved, sign in with your new password.",fgApproved:"Request approved. Set a new password (approval valid for 24 hours).",fgUsed:"A password has already been set with this approval. Please sign in, or send a new request.",fgAdmH:"Password reset requests",fgWarn:"Before approving, call this number to confirm.",fgOk:"Approve",fgNo:"Reject",fgCancel:"Cancel approval",fgReqOn:"Requested",fgWaitOff:n=>`Approved — waiting for the officer to sign in with the new password (valid until ${n})`,
 forgot:"Forgotten your password? Please contact the administrator. Once your account is reset, you may register afresh.",
 regH:"First-time registration",regP:"Enter your mobile number and a new password. Thereafter, sign in with these.",fCode:"Access code",newPw:"New password (minimum 6 characters)",newPw2:"Confirm password",register:"Register",haveAcc:"← Already registered? Sign in",
 badMob:"Please enter a valid 10-digit mobile number.",badCode:"The access code is incorrect. Please enter the latest code circulated in the group.",shortPw:"The password must contain at least 6 characters.",pwMismatch:"The passwords do not match.",inUse:"This mobile number is already registered. If you did not register it yourself, please inform the administrator at once.",
@@ -331,37 +331,44 @@ function renderLogin(){const t=T();
   if(!/^[6-9]\d{9}$/.test(m)){state.msg={k:"err",t:t.badMob};return renderLogin()}
   $("lb").disabled=true;
   try{await signInWithEmailAndPassword(auth,await loginId(m),pw);state.msg=null}
-  catch(err){state.msg={k:"err",t:["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-email"].includes(err.code)?t.badLogin:t.err+(err.code||err.message)};renderLogin()}};
+  catch(err){if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(err.code)&&await tryResetLogin(m,pw))return;state.msg={k:"err",t:["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-email"].includes(err.code)?t.badLogin:t.err+(err.code||err.message)};renderLogin()}};
 }
 
-function renderForgot(){const t=T(),f=state.fg||{};
- app.innerHTML=`<div class="wrap"><div class="card"><div class="seal" aria-hidden="true">${IC.lock}</div><h2>${t.fgH}</h2><p>${f.ok?t.fgOkP:t.fgP}</p>
- <form id="ff" novalidate><label for="fm">${t.mob}</label>${mobField("fm",f.ok?f.m:(state.lastMob||""))}
- ${f.ok?`<label for="fp1">${t.newPw}</label><input class="in" id="fp1" type="password" autocomplete="new-password"><label for="fp2">${t.newPw2}</label><input class="in" id="fp2" type="password" autocomplete="new-password">`:""}
- <button class="btn" id="fb" type="submit">${f.ok?t.fgSet:t.fgGo}</button></form>${msgHtml()}
+function renderForgot(){const t=T();
+ app.innerHTML=`<div class="wrap"><div class="card"><div class="seal" aria-hidden="true">${IC.lock}</div><h2>${t.fgH}</h2><p>${t.fgP}</p>
+ <form id="ff" novalidate><label for="fm">${t.mob}</label>${mobField("fm",state.lastMob||"")}
+ <label for="fp1">${t.newPw}</label><input class="in" id="fp1" type="password" autocomplete="new-password"><label for="fp2">${t.newPw2}</label><input class="in" id="fp2" type="password" autocomplete="new-password">
+ <button class="btn" id="fb" type="submit">${t.fgGo}</button></form>${msgHtml()}
  <button class="btn alt" id="toLogin" type="button">${t.fgBack}</button></div></div>`;
- $("toLogin").onclick=()=>{state.msg=null;state.fg=null;state.screen="login";render()};
- if(f.ok)$("fm").readOnly=true;
- $("ff").onsubmit=async e=>{e.preventDefault();const m=digits($("fm").value);state.lastMob=m;
-  const fail=x=>{state.busy=false;state.msg={k:"err",t:x};renderForgot()};
+ $("toLogin").onclick=()=>{state.msg=null;state.screen="login";render()};
+ $("ff").onsubmit=async e=>{e.preventDefault();const m=digits($("fm").value),p1=$("fp1").value,p2=$("fp2").value;state.lastMob=m;
+  const fail=(x,k)=>{state.busy=false;state.msg={k:k||"err",t:x};renderForgot()};
   if(!/^[6-9]\d{9}$/.test(m))return fail(t.badMob);
-  if(f.ok&&f.m==m){const p1=$("fp1").value,p2=$("fp2").value;if(p1.length<6)return fail(t.shortPw);if(p1!==p2)return fail(t.pwMismatch);
-   $("fb").disabled=true;state.busy=true;
-   try{const cred=await createUserWithEmailAndPassword(auth,idOfV(m,f.v),p1);state.user=cred.user;
-    try{await setDoc(doc(db,"users",cred.user.uid),{mobile:"91"+m,status:"approved",createdAt:serverTimestamp(),lastLogin:serverTimestamp(),lang:L});
-     await setDoc(doc(db,"pwv","91"+m),{v:f.v,at:serverTimestamp()});
-     await updateDoc(doc(db,"pwreq","91"+m),{status:"done",newUid:cred.user.uid,doneAt:serverTimestamp()}).catch(()=>{})}
-    catch(err){state.fg=null;try{await signOut(auth)}catch(_){}return fail(t.err+(err.code||err.message))}
-    state.fg=null;state.busy=false;state.msg=null;state.screen="loading";render();await afterSignIn()}
-   catch(err){state.fg=null;fail(err.code=="auth/email-already-in-use"?t.fgUsed:err.code=="auth/weak-password"?t.shortPw:t.err+(err.code||err.message))}
-   return}
+  if(p1.length<6)return fail(t.shortPw);if(p1!==p2)return fail(t.pwMismatch);
   $("fb").disabled=true;
-  try{const x=await getDoc(doc(db,"pwreq","91"+m));const d=x.exists()?x.data():null;
-   if(d&&d.status=="ok"&&d.okAt&&Date.now()/1e3-d.okAt.seconds<86400){state.fg={ok:true,m,v:d.v};state.msg={k:"ok",t:t.fgApproved};return renderForgot()}
-   if(d&&d.status=="pending"){state.msg={k:"ok",t:t.fgWait};return renderForgot()}
-   await setDoc(doc(db,"pwreq","91"+m),{mobile:"91"+m,status:"pending",at:serverTimestamp()});tgPw(m);state.fg=null;state.msg={k:"ok",t:t.fgSent};renderForgot()}
-  catch(err){fail(t.err+(err.code||err.message))}};
+  let v=1;try{const x=await getDoc(doc(db,"pwreq","91"+m));const d=x.exists()?x.data():null;
+   if(d&&d.status=="pending")return fail(t.fgWait,"ok");
+   if(d&&d.status=="ok"&&d.okAt&&Date.now()/1e3-d.okAt.seconds<7*86400)return fail(t.fgAlready,"ok");
+   v=Math.max(v,(d&&d.v||0)+1);const y=await getDoc(doc(db,"pwv","91"+m));if(y.exists())v=Math.max(v,(y.data().v||0)+1)}catch(err){return fail(t.err+(err.code||err.message))}
+  state.busy=true;
+  try{let cred;for(let i=0;i<5;i++){try{cred=await createUserWithEmailAndPassword(auth,idOfV(m,v),p1);break}catch(err){if(err.code=="auth/email-already-in-use"&&i<4){v++;continue}throw err}}
+   await setDoc(doc(db,"pwreq","91"+m),{mobile:"91"+m,status:"pending",v,at:serverTimestamp()});
+   try{await signOut(auth)}catch(_){}
+   tgPw(m);state.user=null;fail(t.fgSent,"ok")}
+  catch(err){try{await signOut(auth)}catch(_){}state.user=null;fail(err.code=="auth/weak-password"?t.shortPw:t.err+(err.code||err.message))}};
 }
+async function tryResetLogin(m,pw){const t=T();let d;try{const x=await getDoc(doc(db,"pwreq","91"+m));d=x.exists()?x.data():null}catch(_){return false}
+ if(!d||!d.v||!["pending","ok"].includes(d.status))return false;
+ state.busy=true;
+ try{await signInWithEmailAndPassword(auth,idOfV(m,d.v),pw)}catch(_){state.busy=false;return false}
+ const fresh=d.status=="ok"&&d.okAt&&Date.now()/1e3-d.okAt.seconds<7*86400;
+ if(!fresh){try{await signOut(auth)}catch(_){}state.user=null;state.busy=false;state.msg={k:"ok",t:d.status=="pending"?t.fgNotYet:t.fgExpired};renderLogin();return true}
+ const u=auth.currentUser||state.user;
+ try{await setDoc(doc(db,"users",u.uid),{mobile:"91"+m,status:"approved",createdAt:serverTimestamp(),lastLogin:serverTimestamp(),lang:L});
+  await setDoc(doc(db,"pwv","91"+m),{v:d.v,at:serverTimestamp()});
+  await updateDoc(doc(db,"pwreq","91"+m),{status:"done",newUid:u.uid,doneAt:serverTimestamp()}).catch(()=>{})}
+ catch(err){try{await signOut(auth)}catch(_){}state.user=null;state.busy=false;state.msg={k:"err",t:t.err+(err.code||err.message)};renderLogin();return true}
+ state.user=u;state.busy=false;state.msg=null;state.screen="loading";render();await afterSignIn();return true}
 function renderRegister(){const t=T();
  app.innerHTML=`<div class="wrap"><div class="card"><div class="seal" aria-hidden="true">${IC.user}</div><h2>${t.regH}</h2><p>${t.regP}</p>
  <form id="rf" novalidate><label for="rm">${t.mob}</label>${mobField("rm",state.lastMob||"")}
@@ -582,7 +589,7 @@ async function renderAdmin(){const t=T();
  try{const s=await getDocs(collection(db,"users"));users=s.docs.map(d=>({id:d.id,...d.data()}));
   try{const se=await getDocs(collection(db,"edits"));state.edits={};se.docs.forEach(x=>{state.edits[x.id]=x.data()});state.sen=readSen(await getDoc(doc(db,"directory","seniors")));buildIndex()}catch(_){}
   if(state.isSuper)try{const sv=await getDocs(collection(db,"devices"));devs=sv.docs.map(d=>d.data())}catch(_){devs=null}
-  if(state.isSuper)try{const pq=await getDocs(collection(db,"pwreq"));preqs=pq.docs.map(d=>({id:d.id,...d.data()}));
+  if(state.isAdmin)try{const pq=await getDocs(collection(db,"pwreq"));preqs=pq.docs.map(d=>({id:d.id,...d.data()}));
    for(const d of preqs.filter(x=>x.status=="done"&&x.newUid)){for(const u of users.filter(u=>u.mobile==d.id&&u.id!=d.newUid&&u.status!="blocked")){try{await updateDoc(doc(db,"users",u.id),{status:"blocked"});u.status="blocked"}catch(_){}}
     try{await updateDoc(doc(db,"pwreq",d.id),{status:"closed"});d.status="closed"}catch(_){}}}catch(_){preqs=[]}
 }
@@ -591,7 +598,7 @@ async function renderAdmin(){const t=T();
  users.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
  const isRetU=u=>u.svc=="ret"||/retir|retd|\brtd\b|\bret\.|reti?e?red|retair|सेवानि|सेवा\s*निवृ|सेवा-निवृ|रिटाय|से\s*[.•·।॰∙‧⋅]\s*नि(?![ा-ौ])/i.test([u.post,u.office,u.note].join(" ")),ryOfU=u=>u.ry||((String(u.post||"")+" "+String(u.note||"")).match(/\b(19[89]\d|20[0-4]\d)\b/)||[])[1]||"";
  const retNo=users.filter(u=>u.status=="approved"&&isRetU(u)&&(!byPh[u.mobile]||!byPh[u.mobile].ret));
- const pend=users.filter(u=>u.status=="pending");const pwq=preqs.filter(x=>x.status=="pending"||(x.status=="ok"&&x.okAt&&Date.now()/1e3-x.okAt.seconds<86400)).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));state.pend=pend.length+pwq.filter(x=>x.status=="pending").length;paintBadge();const rest=users.filter(u=>u.status!="pending");
+ const pend=users.filter(u=>u.status=="pending");const pwq=preqs.filter(x=>x.status=="pending"||(x.status=="ok"&&x.okAt&&Date.now()/1e3-x.okAt.seconds<7*86400)).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));state.pend=pend.length+pwq.filter(x=>x.status=="pending").length;paintBadge();const rest=users.filter(u=>u.status!="pending");
  const row=(u,actions)=>{const o=byPh[u.mobile],en=L=="en";
   const nm=u.name||(o?(en?o.en:o.hn):"")||"—";
   const sub=u.post?[u.post,(!en&&DHI[u.office])||u.office,u.batch&&(t.batch+" "+u.batch)].filter(Boolean).join(", "):(o?(en?o.ep:o.hp):t.notInList);
@@ -603,7 +610,7 @@ async function renderAdmin(){const t=T();
  const link=location.origin+location.pathname.replace(/index\.html$/,"");
  const grp={};R.filter(r=>!r.ret).forEach(r=>{const k=sk(r.hp);if(k)(grp[k]=grp[k]||[]).push(r)});
  const dups=Object.values(grp).filter(g=>g.length>1&&g.some(r=>r.self));
- const pwHtml=!state.isSuper||!pwq.length?"":`<div class="sec">${t.fgAdmH}<span class="pill ${pwq.some(x=>x.status=="pending")?"pending":""}">${pwq.length}</span></div><div class="list">${pwq.map(x=>{const o=byPh[x.id],uu=users.find(u=>u.mobile==x.id&&u.status=="approved"),en=L=="en",nm=(o?(en?o.en:o.hn):"")||(uu&&uu.name)||"—",mob=String(x.id).replace(/^91(\d{5})(\d{5})$/,"+91 $1 $2"),till=x.okAt?new Date((x.okAt.seconds+86400)*1e3).toLocaleString(en?"en-IN":"hi-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+ const pwHtml=!state.isAdmin||!pwq.length?"":`<div class="sec">${t.fgAdmH}<span class="pill ${pwq.some(x=>x.status=="pending")?"pending":""}">${pwq.length}</span></div><div class="list">${pwq.map(x=>{const o=byPh[x.id],uu=users.find(u=>u.mobile==x.id&&u.status=="approved"),en=L=="en",nm=(o?(en?o.en:o.hn):"")||(uu&&uu.name)||"—",mob=String(x.id).replace(/^91(\d{5})(\d{5})$/,"+91 $1 $2"),till=x.okAt?new Date((x.okAt.seconds+7*86400)*1e3).toLocaleString(en?"en-IN":"hi-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
   return `<article class="c"><div><div class="nm">${esc(nm)}</div>${o?`<div class="ps">${esc(en?o.ep:o.hp)}</div>`:""}<div class="ps2">${esc(mob)} · ${t.fgReqOn} ${fmtDate(x.at)}</div>${x.status=="pending"?`<div class="msg" style="margin:8px 0 0;padding:8px 10px;font-size:.85rem;background:#fff6e0;border:1px solid #ecd49a;color:#6b4e12">⚠ ${t.fgWarn}</div>`:`<div class="ps2" style="margin-top:6px;color:#1d6b3a">${esc(t.fgWaitOff(till))}</div>`}<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${x.status=="pending"?`<button class="a ok" style="white-space:nowrap;padding:8px 14px" type="button" data-pwok="${esc(x.id)}">${t.fgOk}</button><button class="a" style="white-space:nowrap;padding:8px 14px" type="button" data-pwno="${esc(x.id)}">${t.fgNo}</button>`:`<button class="a" style="white-space:nowrap;padding:8px 14px" type="button" data-pwno="${esc(x.id)}">${t.fgCancel}</button>`}</div></div></article>`}).join("")}</div>`;
  app.innerHTML=`<div class="wrap adm">
  ${pwHtml}<div class="sec">${t.pendList}<span class="pill">${pend.length}</span></div>
@@ -671,8 +678,7 @@ async function renderAdmin(){const t=T();
  app.querySelectorAll("button[data-undo]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{if((state.edits[b.dataset.undo]||{}).pv)await deleteDoc(doc(db,"photos",b.dataset.undo)).catch(()=>{});await deleteDoc(doc(db,"edits",b.dataset.undo));delete state.edits[b.dataset.undo];buildIndex();renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
  $("cpm").onclick=async()=>{const m=t.grpMsg(link);try{await navigator.clipboard.writeText(m);$("genm").innerHTML=`<div class="msg ok">${esc(t.copied)}</div>`}catch(_){$("genm").innerHTML=`<div class="msg" style="white-space:pre-wrap;user-select:all">${esc(m)}</div>`}};
  if(state.isSuper)$("pdfb").onclick=()=>exportPdf($("pord").value);
- app.querySelectorAll("button[data-pwok]").forEach(b=>b.onclick=async()=>{b.disabled=true;const m=b.dataset.pwok,x=preqs.find(p=>p.id==m)||{};let v=(x.v||0);try{const y=await getDoc(doc(db,"pwv",m));if(y.exists())v=Math.max(v,y.data().v||0)}catch(_){}
-  try{await updateDoc(doc(db,"pwreq",m),{status:"ok",v:v+1,okAt:serverTimestamp(),by:myMob()});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
+ app.querySelectorAll("button[data-pwok]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"pwreq",b.dataset.pwok),{status:"ok",okAt:serverTimestamp(),by:myMob()});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
  app.querySelectorAll("button[data-pwno]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"pwreq",b.dataset.pwno),{status:"no",by:myMob()});renderAdmin()}catch(e){b.disabled=false;alertMsg(e)}});
  if($("devall"))$("devall").onclick=()=>{app.querySelectorAll(".devx").forEach(x=>x.hidden=false);$("devall").remove()};
  if($("dsort"))$("dsort").onchange=()=>{const v=$("dsort").value,L0=$("devlist"),all=!$("devall"),ar=[...L0.querySelectorAll("article")];
